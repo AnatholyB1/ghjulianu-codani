@@ -1,98 +1,96 @@
-# Roadmap: v1.1 Téléchargement par email, newsletter & KPIs admin
+# Roadmap: v1.2 Portfolio par catégories & contacts pros
 
 ## Milestones
 
-- v1.0 shipped: Phases 1-4 (archived in `.planning/milestones/v1.0-ROADMAP.md`)
-- v1.1 in progress: Phases 5-10
+- v1.0 shipped : Phases 1-4 (archivée dans `.planning/milestones/v1.0-ROADMAP.md`)
+- v1.1 shipped : Phases 5-10 (archivée dans `.planning/milestones/v1.1-ROADMAP.md`)
+- v1.2 en cours : Phases 11-16
 
 ## Overview
 
-v1.1 replaces the client-side photo downloads with a server-mediated flow: the visitor gives an email, receives an expiring link, and downloads photos or a streamed ZIP. Each step feeds first-party events, a newsletter list the admin controls, and a KPI dashboard. Phases follow the dependency chain: foundations, request, delivery, removal of the old system, newsletter management, then tracking and KPIs.
+v1.2 remplace le mode jour/nuit par des catégories libres, gérées en admin et partagées entre le portfolio, les albums et les stats. L'ordre suit la priorité du client (mail « MODIF SITE » du 17/11/2026) : d'abord le modèle de données, le retrait du jour/nuit et le portfolio par catégorie ; ensuite les albums ; puis les stats, la navigation et les contacts pros ; et en dernier les visuels optionnels de l'accueil et des transitions. La colonne `is_day` n'est retirée qu'une fois les stats basculées sur les catégories, pour ne casser aucun lecteur en cours de route.
 
 ## Phases
 
-- [ ] **Phase 5: Foundations** - Privacy policy, verified email domain, locked-down data tables
-- [ ] **Phase 6: Demande de téléchargement par email** - Form, optional newsletter box, expiring-link email, abuse protection, private albums
-- [ ] **Phase 7: Livraison des photos** - Landing page, single and ZIP download routes, atomic use counting
-- [ ] **Phase 8: Suppression de l'ancien système & protection UI** - Remove direct downloads, block image extraction in the UI
-- [ ] **Phase 9: Gestion de la newsletter** - Double opt-in, unsubscribe, bounce handling, admin list and CSV export
-- [ ] **Phase 10: Suivi des événements & KPIs admin** - View tracking, stats dashboard, retention purge
+- [ ] **Phase 11: Catégories de portfolio & retrait du jour/nuit** - Photos rattachées à des catégories, une page admin par catégorie, plus aucun jour/nuit visible
+- [ ] **Phase 12: Portfolio public par catégorie** - `/portfolio` (EVENTS) et `/portfolio/<slug>`, sélecteur de catégorie, SEO et sitemap
+- [ ] **Phase 13: Albums par catégorie** - Une roue par catégorie, défilement plus visible, roue agrandie, albums récents en haut en admin
+- [ ] **Phase 14: Stats par catégorie, retrait de `is_day` & barre du haut** - KPIs ventilés par catégorie, nettoyage de la base, barre du haut et sélecteur de langue
+- [ ] **Phase 15: Contacts pros** - Table permanente des emails des téléchargements d'albums privés, liste, export CSV, effacement, politique de confidentialité
+- [ ] **Phase 16: Accueil & transitions (optionnel)** - Transition 3 photos entre catégories, images de l'accueil et du « cube » modifiables en admin
 
 ## Phase Details
 
-### Phase 5: Foundations
-**Goal**: The legal, email-sending and data-protection groundwork exists so later phases can collect emails safely
-**Depends on**: Nothing (first phase of v1.1)
-**Requirements**: FND-01, FND-02, FND-03
+### Phase 11: Catégories de portfolio & retrait du jour/nuit
+**Goal**: L'admin organise le portfolio par catégories libres et le jour/nuit a disparu du site public comme de l'admin
+**Depends on**: Rien (première phase de v1.2 ; s'appuie sur la table `categories` existante)
+**Requirements**: DN-01, DN-02, PCAT-01, PCAT-06, PCAT-07, PCAT-08
 **Success Criteria** (what must be TRUE):
-  1. Visitor can open a FR and EN privacy policy listing purposes, retention periods, processors (Resend/Supabase/Vercel) and GDPR rights
-  2. Admin can send a test email from the verified domain that passes SPF/DKIM/DMARC checks
-  3. A preview deployment never sends real emails
-  4. Email, token and event tables return nothing to anonymous or public API requests
+  1. L'admin crée, renomme et supprime une catégorie ; la suppression de EVENTS est refusée avec un message clair
+  2. L'admin rattache une photo du portfolio à une ou plusieurs catégories, et les photos existantes sont rattachées à EVENTS sans aucune perte
+  3. Depuis la page Portfolio de l'admin, l'admin ouvre la page d'une catégorie et y choisit un ordre manuel (glisser-déposer) ou aléatoire, qui est conservé après rechargement
+  4. Aucun toggle, overlay ni thème jour/nuit n'apparaît sur le site public, et aucun réglage jour/nuit n'apparaît dans l'admin (portfolio, albums, photos)
 **Plans**: TBD
 **UI hint**: yes
 
-### Phase 6: Demande de téléchargement par email
-**Goal**: A visitor can request their selected photos by email and receive an expiring link, including for private albums
-**Depends on**: Phase 5
-**Requirements**: REQ-01, REQ-02, REQ-03, REQ-04, REQ-05
+### Phase 12: Portfolio public par catégorie
+**Goal**: Le visiteur parcourt le portfolio catégorie par catégorie, avec EVENTS par défaut et des URL propres et indexables
+**Depends on**: Phase 11
+**Requirements**: PCAT-02, PCAT-03, PCAT-04, PCAT-05, PCAT-09
 **Success Criteria** (what must be TRUE):
-  1. Visitor enters an email from the selection and sees a generic confirmation message
-  2. Visitor receives a FR or EN email with a link valid 48 h and 3 uses
-  3. Visitor can leave the newsletter box unchecked (default) and still receive the download link
-  4. Bots (honeypot) and repeated requests per IP or email are rejected without revealing whether an email is known
-  5. Visitor to a private album enters the access key, which is checked server-side with limited attempts, then follows the same email flow
+  1. Le visiteur sur `/portfolio` voit les photos de EVENTS dans l'ordre choisi en admin ; sur `/portfolio/<slug>` il voit celles de la catégorie, et un slug inconnu affiche une 404
+  2. Le visiteur change de catégorie via le sélecteur « PORTFOLIO | [ EVENTS ▾ ] », accompagné d'un court texte d'aide en FR et en EN
+  3. L'ancienne animation du portfolio n'est plus jouée
+  4. Chaque page `/portfolio/<slug>` a son propre titre, sa description et son URL canonique, et figure dans le sitemap
 **Plans**: TBD
 **UI hint**: yes
 
-### Phase 7: Livraison des photos
-**Goal**: A visitor opening the emailed link can safely download one photo or all photos as a ZIP
-**Depends on**: Phase 6
-**Requirements**: DLV-01, DLV-02, DLV-03, DLV-04, PRT-03
+### Phase 13: Albums par catégorie
+**Goal**: Le visiteur découvre les albums rangés par catégorie dans des roues plus vivantes, et l'admin retrouve vite ses albums récents
+**Depends on**: Phase 11
+**Requirements**: ALB-01, ALB-02, ALB-03, ALB-04, ALB-05
 **Success Criteria** (what must be TRUE):
-  1. Visitor opens the link and sees a landing page with thumbnails, or a clear expired/used-up state, without a use being consumed
-  2. Visitor downloads a single photo or a streamed ZIP of all photos without the server stalling
-  3. Large selections are split into parts under the size cap, and the ZIP is not recompressed
-  4. Each download consumes exactly one use atomically (concurrent clicks cannot exceed 3) and records bytes transferred
-  5. File source is chosen by one function, ready for private originals in v1.2
+  1. Le visiteur voit une roue de défilement par catégorie ayant au moins un album, avec le nom de la catégorie en haut à gauche ; une catégorie vide n'apparaît pas
+  2. Au défilement, l'image zoome et se déplace avec une amplitude nettement visible
+  3. La roue s'agrandit au survol sur desktop, et quand elle est au centre de l'écran sur mobile
+  4. Dans l'admin, les albums les plus récents apparaissent en haut de la liste
 **Plans**: TBD
 **UI hint**: yes
 
-### Phase 8: Suppression de l'ancien système & protection UI
-**Goal**: The email flow is the only way to download, and public images resist casual extraction
-**Depends on**: Phase 7
-**Requirements**: PRT-01, PRT-02
+### Phase 14: Stats par catégorie, retrait de `is_day` & barre du haut
+**Goal**: L'admin lit ses KPIs par catégorie, la base n'a plus de dépendance au jour/nuit, et la navigation est plus lisible
+**Depends on**: Phase 12, Phase 13
+**Requirements**: STAT-01, DN-03, NAV-01, NAV-02
 **Success Criteria** (what must be TRUE):
-  1. No direct download path remains (cart download, browser ZIP, folder picker); `jszip` is gone from the project
-  2. Right-click, drag and long-press are blocked on public images on desktop, iOS and Android
-  3. Form fields still work normally and the lightbox is unaffected
+  1. Dans les stats admin, l'admin voit les vues et téléchargements ventilés par catégorie ; la répartition jour/nuit a disparu
+  2. Aucune requête, vue KPI ni code de l'app ne lit plus `is_day` ; la colonne et ses index sont retirés (ou dépréciés et documentés) sans perte de données historiques
+  3. Sur desktop, la barre du haut est plus haute, avec le logo « Ghjulianu C » et les liens plus lisibles
+  4. Le sélecteur de langue affiche « Français » / « English » en toutes lettres et se repère immédiatement (vérifier l'acquis du commit 1d39295)
 **Plans**: TBD
 **UI hint**: yes
 
-### Phase 9: Gestion de la newsletter
-**Goal**: Subscribers are confirmed, can leave in one click, are cleaned automatically, and the admin controls the list
-**Depends on**: Phase 6, Phase 5
-**Requirements**: NWS-01, NWS-02, NWS-03, NWS-04, NWS-05
+### Phase 15: Contacts pros
+**Goal**: L'admin dispose d'une liste permanente et conforme RGPD des pros qui téléchargent leur prestation depuis un album privé
+**Depends on**: Rien dans v1.2 (s'appuie sur le flux de téléchargement de v1.1) ; placée après la phase 14 selon la priorité client
+**Requirements**: PRO-01, PRO-02, PRO-03, PRO-04, PRO-05, PRO-06
 **Success Criteria** (what must be TRUE):
-  1. A person who ticked the box receives a confirmation email and is subscribed only after pressing its button
-  2. Subscriber can unsubscribe in one click from any email, including via the mail client unsubscribe header
-  3. A bounce or spam complaint removes the address automatically
-  4. Admin can view, filter and delete subscribers in the admin
-  5. Admin can export confirmed subscribers to CSV that opens correctly in Excel and is safe from formula injection
+  1. Après une demande de téléchargement depuis un album privé, l'email apparaît (ou est mis à jour) dans les contacts pros avec l'album, la date du premier et du dernier téléchargement et le nombre de demandes ; un album public n'ajoute rien
+  2. L'admin consulte la liste, cherche un email ou un album et trie par date ; les contacts issus des `download_requests` encore présents y figurent dès la mise en service
+  3. L'admin exporte les contacts en CSV qui s'ouvre correctement dans Excel, sans risque d'injection de formule
+  4. L'admin supprime un contact, qui ne réapparaît pas dans la liste ni dans l'export ; aucune requête anonyme ou authentifiée hors admin serveur ne lit la table
+  5. La politique de confidentialité FR/EN décrit la finalité, la base légale, la durée de conservation et le droit de suppression de ces contacts
 **Plans**: TBD
 **UI hint**: yes
 
-### Phase 10: Suivi des événements & KPIs admin
-**Goal**: The admin can see how the site and downloads perform, with privacy-friendly data
-**Depends on**: Phase 7, Phase 9
-**Requirements**: KPI-01, KPI-02, KPI-03, KPI-04, KPI-05, KPI-06, KPI-07
+### Phase 16: Accueil & transitions (optionnel)
+**Goal**: L'admin personnalise les visuels de l'accueil et la transition entre catégories reprend l'effet d'entrée du site
+**Depends on**: Phase 12
+**Requirements**: HOME-01, HOME-02, HOME-03, HOME-04
 **Success Criteria** (what must be TRUE):
-  1. Admin sees downloads and views with a period selector and variation versus the previous period
-  2. Admin sees favorite photos (selection adds), most downloaded photos, and top albums
-  3. Admin sees the funnel (view, request, link opened, downloaded), newsletter signup rate, subscriber growth and estimated bandwidth
-  4. Admin sees day/night split and device breakdown
-  5. Views are counted after real display, once per session and day, with bots filtered and no cookie or raw IP stored
-  6. Raw events older than about 13 months are purged while aggregates remain
+  1. Au changement de catégorie du portfolio, le visiteur voit la transition à 3 photos (une monte, une descend) reprenant l'effet d'entrée
+  2. L'admin choisit les photos de cette transition et peut la désactiver ; une fois désactivée, le changement de catégorie se fait sans transition
+  3. L'admin remplace les images de la page d'accueil et le changement est visible sur le site public
+  4. Les 4 images du « cube » de l'accueil s'affichent en grand dans une composition irrégulière, et l'admin peut les changer
 **Plans**: TBD
 **UI hint**: yes
 
@@ -100,9 +98,9 @@ v1.1 replaces the client-side photo downloads with a server-mediated flow: the v
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 5. Foundations | 0/? | Not started | - |
-| 6. Demande de téléchargement par email | 0/? | Not started | - |
-| 7. Livraison des photos | 0/? | Not started | - |
-| 8. Suppression de l'ancien système & protection UI | 0/? | Not started | - |
-| 9. Gestion de la newsletter | 0/? | Not started | - |
-| 10. Suivi des événements & KPIs admin | 0/? | Not started | - |
+| 11. Catégories de portfolio & retrait du jour/nuit | 0/? | Not started | - |
+| 12. Portfolio public par catégorie | 0/? | Not started | - |
+| 13. Albums par catégorie | 0/? | Not started | - |
+| 14. Stats par catégorie, retrait de `is_day` & barre du haut | 0/? | Not started | - |
+| 15. Contacts pros | 0/? | Not started | - |
+| 16. Accueil & transitions (optionnel) | 0/? | Not started | - |

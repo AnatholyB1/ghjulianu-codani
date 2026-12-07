@@ -61,4 +61,37 @@ Archive v1.1 : `.planning/milestones/v1.1-REQUIREMENTS.md`
 
 ## Traceability
 
-(rempli par la roadmap)
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| DN-01 | Phase 11 | Pending |
+| DN-02 | Phase 11 | Pending |
+| DN-03 | Phase 14 | Pending |
+| PCAT-01 | Phase 11 | Pending |
+| PCAT-02 | Phase 12 | Pending |
+| PCAT-03 | Phase 12 | Pending |
+| PCAT-04 | Phase 12 | Pending |
+| PCAT-05 | Phase 12 | Pending |
+| PCAT-06 | Phase 11 | Pending |
+| PCAT-07 | Phase 11 | Pending |
+| PCAT-08 | Phase 11 | Pending |
+| PCAT-09 | Phase 12 | Pending |
+| ALB-01 | Phase 13 | Pending |
+| ALB-02 | Phase 13 | Pending |
+| ALB-03 | Phase 13 | Pending |
+| ALB-04 | Phase 13 | Pending |
+| ALB-05 | Phase 13 | Pending |
+| NAV-01 | Phase 14 | Pending |
+| NAV-02 | Phase 14 | Pending |
+| STAT-01 | Phase 14 | Pending |
+| HOME-01 | Phase 16 | Pending |
+| HOME-02 | Phase 16 | Pending |
+| HOME-03 | Phase 16 | Pending |
+| HOME-04 | Phase 16 | Pending |
+| PRO-01 | Phase 15 | Pending |
+| PRO-02 | Phase 15 | Pending |
+| PRO-03 | Phase 15 | Pending |
+| PRO-04 | Phase 15 | Pending |
+| PRO-05 | Phase 15 | Pending |
+| PRO-06 | Phase 15 | Pending |
+
+**Coverage:** 30/30 v1.2 requirements mapped, no orphans, no duplicates.
