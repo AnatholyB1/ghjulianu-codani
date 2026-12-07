@@ -1,12 +1,12 @@
 ---
 gsd_state_version: 1.0
-milestone: v1.1
-milestone_name: Téléchargement par email, newsletter & KPIs admin
+milestone: v1.2
+milestone_name: Portfolio par catégories & contacts pros
 status: planning
-last_updated: "2026-11-06T23:46:17.741Z"
-last_activity: 2026-11-06
+last_updated: "2026-12-07T14:22:14.241Z"
+last_activity: 2026-12-07
 progress:
-  total_phases: 6
+  total_phases: 0
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -15,10 +15,10 @@ progress:
 
 ## Current Position
 
-Phase: 5 (Foundations) - not started
+Phase: Not started (defining requirements)
 Plan: —
-Status: Roadmap created, ready to plan Phase 5
-Last activity: 2026-11-06 — Milestone v1.1 started
+Status: Defining requirements
+Last activity: 2026-12-07 — Milestone v1.2 started
 
 ### Quick Tasks Completed
 

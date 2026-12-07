@@ -1,86 +1,64 @@
-# Requirements — v1.1 Téléchargement par email, newsletter & KPIs admin
+# Requirements: v1.2 Portfolio par catégories & contacts pros
 
-(v1.0 archived in `.planning/milestones/v1.0-REQUIREMENTS.md`)
+Source : mail client « MODIF SITE » (17/11/2026) + demande interne (contacts pros).
+Archive v1.1 : `.planning/milestones/v1.1-REQUIREMENTS.md`
 
-## v1 Requirements
+## v1.2 Requirements
 
-### Fondations (FND)
-- [ ] **FND-01**: Le visiteur peut lire une politique de confidentialité FR/EN à jour (finalités, durées de conservation, sous-traitants Resend/Supabase/Vercel, droits RGPD)
-- [ ] **FND-02**: L'admin peut envoyer des emails depuis un domaine vérifié (SPF/DKIM/DMARC) sans envoi réel depuis les previews
-- [ ] **FND-03**: Les données email, jetons et événements sont inaccessibles au public (RLS sans politique, accès serveur uniquement)
+### Suppression jour/nuit (DN)
+- [ ] **DN-01**: Le visiteur ne voit plus aucun mode jour/nuit (toggle, overlay, thème) sur le site public
+- [ ] **DN-02**: L'admin ne propose plus aucun réglage jour/nuit (portfolio, albums, photos)
+- [ ] **DN-03**: Les colonnes et index `is_day` ne sont plus lus par l'app (migration de retrait ou dépréciation documentée, sans perte de données pendant la transition)
 
-### Demande de téléchargement (REQ)
-- [ ] **REQ-01**: Le visiteur peut demander ses photos sélectionnées en saisissant son email
-- [ ] **REQ-02**: Le visiteur peut cocher une case newsletter facultative, décochée par défaut, sans que le téléchargement en dépende
-- [ ] **REQ-03**: Le visiteur reçoit un email (FR/EN) avec un lien expirant (48 h, 3 utilisations)
-- [ ] **REQ-04**: Le formulaire résiste aux abus (champ piège, limitation par IP et par email, réponse générique)
-- [ ] **REQ-05**: Le visiteur d'un album privé saisit sa clé d'accès, vérifiée côté serveur avec limitation des essais, puis suit le même flux email
+### Portfolio par catégories (PCAT)
+- [ ] **PCAT-01**: L'admin peut rattacher chaque photo du portfolio à une catégorie (une photo peut appartenir à une ou plusieurs catégories)
+- [ ] **PCAT-02**: Le visiteur sur `/portfolio` voit le portfolio de la catégorie par défaut EVENTS
+- [ ] **PCAT-03**: Le visiteur sur `/portfolio/<slug>` voit le portfolio de cette catégorie ; un slug inconnu renvoie une 404
+- [ ] **PCAT-04**: Le visiteur peut changer de catégorie via le sélecteur « PORTFOLIO | [ EVENTS ▾ ] » accompagné d'un court texte expliquant qu'on peut changer de portfolio (FR/EN)
+- [ ] **PCAT-05**: L'animation actuelle du portfolio est supprimée
+- [ ] **PCAT-06**: L'admin dispose d'une page par catégorie de portfolio, accessible depuis la page Portfolio de l'admin
+- [ ] **PCAT-07**: L'admin peut créer, renommer et supprimer une catégorie ; la catégorie par défaut EVENTS ne peut pas être supprimée
+- [ ] **PCAT-08**: L'admin peut choisir, par catégorie, un ordre manuel (glisser-déposer) ou aléatoire de l'affichage
+- [ ] **PCAT-09**: Les pages `/portfolio/<slug>` ont des métadonnées SEO propres et apparaissent dans le sitemap
 
-### Livraison (DLV)
-- [ ] **DLV-01**: Le visiteur ouvre le lien et voit une page d'accueil (vignettes, états expiré/épuisé) sans consommer d'utilisation
-- [ ] **DLV-02**: Le visiteur peut télécharger une photo seule ou toutes en un ZIP streamé, sans bloquer le serveur
-- [ ] **DLV-03**: Les fichiers livrés restent légers (WebP déjà optimisé, ZIP en mode « store », plafond de taille avec découpage en parties)
-- [ ] **DLV-04**: Chaque utilisation de lien est comptée de façon atomique et enregistrée avec le volume transféré
+### Albums (ALB)
+- [ ] **ALB-01**: Le visiteur voit une roue de défilement par catégorie d'albums (N catégories ⇒ N roues), les catégories vides sont masquées
+- [ ] **ALB-02**: Le nom de la catégorie s'affiche en haut à gauche de chaque roue
+- [ ] **ALB-03**: L'effet de défilement est nettement visible (zoom dans l'image + amplitude de défilement accrue)
+- [ ] **ALB-04**: La roue s'agrandit au survol (desktop) ou quand elle est au centre de l'écran (mobile)
+- [ ] **ALB-05**: Dans l'admin, les albums les plus récents apparaissent en haut de la liste
 
-### Suppression de l'ancien système et protection UI (PRT)
-- [ ] **PRT-01**: Tout ancien téléchargement direct (panier, ZIP navigateur, sélecteur de dossier) est supprimé, `jszip` désinstallé
-- [ ] **PRT-02**: Le clic droit, le glisser-déposer et l'appui long sont bloqués sur les images publiques seulement (pas sur les champs, sans casser la lightbox), testé iOS/Android
-- [ ] **PRT-03**: Une fonction unique choisit la source des fichiers, pour brancher des originaux privés en v1.2
+### Navigation (NAV)
+- [ ] **NAV-01**: La barre du haut est plus haute sur desktop (logo « Ghjulianu C » et liens plus lisibles)
+- [ ] **NAV-02**: Le sélecteur de langue affiche « Français » / « English » en toutes lettres, en évidence
 
-### Newsletter (NWS)
-- [ ] **NWS-01**: L'abonné confirme son inscription par un email de double opt-in (confirmation par bouton POST)
-- [ ] **NWS-02**: L'abonné peut se désinscrire en un clic (lien signé + en-têtes `List-Unsubscribe`)
-- [ ] **NWS-03**: Les rebonds et plaintes Resend suppriment automatiquement l'adresse (webhook signé)
-- [ ] **NWS-04**: L'admin peut voir, filtrer et supprimer les abonnés (droit à l'effacement)
-- [ ] **NWS-05**: L'admin peut exporter les abonnés confirmés en CSV (protégé contre l'injection de formules, accents corrects dans Excel)
+### Stats (STAT)
+- [ ] **STAT-01**: L'admin voit les KPIs ventilés par catégorie au lieu de jour/nuit
 
-### KPIs admin (KPI)
-- [ ] **KPI-01**: L'admin voit le nombre de téléchargements et de vues avec sélecteur de période et variation
-- [ ] **KPI-02**: L'admin voit les photos préférées (ajouts à la sélection) et les plus téléchargées
-- [ ] **KPI-03**: Les vues sont comptées côté client après affichage réel, dédoublonnées par session et jour, robots filtrés, sans cookie ni IP brute
-- [ ] **KPI-04**: L'admin voit le tunnel (vue → demande → lien ouvert → téléchargé) et le taux d'inscription newsletter
-- [ ] **KPI-05**: L'admin voit les albums les plus consultés/téléchargés, la répartition jour/nuit et les appareils
-- [ ] **KPI-06**: L'admin voit la bande passante estimée et la croissance des abonnés
-- [ ] **KPI-07**: Les événements bruts sont purgés après environ 13 mois, les agrégats conservés
+### Accueil & transitions (HOME)
+- [ ] **HOME-01**: Au changement de catégorie du portfolio, le visiteur voit la transition reprenant l'effet d'entrée du site (3 photos, une monte, une descend)
+- [ ] **HOME-02**: L'admin peut choisir les photos utilisées par cette transition et l'activer/désactiver
+- [ ] **HOME-03**: L'admin peut modifier les images de la page d'accueil
+- [ ] **HOME-04**: Les 4 images du « cube » de l'accueil s'affichent en grand, dans une composition irrégulière (comme la version d'origine), et l'admin peut changer ces images
+
+### Contacts pros (PRO)
+- [ ] **PRO-01**: Quand un visiteur demande un téléchargement depuis un album privé, son email est enregistré (ou mis à jour) dans une table permanente de contacts pros avec l'album, la date du premier et du dernier téléchargement et le nombre de demandes
+- [ ] **PRO-02**: L'admin voit la liste des contacts pros (email, album/prestation, dates, nombre) avec recherche et tri par date
+- [ ] **PRO-03**: L'admin peut exporter les contacts pros en CSV
+- [ ] **PRO-04**: L'admin peut supprimer un contact pro (droit à l'effacement RGPD)
+- [ ] **PRO-05**: La politique de confidentialité (FR/EN) décrit cette conservation : finalité, base légale, durée, droit de suppression
+- [ ] **PRO-06**: La table est fermée par RLS (aucun accès anon/authenticated), lue uniquement côté serveur par l'admin ; les contacts existants issus des download_requests encore présents sont importés une fois
 
 ## Future Requirements
-Éditeur d'envoi dans l'admin, originaux privés et plusieurs résolutions, cache de ZIP pré-construit, CAPTCHA, synchronisation Resend Audience, digest hebdomadaire.
+
+(aucune : le client a demandé l'intégralité du mail pour ce milestone)
 
 ## Out of Scope
-- Filigrane — écarté par le propriétaire (protection UI seulement)
-- DRM / protection serveur des fichiers — buckets publics en v1.1, originaux privés en v1.2
-- Comptes visiteurs — inutiles pour le flux par email
-- Outil d'analytics tiers — événements first-party sans cookie
+
+- Filigrane / protection supplémentaire des images : hors demande client
+- Envoi d'emails marketing aux contacts pros : la table sert au suivi, pas à la prospection (aucun consentement newsletter implicite)
+- Contacts issus des téléchargements d'albums publics ou du portfolio : seuls les albums privés (prestations) comptent
 
 ## Traceability
-| Requirement | Phase | Status |
-|-------------|-------|--------|
-| FND-01 | Phase 5 | Pending |
-| FND-02 | Phase 5 | Pending |
-| FND-03 | Phase 5 | Pending |
-| REQ-01 | Phase 6 | Pending |
-| REQ-02 | Phase 6 | Pending |
-| REQ-03 | Phase 6 | Pending |
-| REQ-04 | Phase 6 | Pending |
-| REQ-05 | Phase 6 | Pending |
-| DLV-01 | Phase 7 | Pending |
-| DLV-02 | Phase 7 | Pending |
-| DLV-03 | Phase 7 | Pending |
-| DLV-04 | Phase 7 | Pending |
-| PRT-03 | Phase 7 | Pending |
-| PRT-01 | Phase 8 | Pending |
-| PRT-02 | Phase 8 | Pending |
-| NWS-01 | Phase 9 | Pending |
-| NWS-02 | Phase 9 | Pending |
-| NWS-03 | Phase 9 | Pending |
-| NWS-04 | Phase 9 | Pending |
-| NWS-05 | Phase 9 | Pending |
-| KPI-01 | Phase 10 | Pending |
-| KPI-02 | Phase 10 | Pending |
-| KPI-03 | Phase 10 | Pending |
-| KPI-04 | Phase 10 | Pending |
-| KPI-05 | Phase 10 | Pending |
-| KPI-06 | Phase 10 | Pending |
-| KPI-07 | Phase 10 | Pending |
 
-Coverage: 27/27 mapped
+(rempli par la roadmap)
