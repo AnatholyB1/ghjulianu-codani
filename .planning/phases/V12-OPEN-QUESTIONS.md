@@ -23,3 +23,8 @@ Budget annoncé par le client : 240 € pour le mois ; le périmètre complet (t
 - C. Livrer seulement une partie de la 16 (par exemple images de l'accueil éditables, sans transition)
 
 Pas de recommandation technique : décision commerciale. Le plan de vagues actuel suppose A.
+
+## Réponses utilisateur (2026-12-07)
+1. RGPD contacts pros : intérêt légitime, conservation 3 ans après la dernière demande, purge automatique + suppression à la demande.
+2. Cube : 3 propositions irrégulières A/B/C en maquette ; le client choisit (et pourra changer en admin).
+3. Phase 16 : construite maintenant dans v1.2.
