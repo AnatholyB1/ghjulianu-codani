@@ -9,9 +9,9 @@ import { plural, type PfCategory } from './shared';
 interface Impact { photos: number; albums: number; slug: string }
 
 /** "Supprimer cette catégorie": inline confirmation with the real counts (D-08), EVENTS refused by the server (D-05). */
-export default function DangerZone({ category }: { category: PfCategory }) {
+export default function DangerZone({ category, initialImpact = null }: { category: PfCategory; /** Preview-only: opens the confirmation with these counts (used by the visual harness). */ initialImpact?: Impact | null }) {
   const router = useRouter();
-  const [impact, setImpact] = useState<Impact | null>(null);
+  const [impact, setImpact] = useState<Impact | null>(initialImpact);
   const [error, setError]   = useState('');
   const [loading, startLoad] = useTransition();
   const [deleting, startDel] = useTransition();

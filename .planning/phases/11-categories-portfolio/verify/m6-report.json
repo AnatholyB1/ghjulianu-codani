@@ -1,0 +1,77 @@
+{
+ "M6_space_arrows": {
+  "before": [
+   "dj-set-20.jpg",
+   "dj-set-21.jpg",
+   "dj-set-22.jpg",
+   "dj-set-23.jpg"
+  ],
+  "movedBy2": [
+   "dj-set-21.jpg",
+   "dj-set-22.jpg",
+   "dj-set-20.jpg",
+   "dj-set-23.jpg"
+  ],
+  "focusStillOnGrip": true,
+  "live": "Photo 2 déplacée vers la position 3 sur 12. Espace pour déposer, Échap pour annuler.",
+  "escapeRestores": true
+ },
+ "M6_tab_order": {
+  "stops": 22,
+  "rowInversions": 3,
+  "first": [
+   "Portfolio",
+   "Renommer",
+   "Manuel",
+   "Importer ici",
+   "Ajouter depuis la bibliothèq",
+   "Déplacer la photo 1, positio",
+   "Descendre dj-set-20.jpg",
+   "Catégories de dj-set-20.jpg"
+  ]
+ },
+ "M6_escape_import": {
+  "focusInside": true,
+  "closed": true,
+  "focusReturned": true
+ },
+ "M6_escape_add_from_library": {
+  "focusInside": true,
+  "closed": true,
+  "focusReturned": true
+ },
+ "M6_escape_photo_categories": {
+  "focusInside": true,
+  "closed": true,
+  "focusReturned": true
+ },
+ "M6_escape_remove_last_category": {
+  "focusInside": true,
+  "closed": true,
+  "focusReturned": true
+ },
+ "M6_escape_hub_import": {
+  "focusInside": true,
+  "closed": true,
+  "focusReturned": true
+ },
+ "M6_escape_hub_delete_photo": {
+  "focusInside": true,
+  "closed": true,
+  "focusReturned": true
+ },
+ "M6_escape_hub_assign": {
+  "focusInside": true,
+  "closed": true,
+  "focusReturned": true
+ },
+ "mobile_menu_items": [
+  "Monter",
+  "Descendre",
+  "Mettre en premier",
+  "Mettre en dernier",
+  "Catégories…",
+  "Retirer de la catégorie"
+ ],
+ "mobile_menu_escape_closes": true
+}

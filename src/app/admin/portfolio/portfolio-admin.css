@@ -237,6 +237,7 @@
 .pf .card.gap .ph img{visibility:hidden}
 .pf .btn[aria-disabled=true]{cursor:pointer}
 .pf .btn svg.i{width:16px;height:16px}
+.pf .cat-name a{min-width:var(--tap)}
 .pf .cat-name a:focus-visible{outline-offset:4px}
 @media (max-width:820px){
   .pf .lib-tools{width:100%}
