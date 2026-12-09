@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { createClient } from '@/utils/supabase/server';
+import { expireTransitionConfig } from '@/lib/transitionConfig';
 import { requireAdmin } from '@/lib/server/requireAdmin';
 import {
   COLLAGE_LAYOUTS,
@@ -99,6 +100,7 @@ export async function saveHomeSettings(input: SaveHomeInput): Promise<AccueilRes
 
     revalidatePath('/');
     revalidatePath('/portfolio', 'layout');
+    expireTransitionConfig();
     revalidatePath('/admin/accueil');
     return { ok: true };
   } catch {
@@ -128,6 +130,7 @@ export async function saveCategoryTransition(categoryId: string, photoIds: strin
     if (error) return FAIL;
 
     revalidatePath('/portfolio', 'layout');
+    expireTransitionConfig();
     revalidatePath('/admin/accueil');
     revalidatePath(`/admin/portfolio/${categoryId}`);
     return { ok: true };

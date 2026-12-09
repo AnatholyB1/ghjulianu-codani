@@ -73,13 +73,21 @@ export interface HomeData {
 
 // ── Validation ───────────────────────────────────────────────────────────
 
-/** Hosts next/image is configured for (next.config.ts remotePatterns): anything else would make <Image> throw. */
-const ALLOWED_PREFIXES = ['https://ubxllsvanurkwkohzxau.supabase.co/storage/v1/object/public/'];
+const FALLBACK_STORAGE_PREFIX = 'https://ubxllsvanurkwkohzxau.supabase.co/storage/v1/object/public/';
+
+/** Public storage prefix of the project in NEXT_PUBLIC_SUPABASE_URL (the host next.config remotePatterns allows too); safe fallback otherwise. */
+function allowedPrefixes(): string[] {
+  try {
+    const u = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? '');
+    if (u.protocol === 'https:' && u.hostname) return [`https://${u.hostname}/storage/v1/object/public/`];
+  } catch { /* unset or malformed: use the fallback */ }
+  return [FALLBACK_STORAGE_PREFIX];
+}
 
 export function isAllowedImageSrc(src: unknown): src is string {
   if (typeof src !== 'string' || src.length === 0 || src.length > 2048) return false;
   if (src.startsWith('/')) return !src.startsWith('//') && !src.includes('\\');
-  return ALLOWED_PREFIXES.some((p) => src.startsWith(p));
+  return allowedPrefixes().some((p) => src.startsWith(p));
 }
 
 export function isSiteSlot(v: unknown): v is SiteSlot {
@@ -205,6 +213,31 @@ interface TransitionSources {
   srcById: Record<string, string>;
 }
 
+const LINK_PAGE = 1000; // PostgREST max-rows: a bare select silently truncates beyond it
+const LINK_MAX_PAGES = 50;
+
+/** Every (category_id, photo_id) link in display order, paged so later categories are never truncated. */
+async function fetchAllLinks(
+  db: SupabaseClient,
+  sig: AbortSignal,
+): Promise<{ data: { category_id: string; photo_id: string }[] | null; error: unknown }> {
+  const all: { category_id: string; photo_id: string }[] = [];
+  for (let page = 0; page < LINK_MAX_PAGES; page++) {
+    const { data, error } = await db
+      .from('portfolio_photo_categories')
+      .select('category_id, photo_id, sort_order')
+      .order('sort_order', { ascending: true })
+      .order('category_id', { ascending: true })
+      .order('photo_id', { ascending: true })
+      .range(page * LINK_PAGE, page * LINK_PAGE + LINK_PAGE - 1)
+      .abortSignal(sig);
+    if (error || !data) return { data: null, error: error ?? true };
+    all.push(...(data as { category_id: string; photo_id: string }[]));
+    if (data.length < LINK_PAGE) return { data: all, error: null };
+  }
+  return { data: null, error: 'too many links' };
+}
+
 /** Reads what `buildTransitionConfig` needs. null when the links or the photos cannot be read. */
 async function readTransitionSources(
   db: SupabaseClient,
@@ -213,7 +246,7 @@ async function readTransitionSources(
 ): Promise<TransitionSources | null> {
   const [cats, links] = await Promise.all([
     db.from('categories').select('id, transition_photo_ids').abortSignal(sig),
-    db.from('portfolio_photo_categories').select('category_id, photo_id, sort_order').order('sort_order', { ascending: true }).abortSignal(sig),
+    fetchAllLinks(db, sig),
   ]);
   if (links.error || !links.data) return null;
 
@@ -243,20 +276,29 @@ async function readTransitionSources(
   return { chosen, ordered, srcById };
 }
 
+/** Throws on any read failure (so a cache wrapper never stores a failed read as "no transition"). */
+export async function readTransitionConfig(
+  db: SupabaseClient,
+  categories: { id: string; slug: string; name: string; href: string }[],
+): Promise<TransitionConfig> {
+  if (categories.length === 0) return EMPTY_TRANSITION;
+  const sig = AbortSignal.timeout(READ_TIMEOUT_MS);
+  const s = await db.from('site_settings').select('category_transition_enabled').eq('id', 1).abortSignal(sig).maybeSingle();
+  if (s.error) throw new Error('site_settings unreadable');
+  const enabled = s.data?.category_transition_enabled === true;
+  if (!enabled) return EMPTY_TRANSITION;
+  const src = await readTransitionSources(db, categories, sig);
+  if (!src) throw new Error('transition sources unreadable');
+  return buildTransitionConfig({ enabled, categories, ...src });
+}
+
 /** Never throws: any failure disables the transition (plain navigation). */
 export async function fetchTransitionConfig(
   db: SupabaseClient,
   categories: { id: string; slug: string; name: string; href: string }[],
 ): Promise<TransitionConfig> {
   try {
-    if (categories.length === 0) return EMPTY_TRANSITION;
-    const sig = AbortSignal.timeout(READ_TIMEOUT_MS);
-    const s = await db.from('site_settings').select('category_transition_enabled').eq('id', 1).abortSignal(sig).maybeSingle();
-    const enabled = !s.error && s.data?.category_transition_enabled === true;
-    if (!enabled) return EMPTY_TRANSITION;
-    const src = await readTransitionSources(db, categories, sig);
-    if (!src) return EMPTY_TRANSITION;
-    return buildTransitionConfig({ enabled, categories, ...src });
+    return await readTransitionConfig(db, categories);
   } catch {
     return EMPTY_TRANSITION;
   }

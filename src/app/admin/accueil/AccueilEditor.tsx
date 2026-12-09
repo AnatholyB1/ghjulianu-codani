@@ -85,7 +85,8 @@ export default function AccueilEditor({
   }
 
   function save() {
-    if (!dirty || saving) return;
+    // A failed read shows defaults: saving them would overwrite the real settings.
+    if (readFailed || !dirty || saving) return;
     setSaveError('');
     startSave(async () => {
       let r: Awaited<ReturnType<typeof saveHomeSettings>>;
@@ -119,7 +120,7 @@ export default function AccueilEditor({
       {readFailed && (
         <div className="callout warn" role="status">
           <AlertTriangle className="i" aria-hidden="true" />
-          <p>Les réglages de l’accueil ne sont pas lisibles pour le moment (la mise à jour de la base n’est peut-être pas encore appliquée). Les valeurs par défaut sont affichées et l’enregistrement peut échouer.</p>
+          <p>Les réglages de l’accueil ne sont pas lisibles pour le moment (la mise à jour de la base n’est peut-être pas encore appliquée). Les valeurs par défaut sont affichées et l’enregistrement est désactivé pour ne rien écraser : rechargez la page. <span lang="en">Settings could not be read: saving is disabled so nothing is overwritten. Reload the page.</span></p>
         </div>
       )}
 
@@ -245,8 +246,8 @@ export default function AccueilEditor({
 
       {/* 4. Save bar */}
       <div className="savebar">
-        <p role="status">{saveError ? <span className="err-t">{saveError}</span> : dirty ? 'Modifications non enregistrées' : 'Aucune modification'}</p>
-        <button className="btn go" type="button" disabled={!dirty || saving || busy !== null} aria-busy={saving} onClick={save}>
+        <p role="status">{readFailed ? <span className="err-t">Enregistrement désactivé : réglages illisibles / Saving disabled: settings unreadable</span> : saveError ? <span className="err-t">{saveError}</span> : dirty ? 'Modifications non enregistrées' : 'Aucune modification'}</p>
+        <button className="btn go" type="button" disabled={readFailed || !dirty || saving || busy !== null} aria-busy={saving} onClick={save}>
           {saving ? 'Enregistrement…' : 'Enregistrer'}
         </button>
       </div>
