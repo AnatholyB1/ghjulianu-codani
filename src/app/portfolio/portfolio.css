@@ -84,7 +84,7 @@
 
 /* ---- grid (D-02): CSS columns, 2 columns on phones (contract 3.3) ---- */
 .ph-grid {
-  padding: clamp(2rem, 4vw, 4rem) clamp(1rem, 3vw, 3rem) 0;
+  padding: clamp(2rem, 4vw, 4rem) clamp(1rem, 3vw, 3rem) clamp(2rem, 4vw, 3rem);
   columns: 4 180px; column-gap: clamp(10px, 1.4vmin, 20px);
 }
 @media (max-width: 560px) {

@@ -3,6 +3,9 @@ import { createClient } from '@supabase/supabase-js';
 import { albums } from '@/data/albums';
 import { fetchPortfolioIndex } from '@/lib/portfolioIndex';
 
+// Categories come from the database: never prerendered at build time (it would freeze the list).
+export const dynamic = 'force-dynamic';
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ghjulianucodani.com';
   const now  = new Date();
