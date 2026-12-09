@@ -2,12 +2,15 @@ import { requireAdminPage } from '@/lib/server/requireAdmin';
 import { createClient }    from '@/utils/supabase/server';
 import { createAlbum }     from '../../actions';
 import type { Category }   from '@/lib/db.types';
+import { sortCategories } from '@/lib/categories';
 import ImageUploadField    from '../../_components/ImageUploadField';
 
 export default async function NewAlbumPage() {
   await requireAdminPage('/admin/albums/new');
   const supabase = await createClient();
   const { data: categories } = await supabase.from('categories').select('*').order('name');
+
+  const sortedCategories = sortCategories((categories ?? []) as Category[]);
 
   return (
     <>
@@ -28,9 +31,8 @@ export default async function NewAlbumPage() {
             <input name="location" placeholder="Paris, France" style={inputS} />
           </Row>
           <Row label="CATÉGORIE">
-            <select name="category_id" style={inputS}>
-              <option value="">— Aucune —</option>
-              {categories?.map((c: Category) => (
+            <select name="category_id" defaultValue={sortedCategories[0]?.id ?? ''} style={inputS}>
+              {sortedCategories.map((c: Category) => (
                 <option key={c.id} value={c.id}>{c.name}</option>
               ))}
             </select>

@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import './telechargement.css';
-import ThemeRoot from './ThemeRoot';
 import { COPY, type Lang } from './copy';
 
 /** Header + main + footer of the delivery pages (the site chrome is hidden for this route, see SiteShell). */
@@ -18,7 +17,7 @@ export default function Shell({
   const supportEmail = process.env.SUPPORT_EMAIL;
   const supportHref = supportEmail ? `mailto:${supportEmail}` : '/contact';
   return (
-    <ThemeRoot lang={lang}>
+    <div className="dlp" lang={lang}>
       <header className="shell top">
         <Link className="brand" href="/" rel="noopener noreferrer">
           {c.brand}
@@ -41,6 +40,6 @@ export default function Shell({
           </nav>
         </div>
       </footer>
-    </ThemeRoot>
+    </div>
   );
 }

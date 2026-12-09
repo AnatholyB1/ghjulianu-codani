@@ -3,8 +3,8 @@ import { createClient }                                    from '@/utils/supabas
 import { notFound }                                         from 'next/navigation';
 import { updateAlbum, deleteAlbum, regenerateAccessKey } from '../../actions';
 import type { Category }                                     from '@/lib/db.types';
+import { sortCategories }                                   from '@/lib/categories';
 import Link                                                 from 'next/link';
-import { Sun, Moon }                                        from 'lucide-react';
 import ConfirmButton                                        from '../../_components/ConfirmButton';
 import ImageUploadField                                     from '../../_components/ImageUploadField';
 import AddAlbumPhotoForm                                    from '../../_components/AddAlbumPhotoForm';
@@ -30,6 +30,8 @@ export default async function EditAlbumPage({ params }: { params: Promise<{ id: 
   const update       = updateAlbum.bind(null, id);
   const regenKey     = regenerateAccessKey.bind(null, id);
   const del          = deleteAlbum.bind(null, id);
+
+  const sortedCategories = sortCategories((categories ?? []) as Category[]);
 
   return (
     <>
@@ -71,9 +73,8 @@ export default async function EditAlbumPage({ params }: { params: Promise<{ id: 
             <Row label="ANNÉE"><input name="year" defaultValue={album.year ?? ''} placeholder="2025" style={inputS} /></Row>
             <Row label="LIEU"><input name="location" defaultValue={album.location ?? ''} placeholder="Paris, France" style={inputS} /></Row>
             <Row label="CATÉGORIE">
-              <select name="category_id" defaultValue={album.category_id ?? ''} style={inputS}>
-                <option value="">— Aucune —</option>
-                {categories?.map((c: Category) => (
+              <select name="category_id" defaultValue={album.category_id ?? sortedCategories[0]?.id ?? ''} style={inputS}>
+                {sortedCategories.map((c: Category) => (
                   <option key={c.id} value={c.id}>{c.name}</option>
                 ))}
               </select>
@@ -96,25 +97,6 @@ export default async function EditAlbumPage({ params }: { params: Promise<{ id: 
                 <label style={radioLabel}>
                   <input type="radio" name="is_public" value="false" defaultChecked={!album.is_public} />
                   <span>PRIVÉ</span>
-                </label>
-              </div>
-            </Row>
-            <Row label="MODE JOUR/NUIT">
-              <div style={{ display: 'flex', gap: '1.5rem' }}>
-                <label style={radioLabelSm}>
-                  <input type="radio" name="is_day" value="true" defaultChecked={album.is_day === true} />
-                  <Sun size={10} style={{ color: '#c8a97e' }} />
-                  <span>JOUR</span>
-                </label>
-                <label style={radioLabelSm}>
-                  <input type="radio" name="is_day" value="false" defaultChecked={album.is_day === false} />
-                  <Moon size={10} style={{ color: '#8090b0' }} />
-                  <span>NUIT</span>
-                </label>
-                <label style={radioLabelSm}>
-                  <input type="radio" name="is_day" value="" defaultChecked={album.is_day === null} />
-                  <span style={{ color: '#7a7a74' }}>—</span>
-                  <span>NON TAGUÉ</span>
                 </label>
               </div>
             </Row>
@@ -141,7 +123,7 @@ export default async function EditAlbumPage({ params }: { params: Promise<{ id: 
           <AddAlbumPhotoForm albumId={id} />
 
           {/* Drag-to-reorder photo grid */}
-          <DraggablePhotoGrid photos={photos ?? []} albumId={id} albumIsDay={album.is_day} />
+          <DraggablePhotoGrid photos={photos ?? []} albumId={id} />
         </div>
       </div>
     </>
@@ -168,4 +150,3 @@ const btnPrimary: React.CSSProperties = { background: '#E8E4DC', color: '#080808
 const btnOutline: React.CSSProperties = { background: 'transparent', border: '1px solid rgba(255,255,255,0.15)', color: '#E8E4DC', padding: '0.35rem 0.8rem', fontSize: '0.62rem', letterSpacing: '0.1em', cursor: 'pointer', fontFamily: 'inherit', textDecoration: 'none', display: 'inline-block' };
 const btnDelete:  React.CSSProperties = { background: 'transparent', border: '1px solid rgba(200,80,80,0.3)', color: '#e07070', padding: '0.35rem 0.8rem', fontSize: '0.62rem', letterSpacing: '0.1em', cursor: 'pointer', fontFamily: 'inherit' };
 const radioLabel:   React.CSSProperties = { display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.7rem', color: '#E8E4DC', cursor: 'pointer', letterSpacing: '0.1em' };
-const radioLabelSm: React.CSSProperties = { display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.62rem', color: '#E8E4DC', cursor: 'pointer', letterSpacing: '0.1em' };

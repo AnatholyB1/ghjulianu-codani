@@ -1,0 +1,185 @@
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE SCHEMA
+CREATE FUNCTION
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+=== guard test (expect error)
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:32: ERREUR:  public.is_portfolio_admin() is missing: apply 20261107000006_portfolio_admin_rls.sql first
+CONTEXTE : fonction PL/pgSQL inline_code_block, ligne 4 à RAISE
+BEGIN
+ALTER TABLE
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:42: NOTICE:  la contrainte « categories_portfolio_order_check » de la relation « categories » n'existe pas, ignore
+ALTER TABLE
+ALTER TABLE
+INSERT 0 1
+UPDATE 1
+CREATE INDEX
+UPDATE 0
+CREATE TABLE
+CREATE INDEX
+ALTER TABLE
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:78: NOTICE:  la politique « portfolio_photo_categories_public_read » de la relation « public.portfolio_photo_categories » n'existe pas, poursuite du traitement
+DROP POLICY
+CREATE POLICY
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:82: NOTICE:  la politique « portfolio_photo_categories_admin_all » de la relation « public.portfolio_photo_categories » n'existe pas, poursuite du traitement
+DROP POLICY
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:85: ERREUR:  la fonction public.is_portfolio_admin() n'existe pas
+ASTUCE : Aucune fonction ne correspond au nom donné et aux types d'arguments.
+Vous devez ajouter des conversions explicites de type.
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:94: ERREUR:  la transaction est annulée, les commandes sont ignorées jusqu'à la fin du bloc
+de la transaction
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:98: ERREUR:  la transaction est annulée, les commandes sont ignorées jusqu'à la fin du bloc
+de la transaction
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:109: ERREUR:  la transaction est annulée, les commandes sont ignorées jusqu'à la fin du bloc
+de la transaction
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:119: ERREUR:  la transaction est annulée, les commandes sont ignorées jusqu'à la fin du bloc
+de la transaction
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:121: ERREUR:  la transaction est annulée, les commandes sont ignorées jusqu'à la fin du bloc
+de la transaction
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:124: ERREUR:  la transaction est annulée, les commandes sont ignorées jusqu'à la fin du bloc
+de la transaction
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:126: ERREUR:  la transaction est annulée, les commandes sont ignorées jusqu'à la fin du bloc
+de la transaction
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:129: ERREUR:  la transaction est annulée, les commandes sont ignorées jusqu'à la fin du bloc
+de la transaction
+ROLLBACK
+=== create guard function and fixtures
+CREATE FUNCTION
+INSERT 0 2
+INSERT 0 3
+INSERT 0 1
+INSERT 0 1
+DO
+BEGIN
+ALTER TABLE
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:42: NOTICE:  la contrainte « categories_portfolio_order_check » de la relation « categories » n'existe pas, ignore
+ALTER TABLE
+ALTER TABLE
+INSERT 0 1
+UPDATE 1
+CREATE INDEX
+UPDATE 2
+CREATE TABLE
+CREATE INDEX
+ALTER TABLE
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:78: NOTICE:  la politique « portfolio_photo_categories_public_read » de la relation « public.portfolio_photo_categories » n'existe pas, poursuite du traitement
+DROP POLICY
+CREATE POLICY
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:82: NOTICE:  la politique « portfolio_photo_categories_admin_all » de la relation « public.portfolio_photo_categories » n'existe pas, poursuite du traitement
+DROP POLICY
+CREATE POLICY
+INSERT 0 3
+UPDATE 1
+CREATE FUNCTION
+CREATE FUNCTION
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:121: NOTICE:  le trigger « categories_protect_default_del » de la relation « public.categories » n'existe pas, poursuite du traitement
+DROP TRIGGER
+CREATE TRIGGER
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:126: NOTICE:  le trigger « categories_protect_default_upd » de la relation « public.categories » n'existe pas, poursuite du traitement
+DROP TRIGGER
+CREATE TRIGGER
+COMMIT
+=== idempotent re-run
+DO
+BEGIN
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:40: NOTICE:  la colonne « is_default » de la relation « categories » existe déjà, poursuite du traitement
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:40: NOTICE:  la colonne « position » de la relation « categories » existe déjà, poursuite du traitement
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:40: NOTICE:  la colonne « portfolio_order » de la relation « categories » existe déjà, poursuite du traitement
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+INSERT 0 0
+UPDATE 1
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:55: NOTICE:  la relation « categories_one_default » existe déjà, poursuite du traitement
+CREATE INDEX
+UPDATE 2
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:71: NOTICE:  la relation « portfolio_photo_categories » existe déjà, poursuite du traitement
+CREATE TABLE
+psql:supabase/migrations/20261207000001_v12_categories_portfolio.sql:74: NOTICE:  la relation « portfolio_photo_categories_cat_order » existe déjà, poursuite du traitement
+CREATE INDEX
+ALTER TABLE
+DROP POLICY
+CREATE POLICY
+DROP POLICY
+CREATE POLICY
+INSERT 0 0
+UPDATE 0
+CREATE FUNCTION
+CREATE FUNCTION
+DROP TRIGGER
+CREATE TRIGGER
+DROP TRIGGER
+CREATE TRIGGER
+COMMIT
+=== state
+   name    |   slug    | is_default | position | portfolio_order 
+-----------+-----------+------------+----------+-----------------
+ EVENTS    | events    | t          |        0 | random
+ Corporate | corporate | f          |        1 | random
+ Djs       | djs       | f          |        2 | random
+(3 lignes)
+
+ src | sort_order |  slug  
+-----+------------+--------
+ c   |          0 | events
+ b   |          1 | events
+ a   |          2 | events
+(3 lignes)
+
+ title |  cat   
+-------+--------
+ A1    | djs
+ A2    | events
+(2 lignes)
+
+=== delete EVENTS must fail
+psql:C:/Users/Anatholy/AppData/Local/Temp/claude/s/362073874951/scratchpad/mig-test.sql:28: ERREUR:  La catégorie EVENTS est la catégorie par défaut et ne peut pas être supprimée.
+CONTEXTE : fonction PL/pgSQL categories_protect_default_del(), ligne 4 à RAISE
+psql:C:/Users/Anatholy/AppData/Local/Temp/claude/s/362073874951/scratchpad/mig-test.sql:29: ERREUR:  La catégorie EVENTS est la catégorie par défaut : elle ne peut ni perdre ce statut ni changer d'adresse.
+CONTEXTE : fonction PL/pgSQL categories_protect_default_upd(), ligne 4 à RAISE
+psql:C:/Users/Anatholy/AppData/Local/Temp/claude/s/362073874951/scratchpad/mig-test.sql:30: ERREUR:  La catégorie EVENTS est la catégorie par défaut : elle ne peut ni perdre ce statut ni changer d'adresse.
+CONTEXTE : fonction PL/pgSQL categories_protect_default_upd(), ligne 4 à RAISE
+psql:C:/Users/Anatholy/AppData/Local/Temp/claude/s/362073874951/scratchpad/mig-test.sql:31: ERREUR:  la valeur d'une clé dupliquée rompt la contrainte unique « categories_one_default »
+D�TAIL : La clé « (is_default)=(t) » existe déjà.
+psql:C:/Users/Anatholy/AppData/Local/Temp/claude/s/362073874951/scratchpad/mig-test.sql:32: ERREUR:  la nouvelle ligne de la relation « categories » viole la contrainte de vérification « categories_portfolio_order_check »
+D�TAIL : La ligne en échec contient (a66e81fd-afcd-4a4b-b92e-23fe724f9bdf, Y, y, 2026-12-09 19:30:19.359041+01, f, 0, weird).
+=== rename keeps ok, delete non-default cascades links
+UPDATE 1
+INSERT 0 2
+DELETE 1
+ links_left 
+------------
+          3
+(1 ligne)
+
+ photos_left 
+-------------
+           3
+(1 ligne)
+
+=== RLS: anon cannot write, authenticated non-admin cannot, admin can
+GRANT
+GRANT
+GRANT
+SET
+        set_config         
+---------------------------
+ {"email":"nobody@x.test"}
+(1 ligne)
+
+psql:C:/Users/Anatholy/AppData/Local/Temp/claude/s/362073874951/scratchpad/mig-test.sql:45: ERREUR:  la nouvelle ligne viole la politique de sécurité au niveau ligne pour la table « portfolio_photo_categories »
+        set_config        
+--------------------------
+ {"email":"admin@x.test"}
+(1 ligne)
+
+DELETE 1
+ admin_deleted_visible 
+-----------------------
+                     2
+(1 ligne)
+
+RESET

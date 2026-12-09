@@ -1,7 +1,6 @@
 'use client';
 
 import { useT } from '@/hooks/useT';
-import PortfolioThemeToggle from './PortfolioThemeToggle';
 
 export default function PortfolioHeading() {
   const t = useT();
@@ -11,7 +10,7 @@ export default function PortfolioHeading() {
       <p style={{ fontSize: '0.62rem', letterSpacing: '0.22em', color: 'var(--muted)', marginBottom: '0.8rem' }}>
         {t.portfolio.label}
       </p>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
+      <div>
         <h1
           style={{
             fontFamily: 'var(--font-cormorant),serif',
@@ -24,7 +23,6 @@ export default function PortfolioHeading() {
         >
           {t.portfolio.title}
         </h1>
-        <PortfolioThemeToggle />
       </div>
     </>
   );
