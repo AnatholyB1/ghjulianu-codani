@@ -1,0 +1,29 @@
+/* Tokens issus de l'admin reel (admin/layout.tsx, newsletter-admin.css, globals.css). Ne rien inventer ici. */
+:root {
+  --bg: #0a0a0a;          /* fond page admin (layout.tsx) */
+  --panel: #0e0e0e;       /* cartes, tableaux */
+  --raised: #141414;      /* lignes, tuiles */
+  --raised-2: #1a1a1a;    /* placeholders photo */
+  --text: #E8E4DC;
+  --muted: #9b9b94;       /* --muted-aa (globals.css) ; l'ancien #7a7a74 est sous AA sur #141414 */
+  --border: rgba(255,255,255,0.07);
+  --border-strong: rgba(255,255,255,0.22);
+  --accent: #c8a97e;
+  --danger: #e69a90;  --danger-bg: rgba(230,154,144,0.10);
+  --ok: #93cfa6;      --ok-bg: rgba(147,207,166,0.10);
+  --warn: #c8a97e;    --warn-bg: rgba(200,169,126,0.10);
+  --on-light: #080808;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-ui: 'Space Grotesk', system-ui, sans-serif;
+  /* echelle d'espacement 4/8 */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  /* echelle typo (rem, base 16) */
+  --t-label: 0.75rem;   /* 12px, etiquettes/puces uniquement */
+  --t-small: 0.875rem;  /* 14px */
+  --t-body: 1rem;
+  --t-lead: 1.125rem;
+  --t-h2: 1.5rem;
+  --t-h1: 2.1rem;
+  --tap: 44px;
+}
