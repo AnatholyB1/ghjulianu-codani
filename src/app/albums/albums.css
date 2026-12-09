@@ -1,0 +1,103 @@
+/* Phase 13 /albums wheels (ALB-01..04). Values: .planning/phases/13-albums-categories/design/13-DESIGN-CONTRACT.md.
+   Per-wheel custom properties driven by JS: --p (-1..1 track progress), --v (0..1 drag velocity), --x (track offset). */
+.albums {
+  --muted-aa: #9b9b94;
+  --focus: #E8E4DC;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-hover: 400ms;
+  --img-zoom: 1.3;
+  --img-shift: 15%;
+  --img-boost: 0.08;
+  --wheel-zoom: 1.15;
+  --gutter: clamp(24px, 3vw, 48px);
+  --head-h: 56px;
+  --foot-h: 20px;
+  --wheel-h: clamp(260px, 42vh, 420px);
+  background: var(--bg);
+}
+@media (min-width: 1180px) {
+  .albums { --wheel-h: clamp(300px, calc((100vh - var(--navbar-h)) / 2), 520px); }
+}
+.albums .sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.wheel {
+  --track-h: calc(var(--wheel-h) - var(--head-h) - var(--foot-h));
+  --zoom: 1; --p: 0; --v: 0; --x: 0px;
+  position: relative; height: var(--wheel-h); overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  user-select: none; -webkit-user-select: none;
+}
+.wheel-head {
+  height: var(--head-h); display: flex; align-items: baseline; gap: 16px;
+  padding: 12px var(--gutter) 0;
+}
+.wheel-head h2 {
+  font: italic 400 clamp(1.4rem, 3vw, 2.4rem) / 1 var(--font-display, var(--font-cormorant, serif));
+  text-transform: uppercase; letter-spacing: .04em; color: var(--text); margin: 0;
+}
+.wheel-head .count { font-size: .875rem; letter-spacing: .08em; color: var(--muted-aa); margin: 0; }
+
+.viewport {
+  height: var(--track-h); overflow: hidden; cursor: grab; touch-action: pan-y;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 40px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 40px), transparent 100%);
+}
+.viewport.is-dragging { cursor: grabbing; }
+.track {
+  --card-h: calc(var(--track-h) * .86);
+  display: flex; gap: 16px; list-style: none; margin: 0; height: 100%; align-items: center;
+  padding: 0 0 0 var(--gutter); width: max-content;
+  /* individual transform properties: only the enlargement (scale) is transitioned, never the drag offset */
+  translate: var(--x) 0; scale: var(--zoom); transform-origin: var(--gutter) 50%;
+  transition: scale var(--dur-hover) var(--ease-out); will-change: translate, scale;
+}
+.card { flex: none; height: var(--card-h); aspect-ratio: 9 / 16; position: relative; overflow: hidden; background: #161616; }
+.card a { position: absolute; inset: 0; display: block; text-decoration: none; color: var(--text); }
+.card img {
+  object-fit: cover; pointer-events: none;
+  transform: translateX(calc(var(--p) * var(--img-shift) * -1)) scale(calc(var(--img-zoom) + var(--v) * var(--img-boost)));
+  will-change: transform;
+}
+.card .scrim { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,8,8,.82) 0, rgba(8,8,8,0) 58%); pointer-events: none; }
+.card .ttl {
+  position: absolute; left: 12px; right: 12px; bottom: 12px; pointer-events: none;
+  font: italic 400 1.125rem / 1.15 var(--font-display, var(--font-cormorant, serif)); color: var(--text); margin: 0;
+}
+.card .lock { margin-left: 6px; color: var(--accent); font-style: normal; }
+.card a:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
+.card a:focus-visible::after { content: ""; position: absolute; inset: 4px; border: 2px solid var(--bg); pointer-events: none; }
+
+.foot { height: var(--foot-h); padding: 0 var(--gutter); display: flex; align-items: center; }
+.foot i { display: block; height: 2px; width: 100%; background: rgba(255,255,255,.12); position: relative; }
+.foot i::after {
+  content: ""; position: absolute; top: 0; height: 100%; width: 20%; background: var(--accent);
+  left: calc((var(--p) + 1) / 2 * 80%);
+}
+
+/* enlarged wheel: hover (fine pointer), keyboard focus inside, or centred on touch (JS adds .is-active) */
+@media (hover: hover) and (pointer: fine) {
+  .wheel:hover, .wheel:focus-within { --zoom: var(--wheel-zoom); }
+}
+.wheel.is-active { --zoom: var(--wheel-zoom); }
+
+@media (prefers-reduced-motion: reduce) {
+  .track { transition: none; }
+  .card img { transform: scale(var(--img-zoom)) !important; will-change: auto; }
+}
+
+/* empty state (no album at all) */
+.albums-empty {
+  min-height: calc(100vh - var(--navbar-h)); display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 16px; text-align: center; padding: 32px 16px;
+}
+.albums-empty h2 { font: italic 300 clamp(1.8rem, 5vw, 2.8rem) / 1.15 var(--font-display, var(--font-cormorant, serif)); margin: 0; }
+.albums-empty p { color: var(--muted-aa); max-width: 46ch; margin: 0; }
+.albums-empty a {
+  min-height: 44px; display: inline-flex; align-items: center; padding: 0 24px;
+  border: 1px solid var(--btn-border, rgba(255,255,255,.3)); text-decoration: none; letter-spacing: .12em;
+  font-size: .875rem; text-transform: uppercase; color: var(--text);
+}
+.albums-empty a:hover { background: var(--text); color: var(--bg); }
+.albums-empty a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
