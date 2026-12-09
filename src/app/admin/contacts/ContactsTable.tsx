@@ -56,6 +56,16 @@ export default function ContactsTable({ rows, q }: { rows: ContactRow[]; q: stri
   useEffect(() => {
     if (confirming) cancelRef.current?.focus();
   }, [confirming]);
+  // Escape cancels even when focus was lost (the clicked button is disabled while the request runs)
+  useEffect(() => {
+    if (!confirming || pending) return;
+    const id = confirming;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') cancel(id);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
   useEffect(() => {
     if (!toast) return;
     const t = setTimeout(() => setToast(null), 6000);
@@ -74,6 +84,7 @@ export default function ContactsTable({ rows, q }: { rows: ContactRow[]; q: stri
       const res = everywhere ? await deleteContactEverywhere(row.email) : await deleteContact(row.id);
       if (!res.ok) {
         setError(ERRORS[res.error ?? 'server'] ?? ERRORS.server);
+        requestAnimationFrame(() => cancelRef.current?.focus());
         return;
       }
       if (res.deleted === 0) setGone(true);
