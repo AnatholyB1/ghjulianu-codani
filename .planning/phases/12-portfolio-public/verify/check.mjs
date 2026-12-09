@@ -149,6 +149,30 @@ if (scenario === 'normal') {
     await page.screenshot({ path: join(out, 'shots', 'lightbox-d.png') });
     await page.keyboard.press('Escape'); await page.waitForTimeout(200);
     note('lightbox opens (no-scroll) and closes with Escape', lb && !(await page.evaluate(() => document.body.classList.contains('no-scroll'))));
+    // fix-12: lightbox focus management (open on a tile via keyboard, focus Close, trap Tab, restore opener)
+    {
+      await go(page, '/portfolio');
+      await page.focus('.ph-tile >> nth=1'); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+      const f0 = await page.evaluate(() => ({ lbl: document.activeElement?.getAttribute('aria-label'), dlg: document.querySelector('[role=dialog]')?.getAttribute('aria-label') }));
+      note('FIX focus: Close focused on open + dialog has aria-label', f0.lbl === 'Fermer' && !!f0.dlg, JSON.stringify(f0));
+      let escaped = false;
+      for (let i = 0; i < 12; i++) { await page.keyboard.press('Tab'); if (!(await page.evaluate(() => !!document.activeElement?.closest('[role=dialog]')))) { escaped = true; break; } }
+      for (let i = 0; i < 12; i++) { await page.keyboard.press('Shift+Tab'); if (!(await page.evaluate(() => !!document.activeElement?.closest('[role=dialog]')))) { escaped = true; break; } }
+      note('FIX focus trap: 12 Tab + 12 Shift+Tab never leave the dialog', !escaped);
+      await page.keyboard.press('Escape'); await page.waitForTimeout(200);
+      const back = await page.evaluate(() => document.activeElement?.getAttribute('aria-label'));
+      note('FIX focus restored to the opening tile after Escape', /photo 2 sur/.test(back || ''), String(back));
+    }
+    // fix-12: og:image stable across requests in random mode; invalid percent-escape slug is a 404; one redirect hop
+    {
+      const og = [];
+      for (let i = 0; i < 3; i++) { const h = await (await fetch(BASE + '/portfolio')).text(); og.push((h.match(/property="og:image" content="([^"]+)"/) || [])[1]); }
+      note('FIX og:image identical on 3 curls (random mode)', !!og[0] && og[0] === og[1] && og[1] === og[2], og.join(' | '));
+      const bad = await fetch(BASE + '/portfolio/%E0%A4%A', { redirect: 'manual' });
+      note('FIX /portfolio/%E0%A4%A is 404 (not 500)', bad.status === 404, `status ${bad.status}`);
+      const slash = await fetch(BASE + '/portfolio/events/', { redirect: 'manual' });
+      note('INFO /portfolio/events/ redirect hops', true, `${slash.status} ${slash.headers.get('location')}`);
+    }
     // random order: two loads give different first photos at least once in 6 tries
     const firsts = new Set();
     for (let i = 0; i < 6; i++) { await go(page, '/portfolio'); firsts.add(await page.getAttribute('.ph-tile img >> nth=0', 'src')); }
@@ -217,6 +241,8 @@ if (scenario === 'single') {
     await shoot(page, 's6-single-category', { lang, vk });
     await ctx.close();
   }
+  const smSingle = await (await fetch(BASE + '/sitemap.xml')).text();
+  note('FIX sitemap keeps /portfolio when the default category has photos', /<loc>[^<]*\/portfolio<\/loc>/.test(smSingle));
 }
 
 if (scenario === 'none') {
@@ -226,6 +252,8 @@ if (scenario === 'none') {
     await shoot(page, 's7-portfolio-empty', { lang, vk });
     await ctx.close();
   }
+  const smNone = await (await fetch(BASE + '/sitemap.xml')).text();
+  note('FIX sitemap omits /portfolio when the default category is empty', !/<loc>[^<]*\/portfolio<\/loc>/.test(smNone));
 }
 
 if (scenario === 'nojs') {

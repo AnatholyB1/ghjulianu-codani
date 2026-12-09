@@ -12,7 +12,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${base}`,            lastModified: now, changeFrequency: 'monthly',  priority: 1.0 },
-    { url: `${base}/portfolio`,  lastModified: now, changeFrequency: 'weekly',   priority: 0.9 },
     { url: `${base}/albums`,     lastModified: now, changeFrequency: 'weekly',   priority: 0.9 },
     { url: `${base}/about`,      lastModified: now, changeFrequency: 'yearly',   priority: 0.6 },
     { url: `${base}/contact`,    lastModified: now, changeFrequency: 'yearly',   priority: 0.7 },
@@ -27,20 +26,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority:        0.8,
   }));
 
-  return [...staticRoutes, ...(await categoryRoutes(base, now)), ...albumRoutes];
+  const { routes: categoryEntries, defaultHasPhotos } = await categoryRoutes(base, now);
+  // /portfolio is noindex when the default category is empty: keep it out of the sitemap then. On a read error
+  // (unknown state) keep it, as before.
+  const portfolioRoute: MetadataRoute.Sitemap = defaultHasPhotos
+    ? [{ url: `${base}/portfolio`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 }]
+    : [];
+  return [staticRoutes[0], ...portfolioRoute, ...staticRoutes.slice(1), ...categoryEntries, ...albumRoutes];
 }
 
 /**
  * One entry per non-default category that has at least one photo (D-10; the default one is /portfolio itself).
  * Anonymous read, no cookies. On any read error the sitemap simply stays the static one: it must never throw.
  */
-async function categoryRoutes(base: string, now: Date): Promise<MetadataRoute.Sitemap> {
+async function categoryRoutes(
+  base: string,
+  now: Date,
+): Promise<{ routes: MetadataRoute.Sitemap; defaultHasPhotos: boolean }> {
   try {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-    if (!url || !key) return [];
+    if (!url || !key) return { routes: [], defaultHasPhotos: true };
     const index = await fetchPortfolioIndex(createClient(url, key, { auth: { persistSession: false } }));
-    return index.categories
+    if (!index.ok) return { routes: [], defaultHasPhotos: true };
+    const routes = index.categories
       .filter((c) => !c.is_default && c.photoCount > 0)
       .map((c) => ({
         url:             `${base}/portfolio/${encodeURIComponent(c.slug)}`,
@@ -48,7 +57,9 @@ async function categoryRoutes(base: string, now: Date): Promise<MetadataRoute.Si
         changeFrequency: 'weekly' as const,
         priority:        0.8,
       }));
+    const def = index.categories.find((c) => c.is_default);
+    return { routes, defaultHasPhotos: !def || def.photoCount > 0 };
   } catch {
-    return [];
+    return { routes: [], defaultHasPhotos: true };
   }
 }
