@@ -20,12 +20,11 @@ export default function AlbumSortableList({ initialAlbums }: { initialAlbums: Al
   const [filter,   setFilter]   = useState<string>(ALL);
   const [status,   setStatus]   = useState<{ kind: 'saving' | 'saved' | 'error' | 'sorted'; text: string } | null>(null);
   const [confirming, setConfirming] = useState(false);
-  const [announce, setAnnounce] = useState('');
   const [, startTransition] = useTransition();
 
   const dragIdx = useRef<number | null>(null);
   const confirmCancel = useRef<HTMLButtonElement>(null);
-  const handles = useRef(new Map<string, HTMLButtonElement>());
+  const before = useRef<AlbumRow[] | null>(null);   // order at drag start, restored if saving fails
 
   /* Category chips, in the order the categories first appear (albums are the only source on this page). */
   const chips = useMemo(() => {
@@ -45,7 +44,7 @@ export default function AlbumSortableList({ initialAlbums }: { initialAlbums: Al
     [albums],
   );
 
-  function persist(next: AlbumRow[]) {
+  function persist(next: AlbumRow[], previous: AlbumRow[] | null) {
     setStatus({ kind: 'saving', text: 'Enregistrement…' });
     startTransition(async () => {
       try {
@@ -53,13 +52,14 @@ export default function AlbumSortableList({ initialAlbums }: { initialAlbums: Al
         setStatus({ kind: 'saved', text: 'Ordre sauvegardé' });
         setTimeout(() => setStatus((s) => (s?.kind === 'saved' ? null : s)), 2500);
       } catch {
-        setStatus({ kind: 'error', text: 'L’ordre n’a pas été enregistré. Réessayez.' });
+        if (previous) setAlbums(previous);   // roll the list back to what is actually stored
+        setStatus({ kind: 'error', text: 'L’ordre n’a pas été enregistré ; l’ancien ordre est rétabli. Réessayez.' });
       }
     });
   }
 
   /* ── native drag and drop (whole list view only) ─────────────── */
-  function onDragStart(i: number) { dragIdx.current = i; }
+  function onDragStart(i: number) { dragIdx.current = i; before.current = albums; }
   function onDragEnter(i: number) {
     if (dragIdx.current === null || dragIdx.current === i) return;
     const reordered = [...albums];
@@ -69,33 +69,27 @@ export default function AlbumSortableList({ initialAlbums }: { initialAlbums: Al
     setAlbums(reordered);
   }
   function onDragEnd() {
+    const moved = dragIdx.current !== null;
     dragIdx.current = null;
-    persist(albums);
-  }
-
-  /* ── keyboard alternative to dragging (WCAG 2.5.7): Up / Down on the handle ── */
-  function onHandleKey(e: React.KeyboardEvent, i: number) {
-    if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
-    e.preventDefault();
-    const j = e.key === 'ArrowUp' ? i - 1 : i + 1;
-    if (j < 0 || j >= albums.length) return;
-    const next = [...albums];
-    [next[i], next[j]] = [next[j], next[i]];
-    setAlbums(next);
-    setAnnounce(`Position ${j + 1} sur ${albums.length}`);
-    persist(next);
-    const id = next[j].id;
-    requestAnimationFrame(() => handles.current.get(id)?.focus());
+    const previous = before.current;
+    before.current = null;
+    // Nothing moved (dropped where it started): no write.
+    if (!moved || !previous || previous.every((a, k) => a.id === albums[k]?.id)) return;
+    persist(albums, previous);
   }
 
   function runSortByDate() {
     setConfirming(false);
     setStatus({ kind: 'saving', text: 'Tri en cours…' });
     startTransition(async () => {
-      const r = await sortAlbumsByDate();
-      if (!r.ok) { setStatus({ kind: 'error', text: r.error }); return; }
-      setAlbums((prev) => [...prev].sort((a, b) => (a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : 0)));
-      setStatus({ kind: 'sorted', text: 'Albums triés par date : les plus récents sont en haut.' });
+      try {
+        const r = await sortAlbumsByDate();
+        if (!r.ok) { setStatus({ kind: 'error', text: r.error }); return; }
+        setAlbums((prev) => [...prev].sort((a, b) => (a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : 0)));
+        setStatus({ kind: 'sorted', text: 'Albums triés par date : les plus récents sont en haut.' });
+      } catch {
+        setStatus({ kind: 'error', text: 'Le tri n’a pas pu être enregistré (session expirée ?). Rechargez la page puis réessayez.' });
+      }
     });
   }
 
@@ -153,7 +147,6 @@ export default function AlbumSortableList({ initialAlbums }: { initialAlbums: Al
       <div className="aa-status" role="status" aria-live="polite">
         {status && <span className={`aa-st-${status.kind}`}>{status.text}</span>}
       </div>
-      <p className="sr-only-aa" aria-live="polite">{announce}</p>
 
       {filtering && (
         <p className="aa-hint">Réorganisation disponible uniquement dans la vue « Toutes » : l’ordre est global.</p>
@@ -171,17 +164,7 @@ export default function AlbumSortableList({ initialAlbums }: { initialAlbums: Al
               onDragEnter={filtering ? undefined : () => onDragEnter(i)}
               onDragEnd={filtering ? undefined : onDragEnd}
             >
-              {!filtering && (
-                <button
-                  type="button"
-                  className="aa-handle"
-                  aria-label={`Déplacer « ${album.title} » (flèches haut et bas)`}
-                  ref={(el) => { if (el) handles.current.set(album.id, el); else handles.current.delete(album.id); }}
-                  onKeyDown={(e) => onHandleKey(e, i)}
-                >
-                  ⠿
-                </button>
-              )}
+              {!filtering && <span className="aa-handle" aria-hidden="true">⠿</span>}
               {album.cover_url
                 // eslint-disable-next-line @next/next/no-img-element
                 ? <img className="aa-thumb" src={album.cover_url} alt="" draggable={false} />
@@ -211,7 +194,7 @@ export default function AlbumSortableList({ initialAlbums }: { initialAlbums: Al
       </ul>
 
       {!filtering && (
-        <p className="aa-hint">Glissez les lignes, ou utilisez les flèches haut et bas sur la poignée, pour changer l’ordre. Sauvegarde automatique.</p>
+        <p className="aa-hint">Glissez les lignes pour changer l’ordre (sauvegarde automatique), ou utilisez « Trier par date ».</p>
       )}
     </div>
   );
