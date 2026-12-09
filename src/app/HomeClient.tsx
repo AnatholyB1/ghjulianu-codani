@@ -432,6 +432,8 @@ export default function HomeClient({
                         fontWeight:    300,
                         color:         'var(--text)',
                         flex:          1,
+                        minWidth:      0,
+                        overflowWrap:  'anywhere',
                         transition:    'color 0.2s',
                       }}
                         className="event-title"

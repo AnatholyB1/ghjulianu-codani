@@ -1,5 +1,14 @@
 import type { NextConfig } from "next";
 
+/** Storage host of the project in NEXT_PUBLIC_SUPABASE_URL (same source as src/lib/siteSettings.ts); fallback to the production project. */
+function supabaseHost(): string {
+  try {
+    const u = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? '');
+    if (u.protocol === 'https:' && u.hostname) return u.hostname;
+  } catch { /* unset or malformed */ }
+  return 'ubxllsvanurkwkohzxau.supabase.co';
+}
+
 const nextConfig: NextConfig = {
   reactCompiler: true,
 
@@ -38,7 +47,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'ubxllsvanurkwkohzxau.supabase.co',
+        hostname: supabaseHost(),
         pathname: '/storage/v1/object/public/**',
       },
       {
