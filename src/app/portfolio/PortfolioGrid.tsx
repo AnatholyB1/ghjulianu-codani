@@ -1,149 +1,102 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image    from 'next/image';
+import Image from 'next/image';
 import Lightbox from '@/components/Lightbox';
-import type { PortfolioPhoto } from '@/lib/db.types';
-import { createClient } from '@/utils/supabase/client';
-import { getDefaultCategory, getPortfolioPhotos } from '@/lib/categories';
-import { useT }         from '@/hooks/useT';
+import { useT } from '@/hooks/useT';
 
-type LBPhoto = { src: string; width: number; height: number; alt: string; context?: string };
+export interface GridPhoto {
+  id: string;
+  src: string;
+  width: number;
+  height: number;
+  alt: string | null;
+}
 
-function PhotoCard({
-  src, width, height, alt, index, onClick,
+/**
+ * Presentation only (D-02): the photos arrive already ordered from the server component.
+ * The scroll-in reveal is kept (D-08) but is pure enhancement: tiles are visible in the server HTML, and
+ * portfolio.css only hides/animates them from 1100px up and never under prefers-reduced-motion.
+ */
+function Tile({
+  photo, index, total, label, onOpen, priority,
 }: {
-  src: string; width: number; height: number; alt?: string;
-  index: number; onClick: () => void;
+  photo: GridPhoto; index: number; total: number; label: string; onOpen: () => void; priority: boolean;
 }) {
-  const ref              = useRef<HTMLDivElement>(null);
-  const [vis,  setVis]   = useState(false);
-  const [hov,  setHov]   = useState(false);
+  const t = useT();
+  const ref = useRef<HTMLButtonElement>(null);
+  const [waiting, setWaiting] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const obs = new IntersectionObserver(
-      ([entry]) => setVis(entry.isIntersecting),
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setWaiting(false);
+          obs.disconnect(); // reveal once
+        } else {
+          setWaiting(true); // below the fold: wait for the scroll
+        }
+      },
       { threshold: 0.08, rootMargin: '0px 0px -40px 0px' },
     );
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
 
-  const delay = (index % 4) * 60;
-
   return (
-    <div
+    <button
       ref={ref}
-      style={{
-        breakInside:  'avoid',
-        marginBottom: 'clamp(10px,1.4vmin,20px)',
-        display:      'block',
-        position:     'relative',
-        opacity:       vis ? 1 : 0,
-        transform:     vis ? 'translateY(0) scale(1)' : 'translateY(32px) scale(0.97)',
-        transition:   `opacity 0.7s cubic-bezier(0.22,1,0.36,1) ${delay}ms,
-                       transform 0.7s cubic-bezier(0.22,1,0.36,1) ${delay}ms`,
-      }}
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
+      type="button"
+      className="ph-tile"
+      data-waiting={waiting ? 'true' : undefined}
+      style={{ ['--ph-delay' as string]: `${(index % 4) * 60}ms` }}
+      aria-label={t.portfolio.openPhoto.replace('{i}', String(index + 1)).replace('{n}', String(total))}
+      onClick={onOpen}
     >
-      {/* image */}
-      <div
-        onClick={onClick}
-        style={{ overflow: 'hidden', cursor: 'zoom-in', display: 'block' }}
-      >
-        <Image
-          src={src}
-          alt={alt ?? ''}
-          width={width}
-          height={height}
-          draggable={false}
-          style={{
-            display:        'block',
-            width:          '100%',
-            height:         'auto',
-            transform:      hov ? 'scale(1.025)' : 'scale(1)',
-            transition:     'transform 0.5s cubic-bezier(0.22,1,0.36,1)',
-            userSelect:     'none',
-            WebkitUserSelect: 'none',
-            pointerEvents:  'none',
-          }}
-        />
-      </div>
-    </div>
+      <Image
+        src={photo.src}
+        alt={photo.alt?.trim() || t.portfolio.photoAlt.replace('{NAME}', label).replace('{i}', String(index + 1))}
+        width={photo.width}
+        height={photo.height}
+        sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 25vw"
+        priority={priority}
+        draggable={false}
+      />
+    </button>
   );
 }
 
-export default function PortfolioGrid() {
+export default function PortfolioGrid({ photos, slug, name }: { photos: GridPhoto[]; slug: string; name: string }) {
   const t = useT();
-  const [photos,   setPhotos]   = useState<PortfolioPhoto[]>([]);
   const [lightbox, setLightbox] = useState<number | null>(null);
-  const [loading,  setLoading]  = useState(true);
+  const label = name.toLocaleUpperCase('fr');
 
-  // Until phase 12 (category selector) the portfolio shows the default category (EVENTS),
-  // in that category's own order mode (random = a fresh shuffle on every visit).
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      const supabase = createClient();
-      const cat = await getDefaultCategory(supabase);
-      const list = cat ? await getPortfolioPhotos(cat.id, cat.portfolio_order, supabase) : [];
-      if (!cancelled) {
-        setPhotos(list);
-        setLoading(false);
-      }
-    })();
-    return () => { cancelled = true; };
-  }, []);
-
-  const lbPhotos: LBPhoto[] = photos.map((p) => ({
-    src: p.src, width: p.width, height: p.height, alt: p.alt ?? '', context: 'Portfolio',
+  const lbPhotos = photos.map((p, i) => ({
+    src: p.src,
+    width: p.width,
+    height: p.height,
+    alt: p.alt?.trim() || t.portfolio.photoAlt.replace('{NAME}', label).replace('{i}', String(i + 1)),
+    context: 'Portfolio',
   }));
 
   return (
     <>
-      <div
-        style={{
-          position:   'relative',
-        }}
-      >
-        <div
-          aria-live="polite"
-          aria-atomic="true"
-          style={{
-            position:   'absolute',
-            width:      1,
-            height:     1,
-            overflow:   'hidden',
-            clip:       'rect(0,0,0,0)',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          {loading ? t.portfolio.loading : `${photos.length} ${t.portfolio.loaded}`}
-        </div>
-
-        {!loading && photos.length === 0 ? (
-          <div className="text-center py-8 text-sm opacity-60">
-            {t.portfolio.empty}
-          </div>
-        ) : (
-          <section style={{ padding: 'clamp(2rem,4vw,4rem) clamp(1rem,3vw,3rem)', columns: '4 180px', columnGap: 'clamp(10px,1.4vmin,20px)' }}>
-            {photos.map((photo, i) => (
-              <PhotoCard
-                key={photo.id}
-                src={photo.src}
-                width={photo.width}
-                height={photo.height}
-                alt={photo.alt ?? ''}
-                index={i}
-                onClick={() => setLightbox(i)}
-              />
-            ))}
-          </section>
-        )}
-      </div>
+      {/* data-track-category: contract C2, read by the phase 14 audience tracking. */}
+      <section className="ph-grid" data-track-category={slug} aria-label={label}>
+        {photos.map((photo, i) => (
+          <Tile
+            key={photo.id}
+            photo={photo}
+            index={i}
+            total={photos.length}
+            label={label}
+            priority={i < 4}
+            onOpen={() => setLightbox(i)}
+          />
+        ))}
+      </section>
 
       {lightbox !== null && (
         <Lightbox
