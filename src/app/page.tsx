@@ -8,7 +8,6 @@ import { useState, useEffect, useRef } from 'react';
 import { createClient } from '@/utils/supabase/client';
 import type { Album } from '@/lib/db.types';
 import { useT } from '@/hooks/useT';
-import { useDayNight } from '@/hooks/useDayNight';
 
 /** Wraps matching words with accent colour */
 function HiText({ text, words }: { text: string; words: string[] }) {
@@ -28,7 +27,6 @@ function HiText({ text, words }: { text: string; words: string[] }) {
 
 export default function HomePage() {
   const t = useT();
-  const { mode } = useDayNight();
   const [showIntro,     setShowIntro]     = useState(false);
   const [heroReady,     setHeroReady]     = useState(false);
   const [loadProgress,  setLoadProgress]  = useState(0);
@@ -219,7 +217,7 @@ export default function HomePage() {
           priority
           style={{ objectFit: 'cover', objectPosition: 'center' }}
         />
-        <div style={{ position: 'absolute', inset: 0, background: mode === 'day' ? 'linear-gradient(0deg,rgba(8,8,8,0.75) 0%,rgba(8,8,8,0.12) 50%,transparent 100%)' : 'linear-gradient(0deg,rgba(8,8,8,0.95) 0%,rgba(8,8,8,0.18) 50%,transparent 100%)' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg,rgba(8,8,8,0.95) 0%,rgba(8,8,8,0.18) 50%,transparent 100%)' }} />
 
         <div style={{ position: 'relative', zIndex: 2, padding: 'clamp(2rem,5vw,5rem)', maxWidth: '820px' }}>
           <h1

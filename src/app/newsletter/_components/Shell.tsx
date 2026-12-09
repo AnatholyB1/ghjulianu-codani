@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import ThemeToggle from './ThemeToggle';
 import { COPY, type NlLang } from '../copy';
 import '../newsletter.css';
 
@@ -13,7 +12,6 @@ export default function Shell({ lang, children }: { lang: NlLang; children: Reac
         <Link className="nlp-wordmark" href="/">
           Ghjulianu Codani
         </Link>
-        <ThemeToggle label={c.toggle} />
       </header>
       <main className="nlp-page">{children}</main>
       <footer className="nlp-foot">

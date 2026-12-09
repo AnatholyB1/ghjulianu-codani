@@ -10,7 +10,6 @@ export const COPY = {
     back: 'Retour au site',
     legal: 'Mentions légales',
     privacy: 'Politique de confidentialité',
-    toggle: 'Basculer jour / nuit',
     busy: 'Confirmation…',
     unsubBusy: 'Désinscription…',
     confirm: {
@@ -76,7 +75,6 @@ export const COPY = {
     back: 'Back to site',
     legal: 'Legal notice',
     privacy: 'Privacy policy',
-    toggle: 'Toggle day / night',
     busy: 'Confirming…',
     unsubBusy: 'Unsubscribing…',
     confirm: {

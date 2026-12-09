@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Cormorant_Garamond, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import SiteShell from '@/components/SiteShell';
-import ThemeProvider from '@/components/ThemeProvider';
 import ImageProtection from '@/components/ImageProtection';
 import { Analytics } from '@vercel/analytics/next';
 
@@ -106,31 +105,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fr" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try {
-  if (window.location.pathname === '/portfolio') {
-    var s = localStorage.getItem('day-night-storage');
-    if (s) {
-      var parsed = JSON.parse(s);
-      if (parsed && parsed.state && parsed.state.mode === 'day') {
-        document.documentElement.classList.add('day');
-      }
-    }
-  }
-} catch(e) {}`,
-          }}
-        />
-        <link rel="preload" as="video" href="/transitions/day-to-night.mp4" type="video/mp4" />
-        <link rel="preload" as="video" href="/transitions/night-to-day.mp4" type="video/mp4" />
-      </head>
       <body className={`${cormorant.variable} ${space.variable}`}>
-        <ThemeProvider>
-          <ImageProtection />
-          <SiteShell>{children}</SiteShell>
-          <Analytics />
-        </ThemeProvider>
+        <ImageProtection />
+        <SiteShell>{children}</SiteShell>
+        <Analytics />
       </body>
     </html>
   );

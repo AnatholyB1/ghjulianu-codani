@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import './telechargement.css';
-import ThemeRoot from './ThemeRoot';
 import { COPY, type Lang } from './copy';
 
 /** Page error (landing GET threw). Opening the page never consumes anything. */
@@ -10,7 +9,7 @@ export default function DeliveryError({ reset }: { error: Error; reset: () => vo
   const lang: Lang = typeof navigator !== 'undefined' && /^en/i.test(navigator.language) ? 'en' : 'fr';
   const c = COPY[lang];
   return (
-    <ThemeRoot lang={lang}>
+    <div className="dlp" lang={lang}>
       <header className="shell top">
         <Link className="brand" href="/" rel="noopener noreferrer">{c.brand}</Link>
       </header>
@@ -28,6 +27,6 @@ export default function DeliveryError({ reset }: { error: Error; reset: () => vo
         </div>
       </main>
       <footer className="foot"><div className="shell"><p>{c.footNote}</p></div></footer>
-    </ThemeRoot>
+    </div>
   );
 }
