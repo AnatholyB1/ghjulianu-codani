@@ -170,6 +170,19 @@ export async function deleteCategory(id: string) {
 
 // ── ALBUMS ─────────────────────────────────────────────────────
 
+/**
+ * D-11: an album always has a category. An empty or unknown value falls back to the default category (EVENTS).
+ * Returns null only if the default category itself cannot be read.
+ */
+async function resolveAlbumCategoryId(supabase: Awaited<ReturnType<typeof createClient>>, raw: FormDataEntryValue | null): Promise<string | null> {
+  if (isUuid(raw)) {
+    const { data } = await supabase.from('categories').select('id').eq('id', raw).maybeSingle();
+    if (data?.id) return data.id as string;
+  }
+  const { data: def } = await supabase.from('categories').select('id').eq('is_default', true).maybeSingle();
+  return (def?.id as string | undefined) ?? null;
+}
+
 export async function createAlbum(formData: FormData) {
   await requireAdmin();
   const supabase    = await createClient();
@@ -177,16 +190,20 @@ export async function createAlbum(formData: FormData) {
   const slug        = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
   const year        = (formData.get('year') as string) || null;
   const location    = (formData.get('location') as string) || null;
-  const category_id = (formData.get('category_id') as string) || null;
+  const category_id = await resolveAlbumCategoryId(supabase, formData.get('category_id'));
   const description = (formData.get('description') as string) || null;
   const cover_url   = (formData.get('cover_url') as string) || null;
   const bg_url      = (formData.get('background_url') as string) || null;
   const is_public   = formData.get('is_public') === 'true';
   const access_key  = is_public ? null : generateAccessCode();
 
+  // ALB-05 / D-09: a new album goes on top of the list (admin and public order are sort_order DESC).
+  const { data: top } = await supabase.from('albums').select('sort_order').order('sort_order', { ascending: false }).limit(1).maybeSingle();
+  const sort_order = ((top?.sort_order as number | undefined) ?? 0) + 1;
+
   const { data, error } = await supabase
     .from('albums')
-    .insert({ title, slug, year, location, category_id, description, cover_url, background_url: bg_url, is_public, access_key })
+    .insert({ title, slug, year, location, category_id, sort_order, description, cover_url, background_url: bg_url, is_public, access_key })
     .select('id')
     .single();
 
@@ -202,7 +219,7 @@ export async function updateAlbum(id: string, formData: FormData) {
   const title       = (formData.get('title') as string).trim();
   const year        = (formData.get('year') as string) || null;
   const location    = (formData.get('location') as string) || null;
-  const category_id = (formData.get('category_id') as string) || null;
+  const category_id = await resolveAlbumCategoryId(supabase, formData.get('category_id'));
   const description = (formData.get('description') as string) || null;
   const cover_url   = (formData.get('cover_url') as string) || null;
   const bg_url      = (formData.get('background_url') as string) || null;
@@ -252,6 +269,23 @@ export async function reorderAlbums(orderedIds: string[]) {
   if (failed?.error) throw new Error(failed.error.message);
   revalidatePath('/admin/albums');
   revalidatePath('/albums');
+}
+
+/**
+ * ALB-05 / D-09: rewrites sort_order from created_at (newest = highest = first in the lists).
+ * Replaces the manual order, which is why the UI asks for confirmation first.
+ */
+export async function sortAlbumsByDate(): Promise<ActionResult<{ count: number }>> {
+  await requireAdmin();
+  const supabase = await createClient();
+  const { data, error } = await supabase.from('albums').select('id').order('created_at', { ascending: false }).order('id');
+  if (error) return { ok: false, error: 'La liste des albums n’a pas pu être lue. Réessayez.' };
+  const ids = (data ?? []).map((a) => a.id as string);
+  const results = await Promise.all(ids.map((id, idx) => supabase.from('albums').update({ sort_order: ids.length - idx }).eq('id', id)));
+  if (results.some((r) => r.error)) return { ok: false, error: 'Le tri n’a pas été enregistré en entier. Réessayez.' };
+  revalidatePath('/admin/albums');
+  revalidatePath('/albums');
+  return { ok: true, count: ids.length };
 }
 
 export async function regenerateAccessKey(id: string) {
