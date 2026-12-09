@@ -1,0 +1,143 @@
+{
+ "results": [
+  {
+   "id": "P16-A11 layout a renders .cube-a with 4 tiles (d)",
+   "ok": true,
+   "detail": "cube cube-a anim in"
+  },
+  {
+   "id": "P16-A10 cube width at 1440 (a)",
+   "ok": true,
+   "detail": "641 x 720 px"
+  },
+  {
+   "id": "geometry a desktop matches contract 2.2 (+-0.6 %)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "P16-A11 layout a renders .cube-a with 4 tiles (m)",
+   "ok": true,
+   "detail": "cube cube-a anim in"
+  },
+  {
+   "id": "P16-A13 mobile cube a: no horizontal overflow, height 640",
+   "ok": true,
+   "detail": "h=640"
+  },
+  {
+   "id": "P16-A11 layout b renders .cube-b with 4 tiles (d)",
+   "ok": true,
+   "detail": "cube cube-b anim in"
+  },
+  {
+   "id": "P16-A10 cube width at 1440 (b)",
+   "ok": true,
+   "detail": "641 x 720 px"
+  },
+  {
+   "id": "geometry b desktop matches contract 2.2 (+-0.6 %)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "P16-A11 layout b renders .cube-b with 4 tiles (m)",
+   "ok": true,
+   "detail": "cube cube-b anim in"
+  },
+  {
+   "id": "P16-A13 mobile cube b: no horizontal overflow, height 640",
+   "ok": true,
+   "detail": "h=640"
+  },
+  {
+   "id": "P16-A11 layout c renders .cube-c with 4 tiles (d)",
+   "ok": true,
+   "detail": "cube cube-c anim in"
+  },
+  {
+   "id": "P16-A10 cube width at 1440 (c)",
+   "ok": true,
+   "detail": "641 x 720 px"
+  },
+  {
+   "id": "geometry c desktop matches contract 2.2 (+-0.6 %)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "P16-A11 layout c renders .cube-c with 4 tiles (m)",
+   "ok": true,
+   "detail": "cube cube-c anim in"
+  },
+  {
+   "id": "P16-A13 mobile cube c: no horizontal overflow, height 640",
+   "ok": true,
+   "detail": "h=640"
+  },
+  {
+   "id": "P16-A12 empty site_images: the 8 static originals are served",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "P16-A12 custom hero + custom collage_1 served, alt text from the admin",
+   "ok": true,
+   "detail": "{\"a\":[\"Cube perso un\",\"Ambiance de festival\",\"Moment capturé\",\"Soirée ONESH\"],\"h\":\"Hero perso\"}"
+  },
+  {
+   "id": "custom intro_center image is the one preloaded/shown by the intro",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "missing image (404) falls back to the static original, tile not empty",
+   "ok": true,
+   "detail": "http://localhost:3107/_next/image?url=/IMG_1022-2.jpg&w=640&q=75"
+  },
+  {
+   "id": "src on a non-allowed host is ignored (static original), default alt",
+   "ok": true,
+   "detail": "Moment capturé"
+  },
+  {
+   "id": "failure path \"row absent\": 200, composition A, static hero, never crashes",
+   "ok": true,
+   "detail": "status 200 in 218 ms"
+  },
+  {
+   "id": "failure path \"tables missing (migration not applied)\": 200, composition A, static hero, never crashes",
+   "ok": true,
+   "detail": "status 200 in 215 ms"
+  },
+  {
+   "id": "failure path \"database error 500\": 200, composition A, static hero, never crashes",
+   "ok": true,
+   "detail": "status 200 in 209 ms"
+  },
+  {
+   "id": "failure path \"database hangs (read timeout)\": 200, composition A, static hero, never crashes",
+   "ok": true,
+   "detail": "status 200 in 6211 ms"
+  },
+  {
+   "id": "read timeout bounds the wait (< 5 s)",
+   "ok": false,
+   "detail": "6211 ms"
+  },
+  {
+   "id": "no JS: cube tiles are in the HTML and visible",
+   "ok": true,
+   "detail": "cube cube-a"
+  },
+  {
+   "id": "reduced motion: tiles shown at once (no reveal)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "errors": [
+  "d console: Refused to execute script from 'http://localhost:3107/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type c",
+  "m console: Refused to execute script from 'http://localhost:3107/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type c"
+ ]
+}

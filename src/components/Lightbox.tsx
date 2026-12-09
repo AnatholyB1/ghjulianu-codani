@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useCallback } from 'react';
+import { useEffect, useCallback, useRef } from 'react';
 import { useCart } from '@/contexts/CartContext';
 
 type Photo = {
@@ -17,9 +17,13 @@ interface Props {
   onNext:    () => void;
   onPrev:    () => void;
   showCart?: boolean;
+  /** Accessible name of the dialog (default: French generic label). */
+  label?:    string;
 }
 
-export default function Lightbox({ photos, index, onClose, onNext, onPrev, showCart = true }: Props) {
+export default function Lightbox({ photos, index, onClose, onNext, onPrev, showCart = true, label = 'Photo agrandie' }: Props) {
+  const rootRef  = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const photo = photos[index];
   const { add, remove, has } = useCart();
   const cartable = !!photo.id && !!photo.source;
@@ -29,6 +33,17 @@ export default function Lightbox({ photos, index, onClose, onNext, onPrev, showC
     if (e.key === 'Escape')     onClose();
     if (e.key === 'ArrowRight') onNext();
     if (e.key === 'ArrowLeft')  onPrev();
+    if (e.key === 'Tab') {
+      // Focus trap: keep Tab / Shift+Tab inside the dialog.
+      const items = Array.from(rootRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])') ?? []);
+      if (items.length === 0) return;
+      const first = items[0];
+      const last  = items[items.length - 1];
+      const active = document.activeElement;
+      if (!rootRef.current?.contains(active)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && active === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
+    }
   }, [onClose, onNext, onPrev]);
 
   useEffect(() => {
@@ -40,8 +55,19 @@ export default function Lightbox({ photos, index, onClose, onNext, onPrev, showC
     };
   }, [handleKey]);
 
+  // Focus management: Close takes focus on open, the opener gets it back on close.
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+    return () => { if (opener && opener.isConnected) opener.focus(); };
+  }, []);
+
   return (
     <div
+      ref={rootRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={label}
       onClick={onClose}
       style={{
         position:       'fixed',
@@ -103,6 +129,7 @@ export default function Lightbox({ photos, index, onClose, onNext, onPrev, showC
 
       {/* Close */}
       <button
+        ref={closeRef}
         onClick={onClose}
         aria-label="Fermer"
         style={{

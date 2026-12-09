@@ -1,0 +1,182 @@
+{
+ "01-hub-empty.html @mobile": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "01-hub-selection.html @mobile": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "01-hub.html @mobile": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "02-category-default.html @mobile": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "02-category-drag.html @mobile": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "02-category-empty.html @mobile": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "02-category-manual.html @mobile": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "02-category-random.html @mobile": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "03-assign-photo.html @mobile": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "03-assign.html @mobile": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "04-add-from-library.html @mobile": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "05-delete-confirm-empty.html @mobile": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "05-delete-confirm.html @mobile": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "05-delete-default.html @mobile": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "06-errors.html @mobile": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "01-hub-empty.html @desktop": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "01-hub-selection.html @desktop": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "01-hub.html @desktop": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "02-category-default.html @desktop": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "02-category-drag.html @desktop": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "02-category-empty.html @desktop": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "02-category-manual.html @desktop": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "02-category-random.html @desktop": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "03-assign-photo.html @desktop": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "03-assign.html @desktop": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "04-add-from-library.html @desktop": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "05-delete-confirm-empty.html @desktop": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "05-delete-confirm.html @desktop": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "05-delete-default.html @desktop": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "06-errors.html @desktop": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ }
+}

@@ -11,7 +11,8 @@ export interface EventInput {
   photo_id?: string | null;
   album_id?: string | null;
   request_id?: string | null;
-  is_day?: boolean | null;
+  /** Category frozen on the event (phase 14). Omit it and it is derived from album_id. */
+  category_id?: string | null;
   device?: string | null;
   country?: string | null;
   visitor_hash?: string | null;
@@ -75,10 +76,44 @@ export function countryOf(req: HeaderCarrier): string | null {
   return c && /^[A-Za-z]{2}$/.test(c) ? c.toUpperCase() : null;
 }
 
-/** Append-only event write. NEVER throws: failures are swallowed with a warning. */
+/** PostgREST / Postgres "column does not exist": the database has not received 20261207000003 yet. */
+export function isMissingColumn(err: { code?: string; message?: string }): boolean {
+  return err.code === '42703' || err.code === 'PGRST204' || /category_id/.test(err.message ?? '');
+}
+
+/** albums.category_id of an album, or null (unknown album, no category, read failure). Never throws. */
+export async function categoryOfAlbum(albumId: string): Promise<string | null> {
+  try {
+    const { data } = await getAdminClient()
+      .from('albums')
+      .select('category_id')
+      .eq('id', albumId)
+      .maybeSingle<{ category_id: string | null }>();
+    return data?.category_id ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Append-only event write. NEVER throws: failures are swallowed with a warning.
+ * D-02: the category is frozen at write time. An event that carries an album gets that album's category
+ * unless the caller already decided (category_id !== undefined). Tolerant to a database without the
+ * category_id column: the insert is retried once without it (the event is kept, only the split is lost).
+ */
 export async function logEvent(e: EventInput): Promise<void> {
   try {
-    const { error } = await getAdminClient().from('events').insert(e);
+    const row: EventInput = { ...e };
+    if (row.category_id === undefined) {
+      row.category_id = row.album_id ? await categoryOfAlbum(row.album_id) : null;
+    }
+    const db = getAdminClient();
+    let { error } = await db.from('events').insert(row);
+    if (error && isMissingColumn(error)) {
+      const legacy: Partial<EventInput> = { ...row };
+      delete legacy.category_id;
+      ({ error } = await db.from('events').insert(legacy));
+    }
     // 23505 = view dedupe unique violation: expected, silent.
     if (error && error.code !== '23505') {
       console.warn('[events] insert failed:', error.code ?? error.message);

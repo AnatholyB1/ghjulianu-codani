@@ -1,3 +1,5 @@
+// OBSOLETE since v1.2 phase 14: this v1.1-era script reads/writes is_day (dropped by 20261207000004). It only
+// validates the v1.1 SQL baseline (migrations 20261107*). For v1.2 use .planning/phases/14-stats-nav-isday/verify/.
 // Verifies P5 + P10 SQL on a THROWAWAY local Postgres (data dir inside the worktree, port 55410).
 // Take the machine lock yourself before running. Usage: node scripts/verify-kpi-sql.mjs
 import { spawnSync } from 'node:child_process';

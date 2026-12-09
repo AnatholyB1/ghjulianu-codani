@@ -6,6 +6,17 @@ import { NextResponse, type NextRequest } from 'next/server';
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // A malformed percent-escape in a portfolio slug (e.g. /portfolio/%E0%A4%A) makes the framework throw a 500
+  // while decoding the dynamic param (even through a rewrite): answer a plain 404 here instead.
+  if (pathname.startsWith('/portfolio/')) {
+    try { decodeURIComponent(pathname); } catch {
+      return new NextResponse('Not Found', {
+        status: 404,
+        headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store' },
+      });
+    }
+  }
+
   // Protect /admin routes (except /admin/login) and /api/admin. "Admin" = email in ADMIN_EMAILS (fail closed),
   // not just any Supabase user: the project is shared and sign-up is open.
   if ((pathname.startsWith('/admin') && pathname !== '/admin/login') || pathname.startsWith('/api/admin')) {

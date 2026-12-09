@@ -1,0 +1,33 @@
+/* v1.2 public design tokens (phases 12 + 16). Site tokens copied verbatim from src/app/globals.css :root
+   (night is the ONLY theme: the .day block is removed by phase 11, DN-01). Additions are marked NEW. */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap');
+:root{
+  color-scheme:dark;
+  --bg:#080808; --surface:#0e0e0e; --text:#E8E4DC; --muted:#7a7a74;
+  --accent:#c8a97e; --accent-text:#c8a97e; --border:rgba(255,255,255,0.07);
+  --btn-text:#E8E4DC; --btn-border:rgba(255,255,255,0.3);
+  --navbar-scrolled-bg:rgba(8,8,8,0.92); --navbar-h:64px;
+  /* NEW (v1.2) */
+  --panel:#0f0f0f;              /* dropdown / drawer surface (same value as CartDrawer) */
+  --muted-aa:#9b9b94;           /* --muted (#7a7a74) is 4.1:1 on #080808: use this for any text < 24px (6.9:1) */
+  --edge:#6e6e69;               /* control borders, >= 3:1 on --bg (WCAG 1.4.11) */
+  --on-accent:#080808;
+  --focus:#c8a97e;
+  --scrim:rgba(0,0,0,0.7);
+  --ph-a:#1a1a1a; --ph-b:#232323; --ph-ink:#9b9b94;   /* labelled placeholder */
+  --ok:#7fd69a; --warn:#e0b45c; --danger:#f08a8a;
+  /* spacing (4pt) */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px;
+  /* type: floor 14px for every NEW text; site chrome below 14px is owned by phase 14 */
+  --t-cap:0.875rem; --t-body:1rem; --t-lead:1.125rem;
+  --t-h1:clamp(2.5rem,7vw,5.5rem);               /* existing portfolio h1 */
+  --font-display:'Cormorant Garamond',Georgia,serif;
+  --font-ui:'Space Grotesk','DM Sans',system-ui,sans-serif;
+  /* motion */
+  --ease-out:cubic-bezier(0.22,1,0.36,1);        /* existing PhotoCard easing */
+  --ease-expo-out:cubic-bezier(0.16,1,0.3,1);    /* existing IntroAnimation enter */
+  --ease-expo-in:cubic-bezier(0.7,0,0.84,0);     /* existing IntroAnimation exit */
+  --dur-1:150ms; --dur-2:200ms; --dur-3:350ms;
+  --tap:44px;
+  --pad-x:clamp(1.5rem,5vw,5rem);                /* existing portfolio section padding */
+}

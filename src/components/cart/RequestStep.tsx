@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { AlertCircle, Mail } from 'lucide-react';
-import { requestDownload, issueFormToken } from '@/app/telechargement/actions';
+import { requestDownload, issueFormToken, getCartPrivacy } from '@/app/telechargement/actions';
 import { useCart } from '@/contexts/CartContext';
 import { useLang } from '@/contexts/LanguageContext';
 import { REQUEST_COPY } from '@/lib/requestCopy';
@@ -45,6 +45,22 @@ export default function RequestStep({
   const [touched, setTouched] = useState(false);
   const [phase, setPhase] = useState<Phase>({ p: 'idle' });
   const [token, setToken] = useState<string | null>(null);
+  /** result of the privacy lookup, tied to the cart content it was computed for */
+  const [privacy, setPrivacy] = useState<{ key: string; anyPrivate: boolean | null } | null>(null);
+
+  const albumPhotoKey = items.filter((i) => i.source === 'album_photos').map((i) => i.photoId).join(',');
+  useEffect(() => {
+    if (!albumPhotoKey) return;
+    let alive = true;
+    getCartPrivacy(albumPhotoKey.split(','))
+      .then((r) => { if (alive) setPrivacy({ key: albumPhotoKey, anyPrivate: r ? r.anyPrivate : null }); })
+      .catch(() => { if (alive) setPrivacy({ key: albumPhotoKey, anyPrivate: null }); });
+    return () => { alive = false; };
+  }, [albumPhotoKey]);
+  // pending = lookup not resolved yet for this cart: the notice stays invisible (no wording flash)
+  const privacyPending = !!albumPhotoKey && !(privacy && privacy.key === albumPhotoKey);
+  // null = lookup failed: neutral wording that is true either way
+  const anyPrivate: boolean | null = !albumPhotoKey ? false : privacy && privacy.key === albumPhotoKey ? privacy.anyPrivate : null;
 
   const loading = phase.p === 'loading';
   const emailInvalid = (touched || phase.p === 'invalid') && !EMAIL_OK.test(email.trim());
@@ -228,8 +244,8 @@ export default function RequestStep({
           </span>
         </label>
 
-        <p className="rq-hint">
-          {c.privacyBefore}
+        <p className="rq-hint" style={privacyPending ? { visibility: 'hidden' } : undefined} aria-hidden={privacyPending || undefined}>
+          {anyPrivate === false ? c.privacyBefore : anyPrivate === true ? c.privacyBeforePrivate : c.privacyBeforeAlbum}
           <Link href="/politique-de-confidentialite" onClick={onClose}>{c.privacyLink}</Link>
           {c.privacyAfter}
         </p>

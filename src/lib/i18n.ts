@@ -11,6 +11,16 @@ const translations = {
       contact:   'CONTACT',
       don:       'FAIRE UN DON',
       myAlbum:   'MON ALBUM',
+      // top bar (phase 14): language selector shows each language in its own language
+      homeLabel:     'Accueil, Ghjulianu C.',
+      mainNav:       'Navigation principale',
+      menuLabel:     'Menu',
+      openMenu:      'Ouvrir le menu',
+      closeMenu:     'Fermer le menu',
+      langGroup:     'Langue',
+      langFrench:    'Français',
+      langEnglish:   'English',
+      langAnnounce:  'Langue : Français',
     },
 
     // ── Home ────────────────────────────────────────────────
@@ -34,6 +44,8 @@ const translations = {
       seeAllAlbums:   'VOIR TOUS LES ALBUMS →',
       noEvents:       "Aucun événement pour l'instant.",
       dateLocale:     'fr-FR',
+      heroAlt:        "Photographie d'ouverture",
+      collageAlt:     ['Photographie de club', 'Ambiance de festival', 'Moment capturé', 'Soirée ONESH'],
     },
 
     // ── About ───────────────────────────────────────────────
@@ -180,9 +192,15 @@ const translations = {
 
     // ── Albums ──────────────────────────────────────────────
     albums: {
-      all:    'TOUT',
-      drag:   '← GLISSER →',
-      dateLocale: 'fr-FR',
+      h1:         'Albums',
+      countOne:   '1 album',
+      countMany:  '{n} albums',
+      region:     'Albums {category}, défilement horizontal',
+      help:       'Faites glisser, ou utilisez les flèches gauche et droite, pour parcourir ces albums.',
+      empty:      'Aucun album pour le moment.',
+      emptySub:   'De nouveaux albums arrivent bientôt. En attendant, le portfolio rassemble une sélection récente.',
+      emptyCta:   'Voir le portfolio',
+      private:    'Album privé',
     },
     // ── Client page ────────────────────────────────────────────
     client: {
@@ -218,15 +236,27 @@ const translations = {
 
     // ── Portfolio ────────────────────────────────────────────
     portfolio: {
-      label:         'PHOTOGRAPHIE',
-      title:         'Portfolio',
-      toggleToNight: 'Changer de thème pour voir les photos de nuit',
-      toggleToDay:   'Changer de thème pour voir les photos de jour',
-      switchToDay:   'Activer le mode jour',
-      switchToNight: 'Activer le mode nuit',
-      loading:       'Chargement du contenu...',
-      loaded:        'photos chargées',
-      empty:         "Aucune photo disponible dans ce mode pour l'instant",
+      label:          'PHOTOGRAPHIE',
+      title:          'Portfolio',
+      help:           'Cliquez sur la catégorie pour changer de portfolio.',
+      categoryLabel:  'Catégorie : ',
+      listLabel:      'Catégories du portfolio',
+      none:           'AUCUNE',
+      loaded:         '{NAME} : {n} photos',
+      loadedOne:      '{NAME} : {n} photo',
+      openPhoto:      'Ouvrir la photo {i} sur {n}',
+      photoAlt:       '{NAME}, photo {i}',
+      emptyCategory:  'Aucune photo dans cette catégorie pour l’instant',
+      emptyHint:      'Revenez bientôt : de nouvelles photos arrivent régulièrement.',
+      backTo:         'VOIR {NAME}',
+      notFoundTitle:  'Catégorie introuvable',
+      notFoundText:   'Cette catégorie n’existe pas ou n’existe plus. Choisissez-en une dans la liste ci-dessus.',
+      notFoundBack:   'VOIR LE PORTFOLIO',
+      emptyAll:       'Le portfolio est en cours de préparation',
+      emptyAllHint:   'Les premières photos arrivent bientôt.',
+      unavailable:    'Le portfolio est momentanément indisponible',
+      unavailableHint:'Un problème de chargement est survenu. Réessayez dans un instant.',
+      retry:          'RÉESSAYER',
     },
   },
 
@@ -242,6 +272,15 @@ const translations = {
       contact:   'CONTACT',
       don:       'SUPPORT ME',
       myAlbum:   'MY ALBUM',
+      homeLabel:     'Home, Ghjulianu C.',
+      mainNav:       'Main navigation',
+      menuLabel:     'Menu',
+      openMenu:      'Open menu',
+      closeMenu:     'Close menu',
+      langGroup:     'Language',
+      langFrench:    'Français',
+      langEnglish:   'English',
+      langAnnounce:  'Language: English',
     },
 
     home: {
@@ -264,6 +303,8 @@ const translations = {
       seeAllAlbums:   'VIEW ALL ALBUMS →',
       noEvents:       'No events yet.',
       dateLocale:     'en-GB',
+      heroAlt:        'Opening photograph',
+      collageAlt:     ['Club photography', 'Festival atmosphere', 'Captured moment', 'ONESH party'],
     },
 
     about: {
@@ -405,9 +446,15 @@ const translations = {
     },
 
     albums: {
-      all:    'ALL',
-      drag:   '← DRAG →',
-      dateLocale: 'en-GB',
+      h1:         'Albums',
+      countOne:   '1 album',
+      countMany:  '{n} albums',
+      region:     '{category} albums, horizontal scroll',
+      help:       'Drag, or use the left and right arrow keys, to browse these albums.',
+      empty:      'No albums yet.',
+      emptySub:   'New albums are on their way. In the meantime, the portfolio holds a recent selection.',
+      emptyCta:   'View portfolio',
+      private:    'Private album',
     },
 
     // ── Client page ──────────────────────────────────────────────────────────────────────────────────────
@@ -442,15 +489,27 @@ const translations = {
     },
 
     portfolio: {
-      label:         'PHOTOGRAPHY',
-      title:         'Portfolio',
-      toggleToNight: 'Switch theme to see the night photos',
-      toggleToDay:   'Switch theme to see the day photos',
-      switchToDay:   'Switch to day mode',
-      switchToNight: 'Switch to night mode',
-      loading:       'Loading content...',
-      loaded:        'photos loaded',
-      empty:         'No photos available in this mode yet',
+      label:          'PHOTOGRAPHY',
+      title:          'Portfolio',
+      help:           'Click the category to switch portfolio.',
+      categoryLabel:  'Category: ',
+      listLabel:      'Portfolio categories',
+      none:           'NONE',
+      loaded:         '{NAME}: {n} photos',
+      loadedOne:      '{NAME}: {n} photo',
+      openPhoto:      'Open photo {i} of {n}',
+      photoAlt:       '{NAME}, photo {i}',
+      emptyCategory:  'No photos in this category yet',
+      emptyHint:      'Check back soon: new photos are added regularly.',
+      backTo:         'VIEW {NAME}',
+      notFoundTitle:  'Category not found',
+      notFoundText:   'This category does not exist (any more). Pick one from the list above.',
+      notFoundBack:   'VIEW PORTFOLIO',
+      emptyAll:       'The portfolio is being prepared',
+      emptyAllHint:   'The first photos are coming soon.',
+      unavailable:    'The portfolio is temporarily unavailable',
+      unavailableHint:'Something went wrong while loading. Please try again in a moment.',
+      retry:          'TRY AGAIN',
     },
   },
 } as const;

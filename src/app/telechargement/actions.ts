@@ -10,8 +10,9 @@ import { siteUrl } from '@/lib/server/email/layout';
 import DownloadLinkEmail, { downloadEmailSubject, downloadEmailText } from '@/lib/server/email/templates/DownloadLinkEmail';
 import { logEvent, safeVisitorHash, deviceClass, countryOf } from '@/lib/server/events';
 import { enqueueConfirmation } from '@/lib/server/newsletter';
+import { upsertProContacts } from '@/lib/server/proContacts';
 import {
-  GLOBAL_EMAIL_KEY, GLOBAL_EMAIL_WINDOW_SECONDS, IP_DAILY_WINDOW_SECONDS, downloadIpDailyCap, LIMITS, LINK_TTL_HOURS, downloadEmailDailyCap, checkFormToken, normalizeEmail, parsePhotoRefs, signFormToken, verifyAlbumAccess,
+  GLOBAL_EMAIL_KEY, GLOBAL_EMAIL_WINDOW_SECONDS, IP_DAILY_WINDOW_SECONDS, downloadIpDailyCap, LIMITS, LINK_TTL_HOURS, downloadEmailDailyCap, checkFormToken, MAX_PHOTOS_PER_REQUEST, normalizeEmail, parsePhotoRefs, signFormToken, verifyAlbumAccess,
   type PhotoRef,
 } from '@/lib/server/requestGuards';
 
@@ -52,6 +53,29 @@ export async function issueFormToken(): Promise<string | null> {
     return signFormToken();
   } catch (e) {
     console.warn('[request] form token failure:', e instanceof Error ? e.message : 'unknown');
+    return null;
+  }
+}
+
+/**
+ * Truthful information at collection (art. 13): does this cart hold a photo of a PRIVATE album?
+ * Only the pro-contact record depends on it. Returns null when it cannot be determined, so the form
+ * falls back to wording that is true in both cases. Reveals one boolean, never an album identifier.
+ */
+export async function getCartPrivacy(photoIds: string[]): Promise<{ anyPrivate: boolean } | null> {
+  try {
+    if (!Array.isArray(photoIds)) return null;
+    const ids = [...new Set(photoIds.filter((x): x is string => typeof x === 'string' && /^[0-9a-f-]{36}$/i.test(x)))].slice(0, MAX_PHOTOS_PER_REQUEST);
+    if (ids.length === 0) return { anyPrivate: false };
+    const db = getAdminClient();
+    const { data: photos, error } = await db.from('album_photos').select('album_id').in('id', ids);
+    if (error || !photos) return null;
+    const albumIds = [...new Set(photos.map((p) => p.album_id as string))];
+    if (albumIds.length === 0) return { anyPrivate: false };
+    const { data: albums, error: e2 } = await db.from('albums').select('id, is_public').in('id', albumIds);
+    if (e2 || !albums || albums.length !== albumIds.length) return null;
+    return { anyPrivate: albums.some((a) => !a.is_public) };
+  } catch {
     return null;
   }
 }
@@ -120,6 +144,7 @@ export async function requestDownload(input: RequestInput): Promise<RequestResul
     // 6. private-album check (signed cookie set by the key flow)
     const distinctAlbumIds = [...new Set((albumRes.data ?? []).map((p) => p.album_id))];
     let albumTitle: string | null = null;
+    let privateAlbums: { id: string; title: string; is_public: boolean }[] = [];
     if (distinctAlbumIds.length) {
       const { data: albums, error } = await db
         .from('albums')
@@ -136,6 +161,7 @@ export async function requestDownload(input: RequestInput): Promise<RequestResul
         }
       }
       if (albums.length === 1) albumTitle = albums[0].title;
+      privateAlbums = albums.filter((a) => !a.is_public).map((a) => ({ id: a.id, title: a.title, is_public: false }));
     }
 
     // 6b. per-email bucket, consumed only now that the request is valid (a bad cart cannot burn a victim's quota) -> silent
@@ -217,6 +243,11 @@ export async function requestDownload(input: RequestInput): Promise<RequestResul
       email_status: emailStatus,
       ...(emailStatus === 'failed' ? { revoked_at: new Date().toISOString() } : {}),
     }).eq('id', row.id);
+
+    // 9b. pro contacts (PRO-01): one row per PRIVATE album of the request. Never throws, never alters the response.
+    if (emailStatus !== 'failed' && privateAlbums.length) {
+      await upsertProContacts(db, email, lang, privateAlbums);
+    }
 
     // 10. analytics (never throws)
     await logEvent({

@@ -12,6 +12,8 @@ const NAV = [
   { label: 'CATÉGORIES',  href: '/admin/categories' },
   { label: 'STATS',       href: '/admin/stats' },
   { label: 'NEWSLETTER',  href: '/admin/newsletter' },
+  { label: 'CONTACTS PROS', href: '/admin/contacts' },
+  { label: 'ACCUEIL',     href: '/admin/accueil' },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -49,10 +51,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             {NAV.map((n) => {
               const active = pathname === n.href || (n.href !== '/admin' && pathname.startsWith(n.href));
               return (
-                <Link key={n.href} href={n.href} style={{
-                  fontSize:      '0.58rem',
+                <Link key={n.href} href={n.href} aria-current={active ? 'page' : undefined} style={{
+                  fontSize:      '0.75rem',
                   letterSpacing: '0.14em',
-                  color:         active ? '#E8E4DC' : '#7a7a74',
+                  color:         active ? '#E8E4DC' : '#9b9b94',
                   textDecoration:'none',
                   padding:       '0.35rem 0.8rem',
                   background:    active ? 'rgba(255,255,255,0.07)' : 'transparent',
@@ -65,10 +67,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </nav>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <Link href="/" target="_blank" style={{ fontSize: '0.58rem', letterSpacing: '0.12em', color: '#7a7a74', textDecoration: 'none' }}>
+          <Link href="/" target="_blank" style={{ fontSize: '0.75rem', letterSpacing: '0.12em', color: '#9b9b94', textDecoration: 'none' }}>
             VOIR LE SITE ↗
           </Link>
-          <button onClick={signOut} style={{ background: 'none', border: '1px solid rgba(255,255,255,0.1)', color: '#7a7a74', padding: '0.3rem 0.8rem', fontSize: '0.58rem', letterSpacing: '0.12em', cursor: 'pointer', fontFamily: 'inherit' }}>
+          <button onClick={signOut} style={{ background: 'none', border: '1px solid rgba(255,255,255,0.1)', color: '#9b9b94', padding: '0.3rem 0.8rem', fontSize: '0.75rem', letterSpacing: '0.12em', cursor: 'pointer', fontFamily: 'inherit' }}>
             DÉCONNEXION
           </button>
         </div>

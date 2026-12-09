@@ -3,7 +3,7 @@ import { userAgent } from 'next/server';
 import { getAdminClient } from './supabaseAdmin';
 import { hit, hashIdentifier } from './rateLimit';
 import { hashToken } from './tokens';
-import { countryOf, deviceClass, safeVisitorHash } from './events';
+import { categoryOfAlbum, countryOf, deviceClass, isMissingColumn, safeVisitorHash } from './events';
 import {
   RATE_LIMIT_PER_IP,
   RATE_LIMIT_PER_TOKEN,
@@ -93,12 +93,15 @@ export async function logDownloads(
   records: DownloadRecord[],
 ): Promise<void> {
   try {
-    const rows = records
-      .filter((r) => r.bytes > 0)
-      .map((r) => ({
+    const kept = records.filter((r) => r.bytes > 0);
+    if (!kept.length) return;
+    // D-02: the category is frozen at write time (albums.category_id of the album), once per call.
+    const categoryId = ctx.albumId ? await categoryOfAlbum(ctx.albumId) : null;
+    const rows = kept.map((r) => ({
         type: 'download' as const,
         request_id: ctx.requestId,
         album_id: ctx.albumId,
+        category_id: categoryId,
         photo_id: r.photoId,
         bytes: r.bytes,
         device: deviceClass(req),
@@ -106,8 +109,12 @@ export async function logDownloads(
         visitor_hash: safeVisitorHash(req),
         session_key: ctx.part ? `zip:${ctx.part}` : 'photo',
       }));
-    if (!rows.length) return;
-    const { error } = await getAdminClient().from('events').insert(rows);
+    const db = getAdminClient();
+    let { error } = await db.from('events').insert(rows);
+    if (error && isMissingColumn(error)) {
+      // Database without 20261207000003 yet: keep the event, lose only the category split.
+      ({ error } = await db.from('events').insert(rows.map((r) => { const legacy: Partial<typeof r> = { ...r }; delete legacy.category_id; return legacy; })));
+    }
     if (error) console.warn('[delivery] event insert failed:', error.code ?? error.message);
   } catch (e) {
     console.warn('[delivery] event failure:', e instanceof Error ? e.message : 'unknown');
