@@ -17,12 +17,29 @@ export interface PortfolioIndex {
   categories: IndexedCategory[];
 }
 
+const PAGE = 1000; // PostgREST max-rows default: a bare select silently truncates beyond it
+const MAX_PAGES = 100;
+
+/** Every (category_id) link row, paged with .range() on a stable order so counts stay exact past 1000 rows. */
+async function fetchAllLinks(db: SupabaseClient): Promise<{ data: { category_id: string }[] | null; error: unknown }> {
+  const all: { category_id: string }[] = [];
+  for (let page = 0; page < MAX_PAGES; page++) {
+    const { data, error } = await db
+      .from('portfolio_photo_categories')
+      .select('category_id')
+      .order('category_id', { ascending: true })
+      .order('photo_id', { ascending: true })
+      .range(page * PAGE, page * PAGE + PAGE - 1);
+    if (error || !data) return { data: null, error: error ?? true };
+    all.push(...(data as { category_id: string }[]));
+    if (data.length < PAGE) return { data: all, error: null };
+  }
+  return { data: null, error: 'portfolio: too many links' };
+}
+
 export async function fetchPortfolioIndex(db: SupabaseClient): Promise<PortfolioIndex> {
   try {
-    const [cats, links] = await Promise.all([
-      db.from('categories').select('*'),
-      db.from('portfolio_photo_categories').select('category_id'),
-    ]);
+    const [cats, links] = await Promise.all([db.from('categories').select('*'), fetchAllLinks(db)]);
     // An empty categories table cannot happen once phase 11 is applied (EVENTS is protected): treat it as a failed read.
     if (cats.error || links.error || !cats.data || !links.data || cats.data.length === 0) {
       return { ok: false, categories: [] };
