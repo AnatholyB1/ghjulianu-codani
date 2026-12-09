@@ -243,20 +243,29 @@ async function readTransitionSources(
   return { chosen, ordered, srcById };
 }
 
+/** Throws on any read failure (so a cache wrapper never stores a failed read as "no transition"). */
+export async function readTransitionConfig(
+  db: SupabaseClient,
+  categories: { id: string; slug: string; name: string; href: string }[],
+): Promise<TransitionConfig> {
+  if (categories.length === 0) return EMPTY_TRANSITION;
+  const sig = AbortSignal.timeout(READ_TIMEOUT_MS);
+  const s = await db.from('site_settings').select('category_transition_enabled').eq('id', 1).abortSignal(sig).maybeSingle();
+  if (s.error) throw new Error('site_settings unreadable');
+  const enabled = s.data?.category_transition_enabled === true;
+  if (!enabled) return EMPTY_TRANSITION;
+  const src = await readTransitionSources(db, categories, sig);
+  if (!src) throw new Error('transition sources unreadable');
+  return buildTransitionConfig({ enabled, categories, ...src });
+}
+
 /** Never throws: any failure disables the transition (plain navigation). */
 export async function fetchTransitionConfig(
   db: SupabaseClient,
   categories: { id: string; slug: string; name: string; href: string }[],
 ): Promise<TransitionConfig> {
   try {
-    if (categories.length === 0) return EMPTY_TRANSITION;
-    const sig = AbortSignal.timeout(READ_TIMEOUT_MS);
-    const s = await db.from('site_settings').select('category_transition_enabled').eq('id', 1).abortSignal(sig).maybeSingle();
-    const enabled = !s.error && s.data?.category_transition_enabled === true;
-    if (!enabled) return EMPTY_TRANSITION;
-    const src = await readTransitionSources(db, categories, sig);
-    if (!src) return EMPTY_TRANSITION;
-    return buildTransitionConfig({ enabled, categories, ...src });
+    return await readTransitionConfig(db, categories);
   } catch {
     return EMPTY_TRANSITION;
   }

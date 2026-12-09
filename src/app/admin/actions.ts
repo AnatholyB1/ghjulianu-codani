@@ -2,6 +2,7 @@
 
 import { createClient } from '@/utils/supabase/server';
 import { requireAdmin } from '@/lib/server/requireAdmin';
+import { expireTransitionConfig } from '@/lib/transitionConfig';
 import { isUploadBucket, uploadExtension } from '@/lib/uploadPolicy';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
@@ -36,6 +37,7 @@ function revalidateCategories() {
   revalidatePath('/admin/albums');
   revalidatePath('/portfolio');
   revalidatePath('/albums');
+  expireTransitionConfig();
 }
 
 function checkName(raw: unknown): { name: string } | { error: string } {
@@ -362,6 +364,7 @@ export async function reorderAlbumPhotos(albumId: string, orderedIds: string[]) 
 function revalidatePortfolio() {
   revalidatePath('/admin/portfolio');
   revalidatePath('/portfolio');
+  expireTransitionConfig();
 }
 
 /** sort_order that puts a new link first in the category (min - 1). */
