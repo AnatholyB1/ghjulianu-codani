@@ -13,25 +13,21 @@ export default function AlbumsDragTrack() {
   const t = useT();
   const [allAlbums, setAllAlbums] = useState<AlbumWithCat[]>([]);
   const [loading, setLoading]     = useState(true);
-  const [nightCat, setNightCat]   = useState<string>('all');
-  const [dayCat, setDayCat]       = useState<string>('all');
+  const [cat, setCat]           = useState<string>('all');
 
-  // Two independent tracks
-  const nightTrackRef = useRef<HTMLDivElement>(null);
-  const dayTrackRef   = useRef<HTMLDivElement>(null);
+  // One track (phase 13 rewrites this component)
+  const trackRef = useRef<HTMLDivElement>(null);
 
   // Track locking: hover sets hovered, mousedown locks it for the drag duration
   const hoveredTrackRef = useRef<HTMLDivElement | null>(null);
   const lockedTrackRef  = useRef<HTMLDivElement | null>(null);
   const hasDragged      = useRef(false);
 
-  // Per-track image parallax state
-  const nightImgTarget  = useRef(0);
-  const nightImgCurrent = useRef(0);
-  const dayImgTarget    = useRef(0);
-  const dayImgCurrent   = useRef(0);
+  // Image parallax state
+  const imgTarget  = useRef(0);
+  const imgCurrent = useRef(0);
 
-  /* Fetch all albums on mount (no day/night filter — two rows handle split) */
+  /* Fetch all albums on mount */
   useEffect(() => {
     const supabase = createClient();
     supabase
@@ -44,19 +40,11 @@ export default function AlbumsDragTrack() {
       });
   }, []);
 
-  /* Split by is_day — null appears in both rows */
-  const nightAlbums = allAlbums.filter((a) => a.is_day === false || a.is_day === null);
-  const dayAlbums   = allAlbums.filter((a) => a.is_day === true  || a.is_day === null);
-
-  const nightCategories = Array.from(
-    new Map(nightAlbums.filter((a) => a.category).map((a) => [a.category!.slug, a.category!])).values()
-  );
-  const dayCategories = Array.from(
-    new Map(dayAlbums.filter((a) => a.category).map((a) => [a.category!.slug, a.category!])).values()
+  const categories = Array.from(
+    new Map(allAlbums.filter((a) => a.category).map((a) => [a.category!.slug, a.category!])).values()
   );
 
-  const filteredNight = nightCat === 'all' ? nightAlbums : nightAlbums.filter((a) => a.category?.slug === nightCat);
-  const filteredDay   = dayCat   === 'all' ? dayAlbums   : dayAlbums.filter((a) => a.category?.slug === dayCat);
+  const filtered = cat === 'all' ? allAlbums : allAlbums.filter((a) => a.category?.slug === cat);
 
   /* ── Drag handlers ──────────────────────────────────────────── */
   useEffect(() => {
@@ -97,12 +85,7 @@ export default function AlbumsDragTrack() {
         { duration: 1200, fill: 'forwards' }
       );
 
-      const imgTarget = nextPercentage * 0.25;
-      if (track === nightTrackRef.current) {
-        nightImgTarget.current = imgTarget;
-      } else {
-        dayImgTarget.current = imgTarget;
-      }
+      imgTarget.current = nextPercentage * 0.25;
     };
 
     window.onmousedown  = (e) => handleOnDown(e.clientX);
@@ -112,22 +95,14 @@ export default function AlbumsDragTrack() {
     window.onmousemove  = (e) => handleOnMove(e.clientX);
     window.ontouchmove  = (e) => handleOnMove(e.touches[0].clientX);
 
-    /* rAF loop — smooth lerp for image parallax on both tracks */
+    /* rAF loop — smooth lerp for image parallax */
     let rafId: number;
     const tick = () => {
-      nightImgCurrent.current += (nightImgTarget.current - nightImgCurrent.current) * 0.12;
-      dayImgCurrent.current   += (dayImgTarget.current   - dayImgCurrent.current)   * 0.12;
-
-      const nTrack = nightTrackRef.current;
-      const dTrack = dayTrackRef.current;
-      if (nTrack) {
-        for (const img of nTrack.getElementsByClassName('image') as HTMLCollectionOf<HTMLElement>) {
-          img.style.transform = `translateX(${nightImgCurrent.current}%)`;
-        }
-      }
-      if (dTrack) {
-        for (const img of dTrack.getElementsByClassName('image') as HTMLCollectionOf<HTMLElement>) {
-          img.style.transform = `translateX(${dayImgCurrent.current}%)`;
+      imgCurrent.current += (imgTarget.current - imgCurrent.current) * 0.12;
+      const track = trackRef.current;
+      if (track) {
+        for (const img of track.getElementsByClassName('image') as HTMLCollectionOf<HTMLElement>) {
+          img.style.transform = `translateX(${imgCurrent.current}%)`;
         }
       }
       rafId = requestAnimationFrame(tick);
@@ -147,42 +122,24 @@ export default function AlbumsDragTrack() {
 
   /* Reset track position when category changes */
   useEffect(() => {
-    const track = nightTrackRef.current;
+    const track = trackRef.current;
     if (!track) return;
     track.dataset.mouseDownAt    = '0';
     track.dataset.prevPercentage = '0';
     track.dataset.percentage     = '0';
     track.animate({ transform: 'translate(0%, -50%)' }, { duration: 0, fill: 'forwards' });
-    nightImgTarget.current  = 0;
-    nightImgCurrent.current = 0;
-  }, [nightCat]);
-
-  useEffect(() => {
-    const track = dayTrackRef.current;
-    if (!track) return;
-    track.dataset.mouseDownAt    = '0';
-    track.dataset.prevPercentage = '0';
-    track.dataset.percentage     = '0';
-    track.animate({ transform: 'translate(0%, -50%)' }, { duration: 0, fill: 'forwards' });
-    dayImgTarget.current  = 0;
-    dayImgCurrent.current = 0;
-  }, [dayCat]);
+    imgTarget.current  = 0;
+    imgCurrent.current = 0;
+  }, [cat]);
 
   /* ── Shared row renderer ─────────────────────────────────────── */
-  function renderRow(
-    trackRef: React.RefObject<HTMLDivElement | null>,
-    albums: AlbumWithCat[],
-    categories: Category[],
-    cat: string,
-    setCat: (v: string) => void,
-    sectionLabel: string,
-  ) {
+  function renderRow(albums: AlbumWithCat[]) {
     return (
       <div
         onMouseEnter={() => { hoveredTrackRef.current = trackRef.current; }}
         onTouchStart={() => { hoveredTrackRef.current = trackRef.current; }}
         style={{
-          height:           'calc((100vh - var(--navbar-h)) / 2)',
+          height:           'calc(100vh - var(--navbar-h))',
           width:            '100vw',
           overflow:         'hidden',
           background:       'var(--bg)',
@@ -203,9 +160,6 @@ export default function AlbumsDragTrack() {
           alignItems: 'center',
           gap:      '1rem',
         }}>
-          <span style={{ fontSize: '0.5rem', letterSpacing: '0.22em', color: 'var(--muted)', flexShrink: 0 }}>
-            {sectionLabel}
-          </span>
           <div style={{ display: 'flex', gap: '0.2rem' }}>
             <button
               onMouseDown={(e) => e.stopPropagation()}
@@ -278,7 +232,7 @@ export default function AlbumsDragTrack() {
                   overflow:      'hidden',
                   textDecoration: 'none',
                   /* 9:16 portrait cover — height fills most of the row */
-                  height:        'calc((100vh - var(--navbar-h)) / 2 - 4.5rem)',
+                  height:        'calc(100vh - var(--navbar-h) - 4.5rem)',
                   aspectRatio:   '9 / 16',
                 }}
               >
@@ -322,8 +276,7 @@ export default function AlbumsDragTrack() {
 
   return (
     <div style={{ height: 'calc(100vh - var(--navbar-h))', width: '100vw', overflow: 'hidden', background: 'var(--bg)' }}>
-      {renderRow(nightTrackRef, filteredNight, nightCategories, nightCat, setNightCat, 'NUIT')}
-      {renderRow(dayTrackRef,   filteredDay,   dayCategories,   dayCat,   setDayCat,   'JOUR')}
+      {renderRow(filtered)}
     </div>
   );
 }

@@ -5,20 +5,10 @@ import Image    from 'next/image';
 import Lightbox from '@/components/Lightbox';
 import type { PortfolioPhoto } from '@/lib/db.types';
 import { createClient } from '@/utils/supabase/client';
-import { useDayNight }  from '@/hooks/useDayNight';
+import { getDefaultCategory, getPortfolioPhotos } from '@/lib/categories';
 import { useT }         from '@/hooks/useT';
 
 type LBPhoto = { src: string; width: number; height: number; alt: string; context?: string };
-
-// Fisher-Yates shuffle — returns a new shuffled array without mutating the original
-function shuffle<T>(arr: T[]): T[] {
-  const result = arr.slice();
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
-}
 
 function PhotoCard({
   src, width, height, alt, index, onClick,
@@ -87,36 +77,26 @@ function PhotoCard({
 }
 
 export default function PortfolioGrid() {
-  const { mode } = useDayNight();
   const t = useT();
   const [photos,   setPhotos]   = useState<PortfolioPhoto[]>([]);
   const [lightbox, setLightbox] = useState<number | null>(null);
-  const [fading,   setFading]   = useState(false);
+  const [loading,  setLoading]  = useState(true);
 
+  // Until phase 12 (category selector) the portfolio shows the default category (EVENTS),
+  // in that category's own order mode (random = a fresh shuffle on every visit).
   useEffect(() => {
     let cancelled = false;
-    setFading(true);
-
-    const timeout = setTimeout(async () => {
+    (async () => {
       const supabase = createClient();
-      let query = supabase.from('portfolio_photos').select('*');
-      if (mode === 'day') {
-        query = query.or('is_day.is.null,is_day.eq.true');
-      } else {
-        query = query.or('is_day.is.null,is_day.eq.false');
-      }
-      const { data } = await query;
+      const cat = await getDefaultCategory(supabase);
+      const list = cat ? await getPortfolioPhotos(cat.id, cat.portfolio_order, supabase) : [];
       if (!cancelled) {
-        setPhotos(shuffle(data ?? []));
-        setFading(false);
+        setPhotos(list);
+        setLoading(false);
       }
-    }, 300);
-
-    return () => {
-      cancelled = true;
-      clearTimeout(timeout);
-    };
-  }, [mode]);
+    })();
+    return () => { cancelled = true; };
+  }, []);
 
   const lbPhotos: LBPhoto[] = photos.map((p) => ({
     src: p.src, width: p.width, height: p.height, alt: p.alt ?? '', context: 'Portfolio',
@@ -127,9 +107,6 @@ export default function PortfolioGrid() {
       <div
         style={{
           position:   'relative',
-          transition: 'opacity 0.3s ease',
-          opacity:    fading ? 0 : 1,
-          willChange: fading ? 'opacity' : 'auto',
         }}
       >
         <div
@@ -144,10 +121,10 @@ export default function PortfolioGrid() {
             whiteSpace: 'nowrap',
           }}
         >
-          {fading ? t.portfolio.loading : `${photos.length} ${t.portfolio.loaded}`}
+          {loading ? t.portfolio.loading : `${photos.length} ${t.portfolio.loaded}`}
         </div>
 
-        {photos.length === 0 ? (
+        {!loading && photos.length === 0 ? (
           <div className="text-center py-8 text-sm opacity-60">
             {t.portfolio.empty}
           </div>
