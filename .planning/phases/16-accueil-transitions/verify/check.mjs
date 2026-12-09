@@ -488,7 +488,24 @@ async function uploadPolicySuite() {
   note('M4 uploadFile policy: other MIME types refused (svg, html, gif, empty, prototype keys)', ['image/svg+xml', 'text/html', 'application/octet-stream', 'image/gif', '', 'constructor', '__proto__', undefined].every((t) => m.uploadExtension(t) === null), '');
 }
 
+// M3 (audit): run against a build made with the mock in state ok, where / is ISR (revalidate 3600). Not part of `all`
+// (the other suites flip the database state and need a dynamic /: build with `dynamic = 'force-dynamic'` in page.tsx).
+async function isrSuite() {
+  console.log('\n# ISR');
+  setState();
+  const r1 = await fetch(BASE + '/'); const h1 = await r1.text();
+  setState({ mode: 'error' });
+  const r2 = await fetch(BASE + '/'); const h2 = await r2.text();
+  setState({ mode: 'slow' });
+  const t0 = Date.now(); const r3 = await fetch(BASE + '/'); await r3.text(); const dt = Date.now() - t0;
+  setState();
+  note('M3 / served from the ISR cache: 200 and identical HTML while the database errors', r1.status === 200 && r2.status === 200 && h1 === h2 && h1.includes('cube-a'), `${r1.status}/${r2.status}`);
+  note('M3 / does not wait for a hanging database (cache hit)', r3.status === 200 && dt < 1000, `${dt} ms`);
+  note('M3 / carries a cache header (s-maxage 3600)', /s-maxage=3600/.test(r1.headers.get('cache-control') || ''), r1.headers.get('cache-control') || '');
+}
+
 try {
+  if (suite === 'isr') await isrSuite();
   if (suite === 'policy' || suite === 'all') await uploadPolicySuite();
   if (suite === 'home' || suite === 'all') await homeSuite();
   if (suite === 'transition' || suite === 'all') await transitionSuite();
