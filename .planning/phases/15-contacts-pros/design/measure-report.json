@@ -1,0 +1,86 @@
+{
+ "01-list-empty.html @mobile": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "01-list.html @mobile": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "02-search-none.html @mobile": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "02-search-results.html @mobile": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "03-delete-busy-error.html @mobile": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "03-delete-confirm.html @mobile": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "04-states.html @mobile": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "01-list-empty.html @desktop": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "01-list.html @desktop": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "02-search-none.html @desktop": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "02-search-results.html @desktop": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "03-delete-busy-error.html @desktop": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "03-delete-confirm.html @desktop": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ },
+ "04-states.html @desktop": {
+  "overflow": null,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": []
+ }
+}
