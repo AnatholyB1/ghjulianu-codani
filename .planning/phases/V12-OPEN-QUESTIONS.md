@@ -36,3 +36,11 @@ Pas de recommandation technique : décision commerciale. Le plan de vagues actue
 - Fond de barre : dégradé sombre sous la barre transparente (contrat).
 - Stats : échelles séparées téléchargements / vues (ordres de grandeur différents).
 - Glisser-déposer clavier admin albums : inclus seulement si la lib existante le supporte sans refonte, sinon différé.
+
+## Décisions design 11/15 (par délégation, 2026-12-09)
+- 11-Q1 : avertissement « Cette photo ne sera plus visible sur le site » quand on retire sa dernière catégorie ; filtre « Sans catégorie » conservé.
+- 11-Q2 : « Mettre en premier » / « Mettre en dernier » ajoutés au menu ⋯ mobile.
+- 11-Q3 : slug avancé non exposé au client (réservé développeur) ; renommer garde le slug.
+- 15-Q1 : une ligne par (email, album) ; la maquette affiche les deux compteurs (contacts uniques / lignes).
+- 15-Q2 : libellé « téléchargement » côté client (colonne « Dernier téléchargement »).
+- 15-Q3 : bouton pour inverser l'ordre de tri (plus ancien d'abord) ajouté.
