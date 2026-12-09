@@ -41,6 +41,10 @@
   --bottombar-bg:       rgba(8,8,8,0.9);
   --navbar-h: 64px;
 }
+/* Phase 14 (NAV-01): taller top bar from 1180px (design contract 5.1); mobile bar stays 64px. */
+@media (min-width: 1180px) {
+  :root { --navbar-h: 88px; }
+}
 
 @theme inline {
   --color-background: var(--bg);

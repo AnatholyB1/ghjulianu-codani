@@ -17,12 +17,18 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   // Restore from localStorage on mount
   useEffect(() => {
     const stored = localStorage.getItem('lang') as Lang | null;
-    if (stored === 'fr' || stored === 'en') setLangState(stored);
+    if (stored === 'fr' || stored === 'en') {
+      // Restoring after hydration (a lazy initial state would mismatch the server HTML).
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setLangState(stored);
+      document.documentElement.lang = stored;
+    }
   }, []);
 
   function setLang(l: Lang) {
     setLangState(l);
     localStorage.setItem('lang', l);
+    document.documentElement.lang = l; // NAV-02 / D-11: <html lang> follows the visitor's language
   }
 
   return (
