@@ -20,7 +20,6 @@ const translations = {
       langGroup:     'Langue',
       langFrench:    'Français',
       langEnglish:   'English',
-      switchToOther: 'Passer le site en anglais',
       langAnnounce:  'Langue : Français',
     },
 
@@ -281,7 +280,6 @@ const translations = {
       langGroup:     'Language',
       langFrench:    'Français',
       langEnglish:   'English',
-      switchToOther: 'Switch the site to French',
       langAnnounce:  'Language: English',
     },
 

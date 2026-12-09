@@ -77,7 +77,7 @@ export function countryOf(req: HeaderCarrier): string | null {
 }
 
 /** PostgREST / Postgres "column does not exist": the database has not received 20261207000003 yet. */
-function isMissingColumn(err: { code?: string; message?: string }): boolean {
+export function isMissingColumn(err: { code?: string; message?: string }): boolean {
   return err.code === '42703' || err.code === 'PGRST204' || /category_id/.test(err.message ?? '');
 }
 

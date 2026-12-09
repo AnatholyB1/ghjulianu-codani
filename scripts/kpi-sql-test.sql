@@ -1,3 +1,5 @@
+-- OBSOLETE since v1.2 phase 14: this v1.1-era script reads/writes is_day (dropped by 20261207000004). It only
+-- validates the v1.1 SQL baseline (migrations 20261107*). For v1.2 use .planning/phases/14-stats-nav-isday/verify/.
 -- Throwaway-Postgres assertions for the P5 + P10 SQL (run by scripts/verify-kpi-sql.mjs).
 -- Loads on top of: stub schema (roles, albums, album_photos, portfolio_photos),
 -- 20261107000001_v11_email_downloads.sql, 20261107000002_v11_kpi_views.sql.

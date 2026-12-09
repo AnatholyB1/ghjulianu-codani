@@ -117,19 +117,24 @@ http.createServer(async (req, res) => {
   const table = m[1];
 
   if (req.method === 'POST' && table === 'events') {
-    const body = await readBody(req);
-    attempts.push(body);
-    if (scenario.legacyEvents && body && 'category_id' in body) {
+    const raw = await readBody(req);
+    const rows = Array.isArray(raw) ? raw : [raw]; // logEvent inserts one object, logDownloads inserts an array
+    attempts.push(...rows);
+    if (scenario.legacyEvents && rows.some((r) => r && 'category_id' in r)) {
       return json(res, 400, { code: '42703', message: 'column "category_id" of relation "events" does not exist', details: null, hint: null });
     }
-    events.push(body);
+    events.push(...rows);
     return json(res, 201, []);
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 201, []);
 
   const rows = db[table];
   if (!rows) return json(res, 200, []);
-  const list = filter(rows, url.searchParams);
+  let list = filter(rows, url.searchParams);
+  // PostgREST embed used by the portfolio grid: select=sort_order,photo:portfolio_photos(*)
+  if (table === 'portfolio_photo_categories' && /photo:portfolio_photos/.test(url.searchParams.get('select') ?? '')) {
+    list = list.map((r) => ({ ...r, photo: { ...db.portfolio_photos.find((p) => p.id === r.photo_id), width: 800, height: 600, alt: null, created_at: '2026-01-01T00:00:00Z' } }));
+  }
   if (/pgrst\.object/.test(req.headers.accept ?? '')) {
     return list.length === 1 ? json(res, 200, list[0]) : json(res, 406, { code: 'PGRST116', details: `The result contains ${list.length} rows`, hint: null, message: 'Cannot coerce' });
   }

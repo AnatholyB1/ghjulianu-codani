@@ -16,7 +16,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   // Restore from localStorage on mount
   useEffect(() => {
-    const stored = localStorage.getItem('lang') as Lang | null;
+    let stored: string | null = null;
+    try { stored = localStorage.getItem('lang'); } catch { /* storage blocked: stay on the default */ }
     if (stored === 'fr' || stored === 'en') {
       // Restoring after hydration (a lazy initial state would mismatch the server HTML).
       // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -27,7 +28,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   function setLang(l: Lang) {
     setLangState(l);
-    localStorage.setItem('lang', l);
+    try { localStorage.setItem('lang', l); } catch { /* storage blocked: the choice lasts for this page view */ }
     document.documentElement.lang = l; // NAV-02 / D-11: <html lang> follows the visitor's language
   }
 

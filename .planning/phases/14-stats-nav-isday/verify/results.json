@@ -17,7 +17,7 @@
  {
   "id": "B8b label 320px fr",
   "ok": true,
-  "detail": "English/en/Passer le site en anglais"
+  "detail": "English/en/null"
  },
  {
   "id": "B1 --navbar-h 360px fr",
@@ -37,7 +37,7 @@
  {
   "id": "B8b label 360px fr",
   "ok": true,
-  "detail": "English/en/Passer le site en anglais"
+  "detail": "English/en/null"
  },
  {
   "id": "B1 --navbar-h 390px fr",
@@ -57,7 +57,7 @@
  {
   "id": "B8b label 390px fr",
   "ok": true,
-  "detail": "English/en/Passer le site en anglais"
+  "detail": "English/en/null"
  },
  {
   "id": "B1 --navbar-h 1024px fr",
@@ -77,7 +77,7 @@
  {
   "id": "B8b label 1024px fr",
   "ok": true,
-  "detail": "English/en/Passer le site en anglais"
+  "detail": "English/en/null"
  },
  {
   "id": "B1 --navbar-h 1179px fr",
@@ -97,7 +97,7 @@
  {
   "id": "B8b label 1179px fr",
   "ok": true,
-  "detail": "English/en/Passer le site en anglais"
+  "detail": "English/en/null"
  },
  {
   "id": "B1 --navbar-h 1180px fr",
@@ -217,7 +217,7 @@
  {
   "id": "B8b label 320px en",
   "ok": true,
-  "detail": "Français/fr/Switch the site to French"
+  "detail": "Français/fr/null"
  },
  {
   "id": "B1 --navbar-h 360px en",
@@ -237,7 +237,7 @@
  {
   "id": "B8b label 360px en",
   "ok": true,
-  "detail": "Français/fr/Switch the site to French"
+  "detail": "Français/fr/null"
  },
  {
   "id": "B1 --navbar-h 390px en",
@@ -257,7 +257,7 @@
  {
   "id": "B8b label 390px en",
   "ok": true,
-  "detail": "Français/fr/Switch the site to French"
+  "detail": "Français/fr/null"
  },
  {
   "id": "B1 --navbar-h 1024px en",
@@ -277,7 +277,7 @@
  {
   "id": "B8b label 1024px en",
   "ok": true,
-  "detail": "Français/fr/Switch the site to French"
+  "detail": "Français/fr/null"
  },
  {
   "id": "B1 --navbar-h 1179px en",
@@ -297,7 +297,7 @@
  {
   "id": "B8b label 1179px en",
   "ok": true,
-  "detail": "Français/fr/Switch the site to French"
+  "detail": "Français/fr/null"
  },
  {
   "id": "B1 --navbar-h 1180px en",
@@ -465,6 +465,11 @@
   "detail": ""
  },
  {
+  "id": "NAV focus returns to the burger after a link closes the menu",
+  "ok": true,
+  "detail": "nb-burger"
+ },
+ {
   "id": "B8c tapping the other-language button switches the site back",
   "ok": true,
   "detail": ""
@@ -617,42 +622,42 @@
  {
   "id": "TRACK portfolio view: claimed slug valid + photo linked -> that category",
   "ok": true,
-  "detail": "{\"type\":\"view\",\"photo_id\":\"d1000000-0000-4000-8000-000000000001\",\"album_id\":null,\"category_id\":\"c2000000-0000-4000-8000-000000000002\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6f30122b99cd019ddc48f15517985b00\"}"
+  "detail": "{\"type\":\"view\",\"photo_id\":\"d1000000-0000-4000-8000-000000000001\",\"album_id\":null,\"category_id\":\"c2000000-0000-4000-8000-000000000002\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6a02070711af7f011825c14a52fb55a8\"}"
  },
  {
   "id": "TRACK unknown category slug -> 204, falls back to the default category (photo linked to it)",
   "ok": true,
-  "detail": "{\"type\":\"view\",\"photo_id\":\"d1000000-0000-4000-8000-000000000001\",\"album_id\":null,\"category_id\":\"c1000000-0000-4000-8000-000000000001\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6f30122b99cd019ddc48f15517985b00\"}"
+  "detail": "{\"type\":\"view\",\"photo_id\":\"d1000000-0000-4000-8000-000000000001\",\"album_id\":null,\"category_id\":\"c1000000-0000-4000-8000-000000000001\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6a02070711af7f011825c14a52fb55a8\"}"
  },
  {
   "id": "TRACK existing slug but photo NOT linked to it -> default category, never the forged one",
   "ok": true,
-  "detail": "{\"type\":\"view\",\"photo_id\":\"d2000000-0000-4000-8000-000000000002\",\"album_id\":null,\"category_id\":\"c1000000-0000-4000-8000-000000000001\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6f30122b99cd019ddc48f15517985b00\"}"
+  "detail": "{\"type\":\"view\",\"photo_id\":\"d2000000-0000-4000-8000-000000000002\",\"album_id\":null,\"category_id\":\"c1000000-0000-4000-8000-000000000001\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6a02070711af7f011825c14a52fb55a8\"}"
  },
  {
   "id": "TRACK photo linked to nothing -> category NULL (Sans catégorie)",
   "ok": true,
-  "detail": "{\"type\":\"view\",\"photo_id\":\"d3000000-0000-4000-8000-000000000003\",\"album_id\":null,\"category_id\":null,\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6f30122b99cd019ddc48f15517985b00\"}"
+  "detail": "{\"type\":\"view\",\"photo_id\":\"d3000000-0000-4000-8000-000000000003\",\"album_id\":null,\"category_id\":null,\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6a02070711af7f011825c14a52fb55a8\"}"
  },
  {
   "id": "TRACK malformed slug (injection attempt) -> 204, default category",
   "ok": true,
-  "detail": "{\"type\":\"view\",\"photo_id\":\"d1000000-0000-4000-8000-000000000001\",\"album_id\":null,\"category_id\":\"c1000000-0000-4000-8000-000000000001\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6f30122b99cd019ddc48f15517985b00\"}"
+  "detail": "{\"type\":\"view\",\"photo_id\":\"d1000000-0000-4000-8000-000000000001\",\"album_id\":null,\"category_id\":\"c1000000-0000-4000-8000-000000000001\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6a02070711af7f011825c14a52fb55a8\"}"
  },
  {
   "id": "TRACK non-string category -> ignored",
   "ok": true,
-  "detail": "{\"type\":\"view\",\"photo_id\":\"d1000000-0000-4000-8000-000000000001\",\"album_id\":null,\"category_id\":\"c1000000-0000-4000-8000-000000000001\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6f30122b99cd019ddc48f15517985b00\"}"
+  "detail": "{\"type\":\"view\",\"photo_id\":\"d1000000-0000-4000-8000-000000000001\",\"album_id\":null,\"category_id\":\"c1000000-0000-4000-8000-000000000001\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6a02070711af7f011825c14a52fb55a8\"}"
  },
  {
   "id": "TRACK album photo: the album category wins over any client hint",
   "ok": true,
-  "detail": "{\"type\":\"view\",\"photo_id\":\"b1000000-0000-4000-8000-000000000001\",\"album_id\":\"a1000000-0000-4000-8000-000000000001\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6f30122b99cd019ddc48f15517985b00\",\"category_id\":\"c2000000-0000-4000-8000-000000000002\"}"
+  "detail": "{\"type\":\"view\",\"photo_id\":\"b1000000-0000-4000-8000-000000000001\",\"album_id\":\"a1000000-0000-4000-8000-000000000001\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6a02070711af7f011825c14a52fb55a8\",\"category_id\":\"c2000000-0000-4000-8000-000000000002\"}"
  },
  {
   "id": "TRACK album photo, album without category -> NULL",
   "ok": true,
-  "detail": "{\"type\":\"view\",\"photo_id\":\"b2000000-0000-4000-8000-000000000002\",\"album_id\":\"a2000000-0000-4000-8000-000000000002\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6f30122b99cd019ddc48f15517985b00\",\"category_id\":null}"
+  "detail": "{\"type\":\"view\",\"photo_id\":\"b2000000-0000-4000-8000-000000000002\",\"album_id\":\"a2000000-0000-4000-8000-000000000002\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6a02070711af7f011825c14a52fb55a8\",\"category_id\":null}"
  },
  {
   "id": "TRACK unknown photo -> 204 and nothing written",
@@ -672,11 +677,16 @@
  {
   "id": "BEACON image inside [data-track-category=portraits] -> view attributed to PORTRAITS (validated server-side)",
   "ok": true,
-  "detail": "{\"type\":\"view\",\"photo_id\":\"d1000000-0000-4000-8000-000000000001\",\"album_id\":null,\"category_id\":\"c2000000-0000-4000-8000-000000000002\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6f30122b99cd019ddc48f15517985b00\"}"
+  "detail": "{\"type\":\"view\",\"photo_id\":\"d1000000-0000-4000-8000-000000000001\",\"album_id\":null,\"category_id\":\"c2000000-0000-4000-8000-000000000002\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6a02070711af7f011825c14a52fb55a8\"}"
  },
  {
   "id": "BEACON image outside any container -> default category fallback (no hint sent)",
   "ok": true,
-  "detail": "{\"type\":\"view\",\"photo_id\":\"d2000000-0000-4000-8000-000000000002\",\"album_id\":null,\"category_id\":\"c1000000-0000-4000-8000-000000000001\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6f30122b99cd019ddc48f15517985b00\"}"
+  "detail": "{\"type\":\"view\",\"photo_id\":\"d2000000-0000-4000-8000-000000000002\",\"album_id\":null,\"category_id\":\"c1000000-0000-4000-8000-000000000001\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6a02070711af7f011825c14a52fb55a8\"}"
+ },
+ {
+  "id": "LIGHTBOX scope: the open lightbox image sits inside [data-track-category=portraits]",
+  "ok": true,
+  "detail": "{\"cat\":\"portraits\",\"grid\":true,\"imgInside\":true,\"dlg\":true}"
  }
 ]

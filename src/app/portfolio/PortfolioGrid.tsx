@@ -82,9 +82,10 @@ export default function PortfolioGrid({ photos, slug, name }: { photos: GridPhot
   }));
 
   return (
-    <>
-      {/* data-track-category: contract C2, read by the phase 14 audience tracking. */}
-      <section className="ph-grid" data-track-category={slug} aria-label={label}>
+    // data-track-category: contract C2, read by the phase 14 audience tracking. It wraps the grid AND the
+    // lightbox so a view first seen in the lightbox carries the page's category too (14-REVIEW M1).
+    <div data-track-category={slug} style={{ display: 'contents' }}>
+      <section className="ph-grid" aria-label={label}>
         {photos.map((photo, i) => (
           <Tile
             key={photo.id}
@@ -108,6 +109,6 @@ export default function PortfolioGrid({ photos, slug, name }: { photos: GridPhot
           onPrev={() => setLightbox((lightbox - 1 + photos.length) % photos.length)}
         />
       )}
-    </>
+    </div>
   );
 }
