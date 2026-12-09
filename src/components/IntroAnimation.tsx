@@ -20,10 +20,13 @@ import { useEffect, useState, useRef, useCallback } from 'react';
   ─────────────────────────────────────────────────────────────
 */
 
-/* ── Shared photo tokens – must match page.tsx ────────────── */
+/* ── Default photos (phase 16: the home page passes the ones set in the admin through `srcs`) ── */
 export const INTRO_CENTER_SRC = '/milieu.jpg';
 export const INTRO_LEFT_SRC   = '/gauche.jpg';
 export const INTRO_RIGHT_SRC  = '/droite.jpg';
+
+export interface IntroSrcs { left: string; center: string; right: string }
+const DEFAULT_SRCS: IntroSrcs = { left: INTRO_LEFT_SRC, center: INTRO_CENTER_SRC, right: INTRO_RIGHT_SRC };
 
 type Phase = 'entering' | 'showing' | 'exiting' | 'done';
 
@@ -48,7 +51,7 @@ const EASE_OUT_EXPO   = 'cubic-bezier(0.16, 1, 0.3, 1)';
 const EASE_IN_EXPO    = 'cubic-bezier(0.7, 0, 0.84, 0)';
 const EASE_OUT_QUART  = 'cubic-bezier(0.25, 1, 0.5, 1)';
 
-export default function IntroAnimation({ onDone }: { onDone: () => void }) {
+export default function IntroAnimation({ onDone, srcs = DEFAULT_SRCS }: { onDone: () => void; srcs?: IntroSrcs }) {
   const [phase, setPhase] = useState<Phase>('entering');
   const done = useRef(false);
 
@@ -70,7 +73,7 @@ export default function IntroAnimation({ onDone }: { onDone: () => void }) {
   const showing  = phase === 'showing' || exiting;
 
   /* ── Strip helper ──────────────────────────────────────── */
-  function StripInner({ src }: { src: string }) {
+  function stripInner({ src }: { src: string }) {
     return (
       <Image
         src={src} alt="" fill unoptimized priority
@@ -122,7 +125,7 @@ export default function IntroAnimation({ onDone }: { onDone: () => void }) {
               : 'none',
         }}
       >
-        <StripInner src={INTRO_LEFT_SRC} />
+        {stripInner({ src: srcs.left })}
       </div>
 
       {/* CENTER — enters from bottom, exits upward (reveals hero) */}
@@ -146,7 +149,7 @@ export default function IntroAnimation({ onDone }: { onDone: () => void }) {
               : 'none',
         }}
       >
-        <StripInner src={INTRO_CENTER_SRC} />
+        {stripInner({ src: srcs.center })}
       </div>
 
       {/* RIGHT — enters from right, exits right */}
@@ -170,7 +173,7 @@ export default function IntroAnimation({ onDone }: { onDone: () => void }) {
               : 'none',
         }}
       >
-        <StripInner src={INTRO_RIGHT_SRC} />
+        {stripInner({ src: srcs.right })}
       </div>
 
       {/* ════════════ SEPARATOR LINES ════════════ */}

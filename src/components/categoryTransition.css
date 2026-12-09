@@ -1,0 +1,79 @@
+/* Category transition overlay (phase 16, contract section 1). Above the navbar (z 100), below the cart modal.
+   Pure CSS animations: the strips start off screen as soon as the overlay is mounted (no state flip needed). */
+.ct {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  overflow: hidden;
+  pointer-events: auto; /* clicks are blocked while it runs */
+  --ct-in: cubic-bezier(0.16, 1, 0.3, 1);
+  --ct-out: cubic-bezier(0.7, 0, 0.84, 0);
+}
+.ct .strip {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: #111;
+  will-change: transform;
+}
+.ct .strip + .strip { border-left: 1px solid rgba(255, 255, 255, 0.07); }
+.ct .strip img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.92;
+  user-select: none;
+}
+.ct .strip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(8, 8, 8, 0.55), transparent 55%);
+}
+
+@keyframes ct-from-below { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes ct-from-above { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes ct-to-above   { from { transform: translateY(0); } to { transform: translateY(-100%); } }
+@keyframes ct-to-below   { from { transform: translateY(0); } to { transform: translateY(100%); } }
+@keyframes ct-name-in  { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes ct-name-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: none; } }
+
+/* in: strip 1 rises, strip 2 falls, strip 3 rises; 440 ms expo out, 0 / 70 / 140 ms */
+.ct[data-phase='enter'] .s1 { animation: ct-from-below 440ms var(--ct-in) both; }
+.ct[data-phase='enter'] .s2 { animation: ct-from-above 440ms var(--ct-in) 70ms both; }
+.ct[data-phase='enter'] .s3 { animation: ct-from-below 440ms var(--ct-in) 140ms both; }
+
+/* out: each strip keeps its direction (up, down, up); 440 ms expo in, 0 / 70 / 140 ms after the phase switch
+   (which happens at t >= 700 ms, so the strips leave at 700 / 770 / 840 ms) */
+.ct[data-phase='exit'] .s1 { animation: ct-to-above 440ms var(--ct-out) both; }
+.ct[data-phase='exit'] .s2 { animation: ct-to-below 440ms var(--ct-out) 70ms both; }
+.ct[data-phase='exit'] .s3 { animation: ct-to-above 440ms var(--ct-out) 140ms both; }
+
+/* name of the destination category */
+.ct-name {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0 1rem;
+  text-align: center;
+  font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  letter-spacing: -0.01em;
+  color: #e8e4dc;
+  text-shadow: 0 4px 40px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+}
+.ct[data-phase='enter'] .ct-name { animation: ct-name-in 180ms cubic-bezier(0.22, 1, 0.36, 1) 580ms both; }
+.ct[data-phase='exit'] .ct-name { animation: ct-name-out 120ms linear both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ct { display: none; }
+}
