@@ -45,19 +45,20 @@ export default function RequestStep({
   const [touched, setTouched] = useState(false);
   const [phase, setPhase] = useState<Phase>({ p: 'idle' });
   const [token, setToken] = useState<string | null>(null);
-  /** null = unknown (loading or lookup failed): neutral wording that is true either way */
-  const [anyPrivate, setAnyPrivate] = useState<boolean | null>(null);
+  /** result of the privacy lookup, tied to the cart content it was computed for */
+  const [privacy, setPrivacy] = useState<{ key: string; anyPrivate: boolean | null } | null>(null);
 
   const albumPhotoKey = items.filter((i) => i.source === 'album_photos').map((i) => i.photoId).join(',');
   useEffect(() => {
+    if (!albumPhotoKey) return;
     let alive = true;
-    if (!albumPhotoKey) { setAnyPrivate(false); return; }
-    setAnyPrivate(null);
     getCartPrivacy(albumPhotoKey.split(','))
-      .then((r) => { if (alive) setAnyPrivate(r ? r.anyPrivate : null); })
-      .catch(() => { if (alive) setAnyPrivate(null); });
+      .then((r) => { if (alive) setPrivacy({ key: albumPhotoKey, anyPrivate: r ? r.anyPrivate : null }); })
+      .catch(() => { if (alive) setPrivacy({ key: albumPhotoKey, anyPrivate: null }); });
     return () => { alive = false; };
   }, [albumPhotoKey]);
+  // null = unknown (lookup pending or failed): neutral wording that is true either way
+  const anyPrivate: boolean | null = !albumPhotoKey ? false : privacy && privacy.key === albumPhotoKey ? privacy.anyPrivate : null;
 
   const loading = phase.p === 'loading';
   const emailInvalid = (touched || phase.p === 'invalid') && !EMAIL_OK.test(email.trim());

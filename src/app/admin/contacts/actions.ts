@@ -5,7 +5,7 @@ import { getAdminUser } from '@/lib/server/requireAdmin';
 import { getAdminClient } from '@/lib/server/supabaseAdmin';
 import {
   buildProContactsCsv, deleteProContact, listProContacts,
-  type ProContact, type ProContactSort,
+  type ProContact, type ProContactDir, type ProContactSort,
 } from '@/lib/server/proContacts';
 
 /** Server-side admin guard (proxy.ts guards pages; server actions must check themselves). */
@@ -19,7 +19,7 @@ export type ContactsListResult =
   | { ok: true; rows: ProContact[]; total: number }
   | { ok: false; error: 'unauthorized' | 'server' };
 
-export async function listContacts(input: { q?: string; sort?: ProContactSort; page?: number } = {}): Promise<ContactsListResult> {
+export async function listContacts(input: { q?: string; sort?: ProContactSort; dir?: ProContactDir; page?: number } = {}): Promise<ContactsListResult> {
   if (!(await isAdmin())) return { ok: false, error: 'unauthorized' };
   try {
     const { rows, total } = await listProContacts(getAdminClient(), input);
@@ -35,7 +35,7 @@ export type ContactsCsvResult =
   | { ok: false; error: 'unauthorized' | 'server' };
 
 /** CSV of the contacts matching the current search (no pagination), formula-injection safe. */
-export async function exportContactsCsv(input: { q?: string; sort?: ProContactSort } = {}): Promise<ContactsCsvResult> {
+export async function exportContactsCsv(input: { q?: string; sort?: ProContactSort; dir?: ProContactDir } = {}): Promise<ContactsCsvResult> {
   if (!(await isAdmin())) return { ok: false, error: 'unauthorized' };
   try {
     const { rows } = await listProContacts(getAdminClient(), { ...input, pageSize: null });
