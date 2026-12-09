@@ -1,5 +1,6 @@
 import Image from 'next/image';
-import type { KpiData, RankedPhoto } from '@/lib/server/stats';
+import Link from 'next/link';
+import type { CategoryStat, KpiData, RankedPhoto } from '@/lib/server/stats';
 import { bytesLabel, dayLabel, dayYearLabel, delta, fmt, niceMax, percents, pct0, pct1, photoName, type Delta } from './format';
 
 /* /admin/stats content, server-rendered. Plain SVG/CSS charts (D-11), every chart has a data table. */
@@ -128,6 +129,84 @@ function Ranking({ id, title, sub, unit, items, color, tableLabel, countHead }: 
   );
 }
 
+function categoryLabel(c: CategoryStat): { text: string; kind: 'named' | 'none' | 'gone' } {
+  if (c.category_id === null) return { text: 'Sans catégorie', kind: 'none' };
+  if (c.name === null) return { text: 'Catégorie supprimée', kind: 'gone' };
+  return { text: c.name, kind: 'named' };
+}
+
+/** "Par catégorie" (STAT-01). Separate scales for views and downloads (orders of magnitude differ). */
+function CategoryPanel({ cats, days, onLonger }: { cats: CategoryStat[] | null; days: 7 | 30 | 90; onLonger: boolean }) {
+  const head = (
+    <div className="card-head"><h2 id="h-cat">Par catégorie</h2><span className="sub">Catégorie de l’album ou de la photo consultée</span></div>
+  );
+  if (cats === null) {
+    return (
+      <section className="card" aria-labelledby="h-cat">
+        {head}
+        <p className="sub">La répartition par catégorie n’est pas encore disponible : la mise à jour de la base de données est en attente.</p>
+      </section>
+    );
+  }
+  const rows = cats.filter((c) => c.views > 0 || c.downloads > 0);
+  if (rows.length === 0) {
+    return (
+      <section className="card" aria-labelledby="h-cat">
+        {head}
+        <div className="empty-note">
+          <p>Aucune vue ni aucun téléchargement sur cette période.</p>
+          <p className="sub">Les vues sont rattachées à la catégorie de l’album ou de la photo consultée. Essayez une période plus longue (90 jours).</p>
+          {onLonger ? <Link className="btn secondary" href="/admin/stats?p=90">Afficher 90 jours</Link> : null}
+        </div>
+      </section>
+    );
+  }
+  const totalViews = rows.reduce((a, c) => a + c.views, 0);
+  const maxViews = Math.max(...rows.map((c) => c.views), 1);
+  const maxDl = Math.max(...rows.map((c) => c.downloads), 1);
+  const share = (v: number) => (totalViews > 0 ? pct1((v / totalViews) * 100) : '–');
+  const width = (v: number, max: number) => (v > 0 ? Math.max((v / max) * 100, 0) : 0);
+  return (
+    <section className="card" aria-labelledby="h-cat">
+      {head}
+      <ul className="legend tight" aria-label="Légende">
+        <li><span className="sw" style={{ background: 'var(--c-views)' }} />Vues</li>
+        <li><span className="sw tex-stripe" style={{ background: 'var(--c-downloads)' }} />Téléchargements</li>
+      </ul>
+      <ul className="catlist">
+        {rows.map((c) => {
+          const l = categoryLabel(c);
+          return (
+            <li className="catrow" key={c.category_id ?? 'none'}>
+              <div className={`catname ${l.kind === 'none' ? 'is-none' : l.kind === 'gone' ? 'is-gone' : ''}`}>
+                <b>{l.text}</b>
+                {l.kind === 'gone' ? <span className="badge">Supprimée</span> : null}
+                <span className="share">{share(c.views)} des vues</span>
+              </div>
+              <div className="bars">
+                <div className="bar-line">
+                  <span className="bar-track"><i style={{ width: `${width(c.views, maxViews)}%`, background: 'var(--c-views)' }} /></span>
+                  <span className="v">{fmt(c.views)}<span className="sr-only"> vues</span></span>
+                </div>
+                <div className={`bar-line${c.downloads === 0 ? ' is-zero' : ''}`}>
+                  <span className="bar-track"><i className="tex-stripe" style={{ width: `${width(c.downloads, maxDl)}%`, backgroundColor: 'var(--c-downloads)' }} /></span>
+                  <span className="v">{fmt(c.downloads)}<span className="sr-only"> téléchargements</span></span>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="legend-note">
+        Classées par vues décroissantes. Deux échelles distinctes : les barres de vues et de téléchargements ne se comparent pas entre elles.
+        « Sans catégorie » regroupe les événements non rattachés à une catégorie (historique, photo retirée de toute catégorie).
+      </p>
+      <DataTable caption={`Vues et téléchargements par catégorie, ${days} derniers jours`} head={['Catégorie', 'Vues', 'Part des vues', 'Téléchargements']}
+        rows={rows.map((c) => [categoryLabel(c).text, fmt(c.views), share(c.views), fmt(c.downloads)])} />
+    </section>
+  );
+}
+
 export default function StatsView({ d, days }: { d: KpiData; days: 7 | 30 | 90 }) {
   const t = d.totals;
   const vs = `vs ${days} j préc.`;
@@ -156,8 +235,6 @@ export default function StatsView({ d, days }: { d: KpiData; days: 7 | 30 | 90 }
   // Cohort rate: of the requests created in the period, how many were downloaded (always <= 100%).
   const globalConv = f.requests > 0 ? (f.downloaded / f.requests) * 100 : null;
 
-  const dn = d.day_night;
-  const dnP = percents([dn.day, dn.night]);
   const dv = d.devices;
   const dvVals = [dv.mobile, dv.desktop, dv.tablet];
   const dvP = percents(dvVals);
@@ -264,22 +341,8 @@ export default function StatsView({ d, days }: { d: KpiData; days: 7 | 30 | 90 }
         )}
       </section>
 
-      <div className="two sec">
-        <section className="card" aria-labelledby="h-dn">
-          <div className="card-head"><h2 id="h-dn">Jour / nuit</h2><span className="sub">Mode du site à la vue</span></div>
-          {dn.day + dn.night === 0 ? empty() : (
-            <>
-              <div className="stack" role="img" aria-label={`Jour ${pct1(dnP[0])}, nuit ${pct1(dnP[1])}`}>
-                <i style={{ width: `${dnP[0]}%`, background: 'var(--c-day)' }} /><i style={{ width: `${dnP[1]}%`, background: 'var(--c-night)' }} />
-              </div>
-              <ul className="split-list">
-                <li><span className="sw" style={{ background: 'var(--c-day)' }} /><span className="k">☀ Jour</span><span className="p">{pct0(dnP[0])}</span><span className="c">{fmt(dn.day)}</span></li>
-                <li><span className="sw" style={{ background: 'var(--c-night)' }} /><span className="k">☾ Nuit</span><span className="p">{pct0(dnP[1])}</span><span className="c">{fmt(dn.night)}</span></li>
-              </ul>
-              <p className="note">Le visiteur choisit le mode ; ce n’est pas l’heure de la vue.</p>
-            </>
-          )}
-        </section>
+      <div className="cat-grid">
+        <CategoryPanel cats={d.categories} days={days} onLonger={days !== 90} />
         <section className="card" aria-labelledby="h-dv">
           <div className="card-head"><h2 id="h-dv">Appareils</h2><span className="sub">Classe d’appareil</span></div>
           {dvVals.reduce((a, b) => a + b, 0) === 0 ? empty() : (

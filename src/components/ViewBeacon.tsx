@@ -13,8 +13,11 @@ import { usePathname } from 'next/navigation';
      text/plain so no CORS preflight. No cookie, no identifier generated here.
    • Client dedupe: sessionStorage holds only the ids already sent.
      The server dedupes again (unique index per photo, visitor hash, Paris day).
-   • The client sends only the photo's public image URL; the server resolves it
-     to a row id and derives everything else (device, country, day/night...).
+   • The client sends the photo's public image URL and, when the image sits in
+     a [data-track-category="<slug>"] container (contract C2, portfolio grid),
+     that slug as a HINT. The server resolves the URL to a row id, validates the
+     slug against the categories and the photo's links, and derives everything
+     else (device, country, album, category...).
    • Not mounted on /admin (SiteShell skips it) and does nothing there anyway.
 ───────────────────────────────────────────────────────────── */
 
@@ -101,7 +104,8 @@ export default function ViewBeacon() {
               if (!src || sent.has(src)) return;
               sent.add(src);
               remember(sent);
-              send({ type: 'view', src });
+              const category = img.closest('[data-track-category]')?.getAttribute('data-track-category');
+              send(category ? { type: 'view', src, category } : { type: 'view', src });
             }, DWELL_MS),
           );
         }

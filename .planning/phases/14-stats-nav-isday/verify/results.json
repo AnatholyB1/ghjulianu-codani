@@ -1,0 +1,682 @@
+[
+ {
+  "id": "B1 --navbar-h 320px fr",
+  "ok": true,
+  "detail": "var=64px bar=64"
+ },
+ {
+  "id": "B2 no overflow / overlap 320px fr",
+  "ok": true,
+  "detail": "doc=0 bar=-12.0 overlap=false blocks=nb-logo,nb-right"
+ },
+ {
+  "id": "B8 mobile: other-language button shows the opposite language 320px fr",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "B8b label 320px fr",
+  "ok": true,
+  "detail": "English/en/Passer le site en anglais"
+ },
+ {
+  "id": "B1 --navbar-h 360px fr",
+  "ok": true,
+  "detail": "var=64px bar=64"
+ },
+ {
+  "id": "B2 no overflow / overlap 360px fr",
+  "ok": true,
+  "detail": "doc=0 bar=-12.0 overlap=false blocks=nb-logo,nb-right"
+ },
+ {
+  "id": "B8 mobile: other-language button shows the opposite language 360px fr",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "B8b label 360px fr",
+  "ok": true,
+  "detail": "English/en/Passer le site en anglais"
+ },
+ {
+  "id": "B1 --navbar-h 390px fr",
+  "ok": true,
+  "detail": "var=64px bar=64"
+ },
+ {
+  "id": "B2 no overflow / overlap 390px fr",
+  "ok": true,
+  "detail": "doc=0 bar=-16.0 overlap=false blocks=nb-logo,nb-right"
+ },
+ {
+  "id": "B8 mobile: other-language button shows the opposite language 390px fr",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "B8b label 390px fr",
+  "ok": true,
+  "detail": "English/en/Passer le site en anglais"
+ },
+ {
+  "id": "B1 --navbar-h 1024px fr",
+  "ok": true,
+  "detail": "var=64px bar=64"
+ },
+ {
+  "id": "B2 no overflow / overlap 1024px fr",
+  "ok": true,
+  "detail": "doc=0 bar=-16.0 overlap=false blocks=nb-logo,nb-right"
+ },
+ {
+  "id": "B8 mobile: other-language button shows the opposite language 1024px fr",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "B8b label 1024px fr",
+  "ok": true,
+  "detail": "English/en/Passer le site en anglais"
+ },
+ {
+  "id": "B1 --navbar-h 1179px fr",
+  "ok": true,
+  "detail": "var=64px bar=64"
+ },
+ {
+  "id": "B2 no overflow / overlap 1179px fr",
+  "ok": true,
+  "detail": "doc=0 bar=-16.0 overlap=false blocks=nb-logo,nb-right"
+ },
+ {
+  "id": "B8 mobile: other-language button shows the opposite language 1179px fr",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "B8b label 1179px fr",
+  "ok": true,
+  "detail": "English/en/Passer le site en anglais"
+ },
+ {
+  "id": "B1 --navbar-h 1180px fr",
+  "ok": true,
+  "detail": "var=88px bar=88"
+ },
+ {
+  "id": "B2 no overflow / overlap 1180px fr",
+  "ok": true,
+  "detail": "doc=0 bar=-5.0 overlap=false blocks=nb-logo,NAV,nb-lang"
+ },
+ {
+  "id": "B3 logo >= 28px, links >= 14px 1180px fr",
+  "ok": true,
+  "detail": "logo=28.8 link=14 op=0.85"
+ },
+ {
+  "id": "B4 Français + English visible, exactly one pressed 1180px fr",
+  "ok": true,
+  "detail": "Français:true:fr | English:false:en"
+ },
+ {
+  "id": "B5 segment >= 44px high, border #74746e 1180px fr",
+  "ok": true,
+  "detail": "h=44,44 border=rgb(116, 116, 110) linkMin=44"
+ },
+ {
+  "id": "B1 --navbar-h 1181px fr",
+  "ok": true,
+  "detail": "var=88px bar=88"
+ },
+ {
+  "id": "B2 no overflow / overlap 1181px fr",
+  "ok": true,
+  "detail": "doc=0 bar=-6.0 overlap=false blocks=nb-logo,NAV,nb-lang"
+ },
+ {
+  "id": "B3 logo >= 28px, links >= 14px 1181px fr",
+  "ok": true,
+  "detail": "logo=28.8 link=14 op=0.85"
+ },
+ {
+  "id": "B4 Français + English visible, exactly one pressed 1181px fr",
+  "ok": true,
+  "detail": "Français:true:fr | English:false:en"
+ },
+ {
+  "id": "B5 segment >= 44px high, border #74746e 1181px fr",
+  "ok": true,
+  "detail": "h=44,44 border=rgb(116, 116, 110) linkMin=44"
+ },
+ {
+  "id": "B1 --navbar-h 1280px fr",
+  "ok": true,
+  "detail": "var=88px bar=88"
+ },
+ {
+  "id": "B2 no overflow / overlap 1280px fr",
+  "ok": true,
+  "detail": "doc=0 bar=-19.9 overlap=false blocks=nb-logo,NAV,nb-lang"
+ },
+ {
+  "id": "B3 logo >= 28px, links >= 14px 1280px fr",
+  "ok": true,
+  "detail": "logo=28.8 link=14 op=0.85"
+ },
+ {
+  "id": "B4 Français + English visible, exactly one pressed 1280px fr",
+  "ok": true,
+  "detail": "Français:true:fr | English:false:en"
+ },
+ {
+  "id": "B5 segment >= 44px high, border #74746e 1280px fr",
+  "ok": true,
+  "detail": "h=44,44 border=rgb(116, 116, 110) linkMin=44"
+ },
+ {
+  "id": "B1 --navbar-h 1440px fr",
+  "ok": true,
+  "detail": "var=88px bar=88"
+ },
+ {
+  "id": "B2 no overflow / overlap 1440px fr",
+  "ok": true,
+  "detail": "doc=0 bar=-40.0 overlap=false blocks=nb-logo,NAV,nb-lang"
+ },
+ {
+  "id": "B3 logo >= 28px, links >= 14px 1440px fr",
+  "ok": true,
+  "detail": "logo=28.8 link=14 op=0.85"
+ },
+ {
+  "id": "B4 Français + English visible, exactly one pressed 1440px fr",
+  "ok": true,
+  "detail": "Français:true:fr | English:false:en"
+ },
+ {
+  "id": "B5 segment >= 44px high, border #74746e 1440px fr",
+  "ok": true,
+  "detail": "h=44,44 border=rgb(116, 116, 110) linkMin=44"
+ },
+ {
+  "id": "B1 --navbar-h 320px en",
+  "ok": true,
+  "detail": "var=64px bar=64"
+ },
+ {
+  "id": "B2 no overflow / overlap 320px en",
+  "ok": true,
+  "detail": "doc=0 bar=-12.0 overlap=false blocks=nb-logo,nb-right"
+ },
+ {
+  "id": "B8 mobile: other-language button shows the opposite language 320px en",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "B8b label 320px en",
+  "ok": true,
+  "detail": "Français/fr/Switch the site to French"
+ },
+ {
+  "id": "B1 --navbar-h 360px en",
+  "ok": true,
+  "detail": "var=64px bar=64"
+ },
+ {
+  "id": "B2 no overflow / overlap 360px en",
+  "ok": true,
+  "detail": "doc=0 bar=-12.0 overlap=false blocks=nb-logo,nb-right"
+ },
+ {
+  "id": "B8 mobile: other-language button shows the opposite language 360px en",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "B8b label 360px en",
+  "ok": true,
+  "detail": "Français/fr/Switch the site to French"
+ },
+ {
+  "id": "B1 --navbar-h 390px en",
+  "ok": true,
+  "detail": "var=64px bar=64"
+ },
+ {
+  "id": "B2 no overflow / overlap 390px en",
+  "ok": true,
+  "detail": "doc=0 bar=-16.0 overlap=false blocks=nb-logo,nb-right"
+ },
+ {
+  "id": "B8 mobile: other-language button shows the opposite language 390px en",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "B8b label 390px en",
+  "ok": true,
+  "detail": "Français/fr/Switch the site to French"
+ },
+ {
+  "id": "B1 --navbar-h 1024px en",
+  "ok": true,
+  "detail": "var=64px bar=64"
+ },
+ {
+  "id": "B2 no overflow / overlap 1024px en",
+  "ok": true,
+  "detail": "doc=0 bar=-16.0 overlap=false blocks=nb-logo,nb-right"
+ },
+ {
+  "id": "B8 mobile: other-language button shows the opposite language 1024px en",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "B8b label 1024px en",
+  "ok": true,
+  "detail": "Français/fr/Switch the site to French"
+ },
+ {
+  "id": "B1 --navbar-h 1179px en",
+  "ok": true,
+  "detail": "var=64px bar=64"
+ },
+ {
+  "id": "B2 no overflow / overlap 1179px en",
+  "ok": true,
+  "detail": "doc=0 bar=-16.0 overlap=false blocks=nb-logo,nb-right"
+ },
+ {
+  "id": "B8 mobile: other-language button shows the opposite language 1179px en",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "B8b label 1179px en",
+  "ok": true,
+  "detail": "Français/fr/Switch the site to French"
+ },
+ {
+  "id": "B1 --navbar-h 1180px en",
+  "ok": true,
+  "detail": "var=88px bar=88"
+ },
+ {
+  "id": "B2 no overflow / overlap 1180px en",
+  "ok": true,
+  "detail": "doc=0 bar=-28.0 overlap=false blocks=nb-logo,NAV,nb-lang"
+ },
+ {
+  "id": "B3 logo >= 28px, links >= 14px 1180px en",
+  "ok": true,
+  "detail": "logo=28.8 link=14 op=0.85"
+ },
+ {
+  "id": "B4 Français + English visible, exactly one pressed 1180px en",
+  "ok": true,
+  "detail": "Français:false:fr | English:true:en"
+ },
+ {
+  "id": "B5 segment >= 44px high, border #74746e 1180px en",
+  "ok": true,
+  "detail": "h=44,44 border=rgb(116, 116, 110) linkMin=44"
+ },
+ {
+  "id": "B1 --navbar-h 1181px en",
+  "ok": true,
+  "detail": "var=88px bar=88"
+ },
+ {
+  "id": "B2 no overflow / overlap 1181px en",
+  "ok": true,
+  "detail": "doc=0 bar=-28.0 overlap=false blocks=nb-logo,NAV,nb-lang"
+ },
+ {
+  "id": "B3 logo >= 28px, links >= 14px 1181px en",
+  "ok": true,
+  "detail": "logo=28.8 link=14 op=0.85"
+ },
+ {
+  "id": "B4 Français + English visible, exactly one pressed 1181px en",
+  "ok": true,
+  "detail": "Français:false:fr | English:true:en"
+ },
+ {
+  "id": "B5 segment >= 44px high, border #74746e 1181px en",
+  "ok": true,
+  "detail": "h=44,44 border=rgb(116, 116, 110) linkMin=44"
+ },
+ {
+  "id": "B1 --navbar-h 1280px en",
+  "ok": true,
+  "detail": "var=88px bar=88"
+ },
+ {
+  "id": "B2 no overflow / overlap 1280px en",
+  "ok": true,
+  "detail": "doc=0 bar=-40.0 overlap=false blocks=nb-logo,NAV,nb-lang"
+ },
+ {
+  "id": "B3 logo >= 28px, links >= 14px 1280px en",
+  "ok": true,
+  "detail": "logo=28.8 link=14 op=0.85"
+ },
+ {
+  "id": "B4 Français + English visible, exactly one pressed 1280px en",
+  "ok": true,
+  "detail": "Français:false:fr | English:true:en"
+ },
+ {
+  "id": "B5 segment >= 44px high, border #74746e 1280px en",
+  "ok": true,
+  "detail": "h=44,44 border=rgb(116, 116, 110) linkMin=44"
+ },
+ {
+  "id": "B1 --navbar-h 1440px en",
+  "ok": true,
+  "detail": "var=88px bar=88"
+ },
+ {
+  "id": "B2 no overflow / overlap 1440px en",
+  "ok": true,
+  "detail": "doc=0 bar=-40.0 overlap=false blocks=nb-logo,NAV,nb-lang"
+ },
+ {
+  "id": "B3 logo >= 28px, links >= 14px 1440px en",
+  "ok": true,
+  "detail": "logo=28.8 link=14 op=0.85"
+ },
+ {
+  "id": "B4 Français + English visible, exactly one pressed 1440px en",
+  "ok": true,
+  "detail": "Français:false:fr | English:true:en"
+ },
+ {
+  "id": "B5 segment >= 44px high, border #74746e 1440px en",
+  "ok": true,
+  "detail": "h=44,44 border=rgb(116, 116, 110) linkMin=44"
+ },
+ {
+  "id": "NAV scrolled bar uses the scrolled background",
+  "ok": true,
+  "detail": "rgba(8, 8, 8, 0.92)"
+ },
+ {
+  "id": "B7 <html lang> follows the switch, no reload, scroll kept",
+  "ok": true,
+  "detail": "{\"lang\":\"en\",\"y\":400}"
+ },
+ {
+  "id": "B7b labels translated + aria-pressed flipped + live announcement",
+  "ok": true,
+  "detail": "PORTFOLIO,ALBUMS,ABOUT,PRICING,CONTACT,SUPPORT ME,MY ALBUM | false,true | Language: English"
+ },
+ {
+  "id": "B7c back to French: <html lang>=fr, live text",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "B6 Tab reaches « English » with a >= 2px visible ring",
+  "ok": true,
+  "detail": "{\"t\":\"English\",\"w\":\"2px\",\"s\":\"solid\",\"c\":\"rgb(232, 228, 220)\",\"lang\":\"en\"}"
+ },
+ {
+  "id": "B6b tab order: logo, links, MON ALBUM, Français, English",
+  "ok": true,
+  "detail": "GHJULIANU C.>PORTFOLIO>ALBUMS>À PROPOS>TARIFS>CONTACT>FAIRE UN DON>MON ALBUM>Français>English"
+ },
+ {
+  "id": "NAV mobile desktop-links hidden, burger visible",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "NAV menu opens: dialog, aria-expanded, label, focus inside, scroll locked",
+  "ok": true,
+  "detail": "{\"exp\":\"true\",\"lbl\":\"Fermer le menu\",\"active\":\"A:PORTFOLIO\"}"
+ },
+ {
+  "id": "NAV menu: large segmented control >= 56px high, <= 320px wide; links >= 44px",
+  "ok": true,
+  "detail": "big=56,56 w=320 minLink=44"
+ },
+ {
+  "id": "B7/B8 menu stays open while the language changes; mobile button now shows Français",
+  "ok": true,
+  "detail": "{\"open\":true,\"lang\":\"en\",\"other\":\"Français\",\"pressed\":\"false,true\",\"item\":\"PORTFOLIO\"}"
+ },
+ {
+  "id": "NAV focus trap: Tab from the last menu control stays in menu/header controls",
+  "ok": true,
+  "detail": "nb-other right"
+ },
+ {
+  "id": "NAV Escape closes the menu, focus back on the burger, scroll unlocked",
+  "ok": true,
+  "detail": "{\"open\":false,\"focus\":\"nb-burger\",\"exp\":\"false\",\"ov\":\"\"}"
+ },
+ {
+  "id": "NAV a route change closes the menu",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "B8c tapping the other-language button switches the site back",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "NAV menu closes when the viewport becomes desktop",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "NAV resting bar has the dark gradient",
+  "ok": true,
+  "detail": "linear-gradient(rgba(8, 8, 8, 0.74) 0px, rgba(8, 8, 8, 0.74) 78%, rgba(8, 8, 8, "
+ },
+ {
+  "id": "STAT page loads 1440",
+  "ok": true,
+  "detail": "status 200"
+ },
+ {
+  "id": "STAT rows sorted by views desc, 6 rows 1440",
+  "ok": true,
+  "detail": "EVENTS,PORTRAITS,VOYAGES,ARCHITECTURE,Sans catégorie,Catégorie supprimée"
+ },
+ {
+  "id": "STAT shares 1440",
+  "ok": true,
+  "detail": "50,5 % des vues | 26,5 % des vues | 15,1 % des vues | 5,0 % des vues | 2,1 % des vues | 0,9 % des vues"
+ },
+ {
+  "id": "B11 NULL -> « Sans catégorie », deleted -> « Catégorie supprimée » + badge 1440",
+  "ok": true,
+  "detail": "catname is-none / catname is-gone / Supprimée"
+ },
+ {
+  "id": "STAT separate scales: top views 100%, top downloads 100%, PORTRAITS downloads 30,2% (96/318) 1440",
+  "ok": true,
+  "detail": "52.3 / 30.2"
+ },
+ {
+  "id": "STAT zero downloads: no bar, muted value 1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "B12 alternative table has the same values as the bars 1440",
+  "ok": true,
+  "detail": "[\"EVENTS\",\"2140\",\"318\"]"
+ },
+ {
+  "id": "B10 sum of category views = KPI total views 1440",
+  "ok": true,
+  "detail": "sum=4234"
+ },
+ {
+  "id": "STAT legend (2 series) + no day/night panel + no --c-day tokens 1440",
+  "ok": true,
+  "detail": "Vues|Téléchargements"
+ },
+ {
+  "id": "STAT desktop grid: category panel ~2x the devices panel, same row",
+  "ok": true,
+  "detail": "880 vs 440"
+ },
+ {
+  "id": "STAT panel text >= 14px 1440",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "STAT page loads 390",
+  "ok": true,
+  "detail": "status 200"
+ },
+ {
+  "id": "STAT rows sorted by views desc, 6 rows 390",
+  "ok": true,
+  "detail": "EVENTS,PORTRAITS,VOYAGES,ARCHITECTURE,Sans catégorie,Catégorie supprimée"
+ },
+ {
+  "id": "STAT shares 390",
+  "ok": true,
+  "detail": "50,5 % des vues | 26,5 % des vues | 15,1 % des vues | 5,0 % des vues | 2,1 % des vues | 0,9 % des vues"
+ },
+ {
+  "id": "B11 NULL -> « Sans catégorie », deleted -> « Catégorie supprimée » + badge 390",
+  "ok": true,
+  "detail": "catname is-none / catname is-gone / Supprimée"
+ },
+ {
+  "id": "STAT separate scales: top views 100%, top downloads 100%, PORTRAITS downloads 30,2% (96/318) 390",
+  "ok": true,
+  "detail": "52.3 / 30.2"
+ },
+ {
+  "id": "STAT zero downloads: no bar, muted value 390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "B12 alternative table has the same values as the bars 390",
+  "ok": true,
+  "detail": "[\"EVENTS\",\"2140\",\"318\"]"
+ },
+ {
+  "id": "B10 sum of category views = KPI total views 390",
+  "ok": true,
+  "detail": "sum=4234"
+ },
+ {
+  "id": "STAT legend (2 series) + no day/night panel + no --c-day tokens 390",
+  "ok": true,
+  "detail": "Vues|Téléchargements"
+ },
+ {
+  "id": "STAT mobile: single column, no overflow",
+  "ok": true,
+  "detail": "overflow 0"
+ },
+ {
+  "id": "STAT panel text >= 14px 390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "STAT empty period: message + hint + « Afficher 90 jours »",
+  "ok": true,
+  "detail": "Par catégorie\nCatégorie de l’album ou de la photo con ultée\n"
+ },
+ {
+  "id": "STAT empty on 90 days: no useless 90 button",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "STAT tolerant to a database without `categories`: 200, panel says it is not available yet, other panels intact",
+  "ok": true,
+  "detail": "Par catégorie\nCatégorie de l’album ou de la photo consultée\n\nLa répartition par "
+ },
+ {
+  "id": "STAT kpi_dashboard RPC error: error alert + retry, no crash",
+  "ok": true,
+  "detail": "!\nImpossible de charger les statistiques\n\nLe serveur n’a pas"
+ },
+ {
+  "id": "STAT only uncategorised events -> a single « Sans catégorie » row at 100 %",
+  "ok": true,
+  "detail": "Sans catégorie 100,0 % des vues"
+ },
+ {
+  "id": "TRACK portfolio view: claimed slug valid + photo linked -> that category",
+  "ok": true,
+  "detail": "{\"type\":\"view\",\"photo_id\":\"d1000000-0000-4000-8000-000000000001\",\"album_id\":null,\"category_id\":\"c2000000-0000-4000-8000-000000000002\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6f30122b99cd019ddc48f15517985b00\"}"
+ },
+ {
+  "id": "TRACK unknown category slug -> 204, falls back to the default category (photo linked to it)",
+  "ok": true,
+  "detail": "{\"type\":\"view\",\"photo_id\":\"d1000000-0000-4000-8000-000000000001\",\"album_id\":null,\"category_id\":\"c1000000-0000-4000-8000-000000000001\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6f30122b99cd019ddc48f15517985b00\"}"
+ },
+ {
+  "id": "TRACK existing slug but photo NOT linked to it -> default category, never the forged one",
+  "ok": true,
+  "detail": "{\"type\":\"view\",\"photo_id\":\"d2000000-0000-4000-8000-000000000002\",\"album_id\":null,\"category_id\":\"c1000000-0000-4000-8000-000000000001\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6f30122b99cd019ddc48f15517985b00\"}"
+ },
+ {
+  "id": "TRACK photo linked to nothing -> category NULL (Sans catégorie)",
+  "ok": true,
+  "detail": "{\"type\":\"view\",\"photo_id\":\"d3000000-0000-4000-8000-000000000003\",\"album_id\":null,\"category_id\":null,\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6f30122b99cd019ddc48f15517985b00\"}"
+ },
+ {
+  "id": "TRACK malformed slug (injection attempt) -> 204, default category",
+  "ok": true,
+  "detail": "{\"type\":\"view\",\"photo_id\":\"d1000000-0000-4000-8000-000000000001\",\"album_id\":null,\"category_id\":\"c1000000-0000-4000-8000-000000000001\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6f30122b99cd019ddc48f15517985b00\"}"
+ },
+ {
+  "id": "TRACK non-string category -> ignored",
+  "ok": true,
+  "detail": "{\"type\":\"view\",\"photo_id\":\"d1000000-0000-4000-8000-000000000001\",\"album_id\":null,\"category_id\":\"c1000000-0000-4000-8000-000000000001\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6f30122b99cd019ddc48f15517985b00\"}"
+ },
+ {
+  "id": "TRACK album photo: the album category wins over any client hint",
+  "ok": true,
+  "detail": "{\"type\":\"view\",\"photo_id\":\"b1000000-0000-4000-8000-000000000001\",\"album_id\":\"a1000000-0000-4000-8000-000000000001\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6f30122b99cd019ddc48f15517985b00\",\"category_id\":\"c2000000-0000-4000-8000-000000000002\"}"
+ },
+ {
+  "id": "TRACK album photo, album without category -> NULL",
+  "ok": true,
+  "detail": "{\"type\":\"view\",\"photo_id\":\"b2000000-0000-4000-8000-000000000002\",\"album_id\":\"a2000000-0000-4000-8000-000000000002\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6f30122b99cd019ddc48f15517985b00\",\"category_id\":null}"
+ },
+ {
+  "id": "TRACK unknown photo -> 204 and nothing written",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "TRACK only `view` is accepted from the client (400)",
+  "ok": true,
+  "detail": "400"
+ },
+ {
+  "id": "TRACK database without events.category_id: first insert rejected, retried without it, event kept",
+  "ok": true,
+  "detail": "[true,false]"
+ },
+ {
+  "id": "BEACON image inside [data-track-category=portraits] -> view attributed to PORTRAITS (validated server-side)",
+  "ok": true,
+  "detail": "{\"type\":\"view\",\"photo_id\":\"d1000000-0000-4000-8000-000000000001\",\"album_id\":null,\"category_id\":\"c2000000-0000-4000-8000-000000000002\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6f30122b99cd019ddc48f15517985b00\"}"
+ },
+ {
+  "id": "BEACON image outside any container -> default category fallback (no hint sent)",
+  "ok": true,
+  "detail": "{\"type\":\"view\",\"photo_id\":\"d2000000-0000-4000-8000-000000000002\",\"album_id\":null,\"category_id\":\"c1000000-0000-4000-8000-000000000001\",\"device\":\"desktop\",\"country\":null,\"visitor_hash\":\"6f30122b99cd019ddc48f15517985b00\"}"
+ }
+]

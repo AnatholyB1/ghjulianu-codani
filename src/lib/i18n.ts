@@ -11,6 +11,17 @@ const translations = {
       contact:   'CONTACT',
       don:       'FAIRE UN DON',
       myAlbum:   'MON ALBUM',
+      // top bar (phase 14): language selector shows each language in its own language
+      homeLabel:     'Accueil, Ghjulianu C.',
+      mainNav:       'Navigation principale',
+      menuLabel:     'Menu',
+      openMenu:      'Ouvrir le menu',
+      closeMenu:     'Fermer le menu',
+      langGroup:     'Langue',
+      langFrench:    'Français',
+      langEnglish:   'English',
+      switchToOther: 'Passer le site en anglais',
+      langAnnounce:  'Langue : Français',
     },
 
     // ── Home ────────────────────────────────────────────────
@@ -262,6 +273,16 @@ const translations = {
       contact:   'CONTACT',
       don:       'SUPPORT ME',
       myAlbum:   'MY ALBUM',
+      homeLabel:     'Home, Ghjulianu C.',
+      mainNav:       'Main navigation',
+      menuLabel:     'Menu',
+      openMenu:      'Open menu',
+      closeMenu:     'Close menu',
+      langGroup:     'Language',
+      langFrench:    'Français',
+      langEnglish:   'English',
+      switchToOther: 'Switch the site to French',
+      langAnnounce:  'Language: English',
     },
 
     home: {
