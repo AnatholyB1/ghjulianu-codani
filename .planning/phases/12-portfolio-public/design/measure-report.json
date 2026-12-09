@@ -1,0 +1,258 @@
+[
+ {
+  "screen": "01-selector-closed-en-m",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "01-selector-closed-m",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "02-selector-open-en-m",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "02-selector-open-m",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "03-category-grid-en-m",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "03-category-grid-m",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "04-category-empty-en-m",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "04-category-empty-m",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "05-not-found-en-m",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "05-not-found-m",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "06-single-category-en-m",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "06-single-category-m",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "07-portfolio-empty-en-m",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "07-portfolio-empty-m",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "08-no-js-en-m",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "08-no-js-m",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "01-selector-closed-en-d",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "01-selector-closed-d",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "02-selector-open-en-d",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "02-selector-open-d",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "03-category-grid-en-d",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "03-category-grid-d",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "04-category-empty-en-d",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "04-category-empty-d",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "05-not-found-en-d",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "05-not-found-d",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "06-single-category-en-d",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "06-single-category-d",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "07-portfolio-empty-en-d",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "07-portfolio-empty-d",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "08-no-js-en-d",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ },
+ {
+  "screen": "08-no-js-d",
+  "overflow": false,
+  "small": [],
+  "tap": [],
+  "contrast": [],
+  "pass": true
+ }
+]
