@@ -1,0 +1,370 @@
+[
+ {
+  "page": "admin-albums-empty.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 844,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": null
+ },
+ {
+  "page": "admin-albums-filtered.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 1038,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": null
+ },
+ {
+  "page": "admin-albums-list.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 1888,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": null
+ },
+ {
+  "page": "admin-albums-sort-confirm.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 1996,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": null
+ },
+ {
+  "page": "admin-albums-sorted.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 1869,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": null
+ },
+ {
+  "page": "albums-2cat-en.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 889,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 64,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 374,
+   "vw": 390
+  },
+  "wheels": [
+   354,
+   354
+  ],
+  "activeWheels": 1
+ },
+ {
+  "page": "albums-2cat-focus.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 910,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 64,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 374,
+   "vw": 390
+  },
+  "wheels": [
+   354,
+   354
+  ],
+  "activeWheels": 1
+ },
+ {
+  "page": "albums-2cat.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 910,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 64,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 374,
+   "vw": 390
+  },
+  "wheels": [
+   354,
+   354
+  ],
+  "activeWheels": 1
+ },
+ {
+  "page": "albums-4cat.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 1619,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 64,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 374,
+   "vw": 390
+  },
+  "wheels": [
+   354,
+   354,
+   354,
+   354
+  ],
+  "activeWheels": 1
+ },
+ {
+  "page": "albums-effect.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 3376,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 64,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 488,
+   "vw": 504
+  }
+ },
+ {
+  "page": "albums-empty-en.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 844,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 64,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 374,
+   "vw": 390
+  }
+ },
+ {
+  "page": "albums-empty.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 844,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 64,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 374,
+   "vw": 390
+  }
+ },
+ {
+  "page": "admin-albums-empty.html",
+  "vp": "desktop",
+  "overflowX": 0,
+  "docH": 900,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": null
+ },
+ {
+  "page": "admin-albums-filtered.html",
+  "vp": "desktop",
+  "overflowX": 0,
+  "docH": 900,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": null
+ },
+ {
+  "page": "admin-albums-list.html",
+  "vp": "desktop",
+  "overflowX": 0,
+  "docH": 929,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": null
+ },
+ {
+  "page": "admin-albums-sort-confirm.html",
+  "vp": "desktop",
+  "overflowX": 0,
+  "docH": 995,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": null
+ },
+ {
+  "page": "admin-albums-sorted.html",
+  "vp": "desktop",
+  "overflowX": 0,
+  "docH": 931,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": null
+ },
+ {
+  "page": "albums-2cat-en.html",
+  "vp": "desktop",
+  "overflowX": 0,
+  "docH": 995,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 88,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1400,
+   "vw": 1440
+  },
+  "wheels": [
+   406,
+   406
+  ],
+  "activeWheels": 1
+ },
+ {
+  "page": "albums-2cat-focus.html",
+  "vp": "desktop",
+  "overflowX": 0,
+  "docH": 995,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 88,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1400,
+   "vw": 1440
+  },
+  "wheels": [
+   406,
+   406
+  ],
+  "activeWheels": 1
+ },
+ {
+  "page": "albums-2cat.html",
+  "vp": "desktop",
+  "overflowX": 0,
+  "docH": 995,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 88,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1400,
+   "vw": 1440
+  },
+  "wheels": [
+   406,
+   406
+  ],
+  "activeWheels": 1
+ },
+ {
+  "page": "albums-4cat.html",
+  "vp": "desktop",
+  "overflowX": 0,
+  "docH": 1807,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 88,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1400,
+   "vw": 1440
+  },
+  "wheels": [
+   406,
+   406,
+   406,
+   406
+  ],
+  "activeWheels": 1
+ },
+ {
+  "page": "albums-effect.html",
+  "vp": "desktop",
+  "overflowX": 152,
+  "docH": 1482,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 88,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1400,
+   "vw": 1440
+  }
+ },
+ {
+  "page": "albums-empty-en.html",
+  "vp": "desktop",
+  "overflowX": 0,
+  "docH": 900,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 88,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1400,
+   "vw": 1440
+  }
+ },
+ {
+  "page": "albums-empty.html",
+  "vp": "desktop",
+  "overflowX": 0,
+  "docH": 900,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 88,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1400,
+   "vw": 1440
+  }
+ }
+]

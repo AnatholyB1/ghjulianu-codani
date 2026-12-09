@@ -1,0 +1,35 @@
+/* v1.2 phases 13 + 14 shared design tokens.
+   Site tokens copied verbatim from src/app/globals.css (:root night theme).
+   v1.2: the .day theme is removed from the site in phase 11, so only night tokens exist.
+   NEW tokens are marked NEW. */
+:root{
+  --bg:#080808; --surface:#0e0e0e; --text:#E8E4DC; --muted:#7a7a74;
+  --accent:#c8a97e; --accent-text:#c8a97e; --border:rgba(255,255,255,0.07);
+  --btn-text:#E8E4DC; --btn-border:rgba(255,255,255,0.3);
+  --navbar-scrolled-bg:rgba(8,8,8,0.92);
+  --navbar-h:64px;                       /* mobile, unchanged */
+  /* NEW */
+  --navbar-h-desktop:88px;               /* phase 14 D-08: --navbar-h at >= 1101px (see 14 contract 5.1) */
+  --muted-aa:#9b9b94;                    /* --muted (#7a7a74) is ~4.2:1 on --bg: use this for text < 18px */
+  --border-strong:rgba(255,255,255,0.18);
+  --on-accent:#080808;
+  --focus:#E8E4DC;
+  --c-views:#3987e5; --c-downloads:#d95926;   /* phase 10 validated pair */
+  --danger:#f08a8a; --ok:#7fd69a;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+  --font-display:'Cormorant Garamond',Georgia,serif;
+  --font-ui:'Space Grotesk','DM Sans',system-ui,sans-serif;
+  --ease-out:cubic-bezier(0.22,1,0.36,1);
+  --dur-1:150ms; --dur-2:250ms; --dur-hover:400ms;
+  --tap:44px;
+}
+@media (min-width:1101px){:root{--navbar-h:var(--navbar-h-desktop)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--text);font:400 16px/1.5 var(--font-ui);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.sample{margin:var(--s5) var(--s4);padding:var(--s3) var(--s4);border:1px dashed var(--border-strong);color:var(--muted-aa);font-size:14px}
+.sample strong{color:var(--text);margin-right:var(--s2)}
