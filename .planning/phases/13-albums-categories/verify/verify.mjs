@@ -13,14 +13,14 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const req = createRequire(path.join(process.env.PLAYWRIGHT_DIR ?? process.cwd(), 'package.json'));
 const { chromium } = req('playwright');
 
-const BASE = 'http://localhost:3106';
-const MOCK = 'http://127.0.0.1:31061';
+const BASE = process.env.BASE ?? 'http://localhost:3106';
+const MOCK = process.env.MOCK ?? 'http://127.0.0.1:31061';
 const SHOTS = path.join(here, 'shots');
 fs.mkdirSync(SHOTS, { recursive: true });
 
 const results = [];
 const check = (id, ok, detail = '') => { results.push({ id, ok, detail }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${id}  ${detail}`); };
-const scenario = (name, failAlbums = false) => fetch(`${MOCK}/__scenario`, { method: 'POST', body: JSON.stringify({ name, failAlbums }) });
+const scenario = (name, failAlbums = false, failWrites = false) => fetch(`${MOCK}/__scenario`, { method: 'POST', body: JSON.stringify({ name, failAlbums, failWrites }) });
 const state = async () => (await fetch(`${MOCK}/__state`)).json();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -200,8 +200,11 @@ try {
   await scenario('private');
   {
     const { ctx, page } = await open(browser, DESKTOP, '/albums');
-    check('D-12 private album shows lock with accessible name', (await page.locator('.lock[aria-label="Album privé"]').count()) === 1);
+    check('D-12 anon: private album filtered out in code (is_public=true), no lock', (await page.locator('.lock').count()) === 0 && (await page.locator('.card').count()) === 2);
     await ctx.close();
+    const adm = await open(browser, DESKTOP, '/albums', { admin: true });
+    check('D-12 admin: private album still shown with lock + accessible name', (await adm.page.locator('.lock[aria-label="Album privé"]').count()) === 1 && (await adm.page.locator('.card').count()) === 3);
+    await adm.ctx.close();
   }
   await scenario('empty');
   for (const lang of ['fr', 'en']) {
@@ -288,15 +291,24 @@ try {
       const firstTitle = await page.locator('.aa-row .aa-t').first().textContent();
       check(`${tag} A11 UI first row = most recent, success status`, firstTitle === newest.title && /triés par date/.test(await page.locator('.aa-status').innerText()), firstTitle);
       await page.screenshot({ path: path.join(SHOTS, 'admin-albums-sorted-desktop.png'), fullPage: true });
-      // keyboard reorder
+      // keyboard handle removed (decision: deferred, no DnD library). Native mouse DnD stays, with rollback on error.
       await scenario('two');
       await page.reload({ waitUntil: 'networkidle' });
+      check(`${tag} no keyboard handle button (deferred), decorative grip only`, (await page.locator('button.aa-handle').count()) === 0 && (await page.locator('span.aa-handle[aria-hidden="true"]').count()) === 19);
       const titles0 = await page.locator('.aa-row .aa-t').allTextContents();
-      await page.locator('.aa-handle').nth(1).focus(); await page.keyboard.press('ArrowUp'); await sleep(1200);
+      const rows = page.locator('.aa-row');
+      await rows.nth(1).dragTo(rows.nth(0)); await sleep(1500);
       const titles1 = await page.locator('.aa-row .aa-t').allTextContents();
       const w = (await state()).writes.filter((x) => x.table === 'albums' && x.op === 'update');
-      check(`${tag} keyboard handle moves the row up and persists`, titles1[0] === titles0[1] && titles1[1] === titles0[0] && w.length >= 19, `writes=${w.length}`);
-      check(`${tag} focus stays on the moved handle + live announcement`, (await page.evaluate(() => document.activeElement?.className)) === 'aa-handle' && /Position 1 sur 19/.test(await page.locator('.sr-only-aa').textContent()));
+      check(`${tag} mouse DnD moves the row up and persists`, titles1[0] === titles0[1] && titles1[1] === titles0[0] && w.length >= 19, `writes=${w.length}`);
+      // failing save: the list rolls back to the stored order and says so
+      await scenario('two', false, true);
+      await page.reload({ waitUntil: 'networkidle' });
+      const t2 = await page.locator('.aa-row .aa-t').allTextContents();
+      await rows.nth(1).dragTo(rows.nth(0)); await sleep(1500);
+      const t3 = await page.locator('.aa-row .aa-t').allTextContents();
+      check(`${tag} failed DnD save restores the previous order + error status`, JSON.stringify(t2) === JSON.stringify(t3) && /rétabli/.test(await page.locator('.aa-status').innerText()), (await page.locator('.aa-status').innerText()).slice(0, 60));
+      await scenario('two');
     }
     await ctx.close();
   }
