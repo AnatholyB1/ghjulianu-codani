@@ -18,6 +18,7 @@ export interface ProContact {
 }
 
 export type ProContactSort = 'last' | 'first';
+export type ProContactDir = 'desc' | 'asc';
 
 const COLUMNS = 'id,email,album_id,album_title,lang,first_request_at,last_request_at,request_count';
 
@@ -55,6 +56,8 @@ export function sanitizeSearch(q: string): string {
 export interface ListOptions {
   q?: string;
   sort?: ProContactSort;
+  /** default desc (newest first); asc = oldest first (spot contacts close to the retention limit) */
+  dir?: ProContactDir;
   page?: number;
   /** null = no pagination (CSV export) */
   pageSize?: number | null;
@@ -66,7 +69,7 @@ export async function listProContacts(
 ): Promise<{ rows: ProContact[]; total: number }> {
   const sort: ProContactSort = opts.sort === 'first' ? 'first' : 'last';
   const col = sort === 'first' ? 'first_request_at' : 'last_request_at';
-  let query = db.from('pro_contacts').select(COLUMNS, { count: 'exact' }).order(col, { ascending: false }).order('id');
+  let query = db.from('pro_contacts').select(COLUMNS, { count: 'exact' }).order(col, { ascending: opts.dir === 'asc' }).order('id');
   const s = sanitizeSearch(opts.q ?? '');
   if (s) query = query.or(`email.ilike.%${s}%,album_title.ilike.%${s}%`);
   const size = opts.pageSize === undefined ? PRO_CONTACTS_PAGE_SIZE : opts.pageSize;
@@ -116,4 +119,28 @@ export function buildProContactsCsv(rows: readonly ProContact[]): string {
     lines.push(csvRow([r.email, r.album_title, parisDate(r.first_request_at), parisDate(r.last_request_at), r.request_count, r.lang]));
   }
   return CSV_BOM + lines.join('\r\n') + '\r\n';
+}
+
+/** Distinct addresses over the whole table (the list counts one row per email + album). */
+export async function countDistinctEmails(db: SupabaseClient): Promise<number> {
+  const seen = new Set<string>();
+  const PAGE = 1000;
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await db.from('pro_contacts').select('email').order('id').range(from, from + PAGE - 1);
+    if (error) throw new Error(error.code ?? error.message);
+    for (const r of data ?? []) seen.add(r.email as string);
+    if (!data || data.length < PAGE) break;
+  }
+  return seen.size;
+}
+
+/** Number of rows (albums) per email, for the addresses of the page being displayed. */
+export async function rowsPerEmail(db: SupabaseClient, emails: readonly string[]): Promise<Record<string, number>> {
+  const out: Record<string, number> = {};
+  const uniq = [...new Set(emails)];
+  if (uniq.length === 0) return out;
+  const { data, error } = await db.from('pro_contacts').select('email').in('email', uniq);
+  if (error) throw new Error(error.code ?? error.message);
+  for (const r of data ?? []) out[r.email as string] = (out[r.email as string] ?? 0) + 1;
+  return out;
 }
