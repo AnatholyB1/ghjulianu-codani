@@ -1,0 +1,377 @@
+[
+  {
+    "id": "[desktop] status 200",
+    "ok": true,
+    "detail": "200"
+  },
+  {
+    "id": "[desktop] ALB-01/02 one wheel per category, names",
+    "ok": true,
+    "detail": "EVENTS,PORTRAITS"
+  },
+  {
+    "id": "[desktop] ALB-02 h2 is top-left of its wheel",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[desktop] counts",
+    "ok": true,
+    "detail": "12 albums,7 albums"
+  },
+  {
+    "id": "[desktop] h1 sr-only present",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[desktop] A1 no horizontal overflow",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[desktop] A2 no text < 14px in wheels",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[desktop] A13 no NUIT/JOUR/CHARGEMENT text",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[desktop] A5 2 wheels + navbar = 900px",
+    "ok": true,
+    "detail": "{\"nav\":64,\"wheels\":[418,418]}"
+  },
+  {
+    "id": "[desktop] A8 hover ratio 1.15",
+    "ok": true,
+    "detail": "1.150"
+  },
+  {
+    "id": "[desktop] A9 transition 400ms",
+    "ok": true,
+    "detail": "0.4s"
+  },
+  {
+    "id": "[desktop] D-07 other wheel unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[desktop] drag moves track (--x)",
+    "ok": true,
+    "detail": "0 -> -1131.3199999999997"
+  },
+  {
+    "id": "[desktop] progress reaches end (p~1)",
+    "ok": true,
+    "detail": "1"
+  },
+  {
+    "id": "[desktop] A10 image travel >= 40px",
+    "ok": true,
+    "detail": "24.8 -> -24.8 (card 165px)"
+  },
+  {
+    "id": "[desktop] no empty strip: travel <= zoom margin",
+    "ok": true,
+    "detail": "|tx|=24.8"
+  },
+  {
+    "id": "[desktop] last card fully reachable",
+    "ok": true,
+    "detail": "1397 <= 1440"
+  },
+  {
+    "id": "[desktop] click after drag does not navigate",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[desktop] D-06 vertical wheel leaves the wheel alone",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[desktop] D-06 horizontal wheel moves the wheel (both ways, clamped)",
+    "ok": true,
+    "detail": "-88.26999999999998 -> 0 -> -40"
+  },
+  {
+    "id": "[desktop] D-06 arrow keys move the wheel",
+    "ok": true,
+    "detail": "-1131.3199999999997 -> -1.8484099441181674"
+  },
+  {
+    "id": "[desktop] D-07 focus-within enlarges",
+    "ok": true,
+    "detail": "338"
+  },
+  {
+    "id": "[desktop] focus ring visible",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[mobile] status 200",
+    "ok": true,
+    "detail": "200"
+  },
+  {
+    "id": "[mobile] ALB-01/02 one wheel per category, names",
+    "ok": true,
+    "detail": "EVENTS,PORTRAITS"
+  },
+  {
+    "id": "[mobile] ALB-02 h2 is top-left of its wheel",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[mobile] counts",
+    "ok": true,
+    "detail": "12 albums,7 albums"
+  },
+  {
+    "id": "[mobile] h1 sr-only present",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[mobile] A1 no horizontal overflow",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[mobile] A2 no text < 14px in wheels",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[mobile] A13 no NUIT/JOUR/CHARGEMENT text",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[mobile] A6 exactly 1 active wheel (top)",
+    "ok": true,
+    "detail": "1"
+  },
+  {
+    "id": "[mobile] A8 active/idle ratio 1.15",
+    "ok": true,
+    "detail": "1.150"
+  },
+  {
+    "id": "[mobile] touch-action pan-y",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[mobile 4cat] 4 wheels (one has a single album)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[mobile 4cat] 1-album wheel: count text + no progress bar",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[mobile 4cat] page scrolls vertically (not locked to 100vh)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[mobile 4cat] A1 no overflow",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[mobile 4cat] A6 exactly 1 active at every scroll position, >= 3 wheels take their turn",
+    "ok": true,
+    "detail": "3 distinct"
+  },
+  {
+    "id": "[desktop 4cat] page scrolls vertically",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "A7 category without album has no wheel",
+    "ok": true,
+    "detail": "EVENTS,PORTRAITS"
+  },
+  {
+    "id": "albums without (or with unknown) category fall back to EVENTS",
+    "ok": true,
+    "detail": "EVENTS,PORTRAITS / 2 albums,1 album"
+  },
+  {
+    "id": "D-12 private album shows lock with accessible name",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "empty state fr",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "empty state en",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "Supabase error: no silent empty page (error response, no \"Aucun album\")",
+    "ok": true,
+    "detail": "status 500"
+  },
+  {
+    "id": "EN microcopy (region label, count)",
+    "ok": true,
+    "detail": "EVENTS albums, horizontal scroll"
+  },
+  {
+    "id": "A9 reduced motion: transition ~0 (global rule 1e-5s)",
+    "ok": true,
+    "detail": "1e-05s"
+  },
+  {
+    "id": "reduced motion: enlargement is instant (1.15 after 100ms)",
+    "ok": true,
+    "detail": "1.150"
+  },
+  {
+    "id": "reduced motion: drag still works",
+    "ok": true,
+    "detail": "-1131.3199999999997"
+  },
+  {
+    "id": "reduced motion: no inertia (position stable after release)",
+    "ok": true,
+    "detail": "-1131.3199999999997 -> -1131.3199999999997"
+  },
+  {
+    "id": "reduced motion: no parallax / no zoom boost",
+    "ok": true,
+    "detail": "tx 0->0 scale 1.3"
+  },
+  {
+    "id": "D-05 inertia continues after release",
+    "ok": true,
+    "detail": "-300 -> -595.167552 -> -923.6477771184358"
+  },
+  {
+    "id": "[admin desktop] page loads (admin session)",
+    "ok": true,
+    "detail": "200 rows=19"
+  },
+  {
+    "id": "[admin desktop] category pill replaces day/night badges",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[admin desktop] A1 no overflow",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[admin desktop] A2 no text < 14px",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[admin desktop] A3 targets >= 44px",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[admin desktop] filter shows only that category, no handle, no sort button",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[admin desktop] filtered note",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[admin desktop] confirmation inline (alertdialog), focus on Annuler",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[admin desktop] cancel writes nothing",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "A11 after sort, first album (sort_order DESC) = most recent created_at",
+    "ok": true,
+    "detail": "2026-02-27T10:00:00.000Z vs 2026-02-27T10:00:00.000Z"
+  },
+  {
+    "id": "[admin desktop] A11 UI first row = most recent, success status",
+    "ok": true,
+    "detail": "Album PORTRAITS 7"
+  },
+  {
+    "id": "[admin desktop] keyboard handle moves the row up and persists",
+    "ok": true,
+    "detail": "writes=19"
+  },
+  {
+    "id": "[admin desktop] focus stays on the moved handle + live announcement",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[admin mobile] page loads (admin session)",
+    "ok": true,
+    "detail": "200 rows=19"
+  },
+  {
+    "id": "[admin mobile] category pill replaces day/night badges",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[admin mobile] A1 no overflow",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[admin mobile] A2 no text < 14px",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[admin mobile] A3 targets >= 44px",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "A12 createAlbum: sort_order = max + 1",
+    "ok": true,
+    "detail": "20 vs 20"
+  },
+  {
+    "id": "D-11 unknown category falls back to EVENTS",
+    "ok": true,
+    "detail": "c1000000-0000-4000-8000-000000000001"
+  },
+  {
+    "id": "A12 new album is the first row of the admin list",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "admin empty state",
+    "ok": true,
+    "detail": ""
+  }
+]
