@@ -2,8 +2,8 @@
  * Shared category module (phase 11, contract C1). Consumed by phases 12, 13, 14 and 16.
  *
  * Pure helpers (`slugify`, `sortCategories`, `shuffle`) are safe anywhere. The queries take a Supabase client
- * so they work from server components (cookie client) and from client components; when no client is given they
- * lazily build the server one (server-only code paths).
+ * so they work from server components (cookie client) and from client components.
+ * Callers always pass their client (no server import here: this module is bundled in client components too).
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Category, PortfolioOrder, PortfolioPhoto } from '@/lib/db.types';
@@ -37,26 +37,17 @@ export function shuffle<T>(arr: T[]): T[] {
   return result;
 }
 
-async function client(c?: SupabaseClient): Promise<SupabaseClient> {
-  if (c) return c;
-  const { createClient } = await import('@/utils/supabase/server');
-  return (await createClient()) as unknown as SupabaseClient;
-}
-
-export async function listCategories(c?: SupabaseClient): Promise<Category[]> {
-  const db = await client(c);
+export async function listCategories(db: SupabaseClient): Promise<Category[]> {
   const { data } = await db.from('categories').select('*');
   return sortCategories((data ?? []) as Category[]);
 }
 
-export async function getDefaultCategory(c?: SupabaseClient): Promise<Category | null> {
-  const db = await client(c);
+export async function getDefaultCategory(db: SupabaseClient): Promise<Category | null> {
   const { data } = await db.from('categories').select('*').eq('is_default', true).maybeSingle();
   return (data as Category | null) ?? null;
 }
 
-export async function getCategoryBySlug(slug: string, c?: SupabaseClient): Promise<Category | null> {
-  const db = await client(c);
+export async function getCategoryBySlug(slug: string, db: SupabaseClient): Promise<Category | null> {
   const { data } = await db.from('categories').select('*').eq('slug', slug).maybeSingle();
   return (data as Category | null) ?? null;
 }
@@ -68,9 +59,8 @@ export async function getCategoryBySlug(slug: string, c?: SupabaseClient): Promi
 export async function getPortfolioPhotos(
   categoryId: string,
   order: PortfolioOrder,
-  c?: SupabaseClient,
+  db: SupabaseClient,
 ): Promise<PortfolioPhoto[]> {
-  const db = await client(c);
   const { data } = await db
     .from('portfolio_photo_categories')
     .select('sort_order, photo:portfolio_photos(*)')
