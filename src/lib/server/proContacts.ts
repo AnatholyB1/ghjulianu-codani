@@ -20,6 +20,7 @@ export interface ProContact {
 export type ProContactSort = 'last' | 'first';
 export type ProContactDir = 'desc' | 'asc';
 
+const EXPORT_PAGE = 1000;
 const COLUMNS = 'id,email,album_id,album_title,lang,first_request_at,last_request_at,request_count';
 
 /**
@@ -50,7 +51,7 @@ export async function upsertProContacts(
 export function sanitizeSearch(q: string): string {
   return q.trim().slice(0, 100)
     .replace(/[\\%_]/g, (m) => `\\${m}`)
-    .replace(/[,()"]/g, ' ');
+    .replace(/[,()"*]/g, ' '); // `*` is a PostgREST wildcard (becomes `%` in ilike)
 }
 
 export interface ListOptions {
@@ -69,17 +70,31 @@ export async function listProContacts(
 ): Promise<{ rows: ProContact[]; total: number }> {
   const sort: ProContactSort = opts.sort === 'first' ? 'first' : 'last';
   const col = sort === 'first' ? 'first_request_at' : 'last_request_at';
-  let query = db.from('pro_contacts').select(COLUMNS, { count: 'exact' }).order(col, { ascending: opts.dir === 'asc' }).order('id');
   const s = sanitizeSearch(opts.q ?? '');
-  if (s) query = query.or(`email.ilike.%${s}%,album_title.ilike.%${s}%`);
+  const build = () => {
+    let query = db.from('pro_contacts').select(COLUMNS, { count: 'exact' }).order(col, { ascending: opts.dir === 'asc' }).order('id');
+    if (s) query = query.or(`email.ilike.%${s}%,album_title.ilike.%${s}%`);
+    return query;
+  };
   const size = opts.pageSize === undefined ? PRO_CONTACTS_PAGE_SIZE : opts.pageSize;
   if (size !== null) {
     const page = Math.max(1, Math.floor(opts.page ?? 1));
-    query = query.range((page - 1) * size, page * size - 1);
+    const { data, count, error } = await build().range((page - 1) * size, page * size - 1);
+    if (error) throw new Error(error.code ?? error.message);
+    return { rows: (data ?? []) as ProContact[], total: count ?? 0 };
   }
-  const { data, count, error } = await query;
-  if (error) throw new Error(error.code ?? error.message);
-  return { rows: (data ?? []) as ProContact[], total: count ?? 0 };
+  // No pagination requested (CSV export): PostgREST caps a response at max-rows (1000), so read
+  // page by page until a short page, with a stable order (col, id).
+  const rows: ProContact[] = [];
+  let total = 0;
+  for (let from = 0; ; from += EXPORT_PAGE) {
+    const { data, count, error } = await build().range(from, from + EXPORT_PAGE - 1);
+    if (error) throw new Error(error.code ?? error.message);
+    if (from === 0) total = count ?? 0;
+    rows.push(...((data ?? []) as ProContact[]));
+    if (!data || data.length < EXPORT_PAGE) break;
+  }
+  return { rows, total: Math.max(total, rows.length) };
 }
 
 /** Erasure: one row (`id`) or every row of an email (`email`). Returns the number of rows deleted. */
@@ -121,8 +136,14 @@ export function buildProContactsCsv(rows: readonly ProContact[]): string {
   return CSV_BOM + lines.join('\r\n') + '\r\n';
 }
 
-/** Distinct addresses over the whole table (the list counts one row per email + album). */
+/**
+ * Distinct addresses over the whole table (the list counts one row per email + album).
+ * Counted in the database (RPC count_pro_contact_emails); falls back to a paginated scan when the
+ * function is not deployed yet.
+ */
 export async function countDistinctEmails(db: SupabaseClient): Promise<number> {
+  const rpc = await db.rpc('count_pro_contact_emails');
+  if (!rpc.error && typeof rpc.data === 'number') return rpc.data;
   const seen = new Set<string>();
   const PAGE = 1000;
   for (let from = 0; ; from += PAGE) {

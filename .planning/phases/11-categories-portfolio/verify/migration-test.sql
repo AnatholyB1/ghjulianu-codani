@@ -48,3 +48,21 @@ SELECT set_config('request.jwt','{"email":"admin@x.test"}',false);
 DELETE FROM portfolio_photo_categories WHERE photo_id = (SELECT id FROM portfolio_photos WHERE src='a');
 SELECT count(*) AS admin_deleted_visible FROM portfolio_photo_categories;
 RESET ROLE;
+\echo === re-run after use must NOT replay backfill/positions
+INSERT INTO categories (name, slug, position) VALUES ('Zed','zed',7), ('Alpha','alpha',3);
+DELETE FROM portfolio_photo_categories WHERE photo_id = (SELECT id FROM portfolio_photos WHERE src='b');
+\i supabase/migrations/20261207000001_v12_categories_portfolio.sql
+SELECT slug, position FROM categories ORDER BY position, slug;
+SELECT count(*) AS links_after_rerun_expect_1 FROM portfolio_photo_categories;
+\echo === atomic delete RPC
+INSERT INTO albums (title, category_id) SELECT 'A3', id FROM categories WHERE slug='zed';
+SELECT delete_category_checked((SELECT id FROM categories WHERE slug='zed'));
+SELECT title, (SELECT slug FROM categories c WHERE c.id=category_id) AS cat FROM albums WHERE title='A3';
+\set ON_ERROR_STOP off
+SELECT delete_category_checked((SELECT id FROM categories WHERE is_default));
+\set ON_ERROR_STOP on
+\echo === guard: legacy policy present must abort
+CREATE POLICY categories_auth_all ON categories FOR ALL TO authenticated USING (true);
+\set ON_ERROR_STOP off
+\i supabase/migrations/20261207000001_v12_categories_portfolio.sql
+\set ON_ERROR_STOP on
