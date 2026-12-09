@@ -60,7 +60,7 @@
   transform: translateX(calc(var(--p) * var(--img-shift) * -1)) scale(calc(var(--img-zoom) + var(--v) * var(--img-boost)));
   will-change: transform;
 }
-.card .scrim { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,8,8,.82) 0, rgba(8,8,8,0) 58%); pointer-events: none; }
+.card .scrim { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,8,8,.9) 0, rgba(8,8,8,0) 76%); pointer-events: none; }
 .card .ttl {
   position: absolute; left: 12px; right: 12px; bottom: 12px; pointer-events: none;
   font: italic 400 1.125rem / 1.15 var(--font-display, var(--font-cormorant, serif)); color: var(--text); margin: 0;
