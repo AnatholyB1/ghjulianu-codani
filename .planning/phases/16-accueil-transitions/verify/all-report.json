@@ -1,0 +1,368 @@
+{
+ "results": [
+  {
+   "id": "P16-A11 layout a renders .cube-a with 4 tiles (d)",
+   "ok": true,
+   "detail": "cube cube-a anim in"
+  },
+  {
+   "id": "P16-A10 cube width at 1440 (a)",
+   "ok": true,
+   "detail": "641 x 720 px"
+  },
+  {
+   "id": "geometry a desktop matches contract 2.2 (+-0.6 %)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "P16-A11 layout a renders .cube-a with 4 tiles (m)",
+   "ok": true,
+   "detail": "cube cube-a anim in"
+  },
+  {
+   "id": "P16-A13 mobile cube a: no horizontal overflow, height 640",
+   "ok": true,
+   "detail": "h=640"
+  },
+  {
+   "id": "P16-A11 layout b renders .cube-b with 4 tiles (d)",
+   "ok": true,
+   "detail": "cube cube-b anim in"
+  },
+  {
+   "id": "P16-A10 cube width at 1440 (b)",
+   "ok": true,
+   "detail": "641 x 720 px"
+  },
+  {
+   "id": "geometry b desktop matches contract 2.2 (+-0.6 %)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "P16-A11 layout b renders .cube-b with 4 tiles (m)",
+   "ok": true,
+   "detail": "cube cube-b anim in"
+  },
+  {
+   "id": "P16-A13 mobile cube b: no horizontal overflow, height 640",
+   "ok": true,
+   "detail": "h=640"
+  },
+  {
+   "id": "P16-A11 layout c renders .cube-c with 4 tiles (d)",
+   "ok": true,
+   "detail": "cube cube-c anim in"
+  },
+  {
+   "id": "P16-A10 cube width at 1440 (c)",
+   "ok": true,
+   "detail": "641 x 720 px"
+  },
+  {
+   "id": "geometry c desktop matches contract 2.2 (+-0.6 %)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "P16-A11 layout c renders .cube-c with 4 tiles (m)",
+   "ok": true,
+   "detail": "cube cube-c anim in"
+  },
+  {
+   "id": "P16-A13 mobile cube c: no horizontal overflow, height 640",
+   "ok": true,
+   "detail": "h=640"
+  },
+  {
+   "id": "P16-A12 empty site_images: the 8 static originals are served",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "P16-A12 custom hero + custom collage_1 served, alt text from the admin",
+   "ok": true,
+   "detail": "{\"a\":[\"Cube perso un\",\"Ambiance de festival\",\"Moment capturé\",\"Soirée ONESH\"],\"h\":\"Hero perso\"}"
+  },
+  {
+   "id": "custom intro_center image is the one preloaded/shown by the intro",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "missing image (404) falls back to the static original, tile not empty",
+   "ok": true,
+   "detail": "http://localhost:3107/_next/image?url=/IMG_1022-2.jpg&w=640&q=75"
+  },
+  {
+   "id": "src on a non-allowed host is ignored (static original), default alt",
+   "ok": true,
+   "detail": "Moment capturé"
+  },
+  {
+   "id": "failure path \"row absent\": 200, composition A, static hero, never crashes",
+   "ok": true,
+   "detail": "status 200 in 360 ms"
+  },
+  {
+   "id": "failure path \"tables missing (migration not applied)\": 200, composition A, static hero, never crashes",
+   "ok": true,
+   "detail": "status 200 in 713 ms"
+  },
+  {
+   "id": "failure path \"database error 500\": 200, composition A, static hero, never crashes",
+   "ok": true,
+   "detail": "status 200 in 171 ms"
+  },
+  {
+   "id": "failure path \"database hangs (read timeout)\": 200, composition A, static hero, never crashes",
+   "ok": true,
+   "detail": "status 200 in 2679 ms"
+  },
+  {
+   "id": "read timeout bounds the wait (< 5 s)",
+   "ok": true,
+   "detail": "2679 ms"
+  },
+  {
+   "id": "no JS: cube tiles are in the HTML and visible",
+   "ok": true,
+   "detail": "cube cube-a"
+  },
+  {
+   "id": "reduced motion: tiles shown at once (no reveal)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "P16-A02 total duration click -> overlay removed (5 runs, desktop)",
+   "ok": true,
+   "detail": "median 1323 ms, max 1334 ms, runs 1310/1323/1334/1331/1320"
+  },
+  {
+   "id": "P16-A04 route changes while the screen is covered (580-1180 ms after the click)",
+   "ok": true,
+   "detail": "627/612/616/616/621"
+  },
+  {
+   "id": "P16-A03 strip directions at t=300 ms: 1 up (ty>0 decreasing), 2 down (ty<0 increasing), 3 up",
+   "ok": true,
+   "detail": "first 20,-67,205 -> last 1,-8,30"
+  },
+  {
+   "id": "exit: strips keep their direction (1 up, 2 down, 3 up) after the route changed",
+   "ok": true,
+   "detail": "-97,30,-8 -> -817,268,-87"
+  },
+  {
+   "id": "name of the destination category shown (upper case) once covered, hidden during exit",
+   "ok": true,
+   "detail": "DJS"
+  },
+  {
+   "id": "mobile 390x844 (touch): transition plays and ends",
+   "ok": true,
+   "detail": "1327 ms"
+  },
+  {
+   "id": "P16-A09 second click / Escape during the animation: one navigation only",
+   "ok": true,
+   "detail": "pushState x1, path /portfolio/djs"
+  },
+  {
+   "id": "focus lands on the <h1> after the transition",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "browser Back is not replayed (validated decision): no overlay, page changes",
+   "ok": true,
+   "detail": "overlays before/after 1/1, path /portfolio"
+  },
+  {
+   "id": "choosing the current category plays nothing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "D-04 chosen photos first (selection order), missing slot completed with the first photo of the category",
+   "ok": true,
+   "detail": "/gauche.jpg | /oneshw_1.jpg | /droite.jpg"
+  },
+  {
+   "id": "1-2 photos: cyclic repetition (p0, p1, p0)",
+   "ok": true,
+   "detail": "/IMG_1022-2.jpg | /milieu.jpg | /IMG_1022-2.jpg"
+  },
+  {
+   "id": "P16-A05 reduced motion: 0 overlay, navigation < 200 ms",
+   "ok": true,
+   "detail": "32 ms"
+  },
+  {
+   "id": "P16-A06 switch off in the admin: 0 overlay, plain navigation works",
+   "ok": true,
+   "detail": "navigated, 0 overlay"
+  },
+  {
+   "id": "site_settings missing (migration not applied): 0 overlay, plain navigation works",
+   "ok": true,
+   "detail": "navigated, 0 overlay"
+  },
+  {
+   "id": "database error on the settings read path: 0 overlay, plain navigation works",
+   "ok": true,
+   "detail": "navigated, 0 overlay"
+  },
+  {
+   "id": "no JS: real links to every category, destination answers 200",
+   "ok": true,
+   "detail": "8 links"
+  },
+  {
+   "id": "P16-A08 images not decoded within 400 ms: navigation without overlay",
+   "ok": true,
+   "detail": "navigated at 448 ms"
+  },
+  {
+   "id": "P16-A07 guard: route slowed to 3 s, overlay removed at 1800 ms +-100",
+   "ok": true,
+   "detail": "1806 ms (route arrived at 3642 ms)"
+  },
+  {
+   "id": "admin /admin/accueil renders (d)",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "id": "ACCUEIL entry in the admin navigation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "P16-A01/A14 admin d: no overflow, text >= 14 px, targets >= 44 px, AA contrast",
+   "ok": true,
+   "detail": "{\"o\":false,\"s\":[],\"t\":[],\"c\":[]}"
+  },
+  {
+   "id": "P16-A14 Enregistrer disabled without change; \"Image d'origine\" disabled on an original image, enabled on a custom one",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "upload refuses a non JPEG/PNG/WebP file with the contract message",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "save bar: \"Modifications non enregistrées\" and Enregistrer enabled",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "save failure shows \"Enregistrement impossible, réessayez\" and keeps the edits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "P16-A16 save persists the settings and images (switch off, layout c, custom hero in site-assets with alt, reverted slot back to the static file but keeping its alt text)",
+   "ok": true,
+   "detail": "{\"s\":{\"category_transition_enabled\":false,\"collage_layout\":\"c\"},\"hero\":{\"src\":\"https://ubxllsvanurkwkohzxau.supabase.co/storage/v1/object/public/site-assets/1796854371585-ism6ppv3wz.jpg\",\"w\":2400},\"c2\":{\"slot\":\"collage_2\",\"src\":\"/IMG_1022-2.jpg\",\"width\":null,\"height\":null,\"alt\":\"Deuxième\",\"updated_at\":\"2026-12-09T22:12:54.108Z\"}}"
+  },
+  {
+   "id": "success toast \"Accueil enregistré\", bar back to \"Aucune modification\"",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "P16-A16 home reflects the save on reload (composition C, hero alt), unreachable uploaded file falls back to the static original",
+   "ok": true,
+   "detail": "cube cube-c anim / tive-109.jpg&w=1920&q=75"
+  },
+  {
+   "id": "admin /admin/accueil renders (m)",
+   "ok": true,
+   "detail": "status 200"
+  },
+  {
+   "id": "P16-A01/A14 admin m: no overflow, text >= 14 px, targets >= 44 px, AA contrast",
+   "ok": true,
+   "detail": "{\"o\":false,\"s\":[],\"t\":[],\"c\":[]}"
+  },
+  {
+   "id": "slot C4 present on /admin/portfolio/[id] (d)",
+   "ok": true,
+   "detail": "status 200, 7 photos"
+  },
+  {
+   "id": "P16-A01 slot C4 d: no overflow, text >= 14 px, targets >= 44 px, AA contrast",
+   "ok": true,
+   "detail": "{\"o\":false,\"s\":[],\"t\":[],\"c\":[]}"
+  },
+  {
+   "id": "P16-A15 a 4th photo is refused with \"3 photos maximum\"; badges 1, 2, 3 in selection order",
+   "ok": true,
+   "detail": "badges 2,1,3"
+  },
+  {
+   "id": "preview strips marked AUTO only for unchosen slots (here none)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "slot C4: success toast \"Transition enregistrée\", button back to disabled",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "save stores the 3 photo ids in selection order",
+   "ok": true,
+   "detail": "[\"03\",\"01\",\"05\"]"
+  },
+  {
+   "id": "\"Tout remettre en automatique\": 3 AUTO strips, then saved as empty",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "automatic mode stored as an empty list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "slot C4 present on /admin/portfolio/[id] (m)",
+   "ok": true,
+   "detail": "status 200, 7 photos"
+  },
+  {
+   "id": "P16-A01 slot C4 m: no overflow, text >= 14 px, targets >= 44 px, AA contrast",
+   "ok": true,
+   "detail": "{\"o\":false,\"s\":[],\"t\":[],\"c\":[]}"
+  },
+  {
+   "id": "category without photo: explicit message, no picker",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "migration missing: slot C4 explains it instead of failing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "migration missing: /admin/accueil shows the warning, defaults, no crash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "not signed in: /admin/accueil redirects to the login",
+   "ok": true,
+   "detail": "http://localhost:3107/admin/login?redirect=%2Fadmin%2Faccueil"
+  }
+ ],
+ "errors": [
+  "d console: Refused to execute script from 'http://localhost:3107/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type c",
+  "m console: Refused to execute script from 'http://localhost:3107/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type c"
+ ]
+}

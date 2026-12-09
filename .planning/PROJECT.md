@@ -1,18 +1,29 @@
 # Photo Portfolio Application
 
-## Current Milestone: v1.1 Téléchargement par email, newsletter & KPIs admin
+## Current Milestone: v1.2 Portfolio par catégories & contacts pros
 
-**Goal:** Remplacer les téléchargements directs par un flux consenti (email + lien signé) qui alimente une newsletter, protéger l'affichage public côté UI, et ajouter un tableau de bord de KPIs dans l'admin.
+**Goal:** Remplacer le mode jour/nuit par des catégories libres (portfolio, albums, stats), appliquer les retouches demandées par le client (mail « MODIF SITE » du 17/11/2026) et lister en admin les contacts pros qui téléchargent leur prestation.
 
 **Target features:**
-- Blocage UI des téléchargements non consentis (clic droit, drag, appui long) sur les images publiques
-- Suppression du téléchargement direct (panier, ZIP, sélecteur de dossier) au profit d'un flux email : email + consentement newsletter -> lien signé expirant envoyé via Resend
-- Albums privés : sélection par clé d'accès, téléchargement via le même flux email
-- Newsletter : emails stockés dans Supabase (consentement horodaté, désinscription, export CSV), envoi via Resend
-- Images livrées optimisées (recompression, dimensions raisonnables, ZIP en streaming/cache, limitation de débit)
-- KPIs admin : téléchargements, vues, photos préférées + KPIs complémentaires (conversion email, albums top, jour/nuit, appareils, bande passante)
+- Portfolio multi-catégories : /portfolio = EVENTS (défaut), /portfolio/<catégorie> pour chaque catégorie créée en admin ; sélecteur « PORTFOLIO | [ EVENTS ▾ ] » avec texte d'aide
+- Suppression complète du mode jour/nuit (site public, admin, stats) et de l'animation actuelle
+- Admin : une page par catégorie de portfolio, accessible depuis Portfolio ; ordre aléatoire ou manuel
+- Albums : une roue de défilement par catégorie (nom en haut à gauche), défilement plus visible, roue agrandie au survol / au centre sur mobile ; nouveaux albums en haut de la liste admin
+- Stats admin ventilées par catégorie au lieu de jour/nuit
+- Barre du haut plus haute sur desktop, sélecteur FR/EN en toutes lettres et bien visible
+- Transition entre catégories reprenant l'effet d'entrée (3 photos), réglable en admin ; images de l'accueil et forme des 4 images du « cube » modifiables en admin
+- Admin : table permanente des contacts pros (emails des téléchargements depuis un album privé), liste + export CSV
 
-**Decisions:** protection = blocage UI uniquement (pas de filigrane) ; livraison = lien par email ; stockage = Supabase + Resend ; phase numbering continue from Phase 5.
+**Decisions:**
+- Scope : tout le mail client est inclus, optionnels compris (budget client annoncé 240 € pour le mois)
+- Contacts pros = téléchargements depuis un album privé uniquement
+- Contacts pros stockés dans une table permanente, hors purge 90 j de download_requests ⇒ mise à jour obligatoire de la politique de confidentialité (base légale, durée de conservation, droit de suppression)
+- Réutiliser la table `categories` existante (albums ont déjà `category_id`) ; les photos de portfolio doivent être rattachées à une catégorie
+- Pas de recherche pour ce milestone ; numérotation des phases continue (v1.1 = phases 5-10 ⇒ v1.2 démarre à 11)
+
+## Previous Milestone: v1.1 Téléchargement par email, newsletter & KPIs admin (shipped, merged 2026-11)
+
+Archived: `.planning/milestones/v1.1-ROADMAP.md`, `.planning/milestones/v1.1-REQUIREMENTS.md`
 
 ## Evolution
 
@@ -31,4 +42,4 @@ This document evolves at phase transitions and milestone boundaries.
 3. Audit Out of Scope — reasons still valid?
 4. Update Context with current state
 
-*Last updated: 2026-11-07 — milestone v1.1 started*
+*Last updated: 2026-12-07 — milestone v1.2 started*

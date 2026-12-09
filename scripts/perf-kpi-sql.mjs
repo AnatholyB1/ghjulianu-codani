@@ -1,3 +1,5 @@
+// OBSOLETE since v1.2 phase 14: this v1.1-era script reads/writes is_day (dropped by 20261207000004). It only
+// validates the v1.1 SQL baseline (migrations 20261107*). For v1.2 use .planning/phases/14-stats-nav-isday/verify/.
 // Perf check of kpi_dashboard on a THROWAWAY local Postgres (data dir in the worktree, port 55430).
 // Take the machine lock yourself first. Usage:
 //   MIGS=a.sql,b.sql [EVENTS=200000] [SNAP=out.json] node scripts/perf-kpi-sql.mjs

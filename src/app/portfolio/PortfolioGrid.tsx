@@ -1,172 +1,103 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image    from 'next/image';
+import Image from 'next/image';
 import Lightbox from '@/components/Lightbox';
-import type { PortfolioPhoto } from '@/lib/db.types';
-import { createClient } from '@/utils/supabase/client';
-import { useDayNight }  from '@/hooks/useDayNight';
-import { useT }         from '@/hooks/useT';
+import { useT } from '@/hooks/useT';
 
-type LBPhoto = { src: string; width: number; height: number; alt: string; context?: string };
-
-// Fisher-Yates shuffle — returns a new shuffled array without mutating the original
-function shuffle<T>(arr: T[]): T[] {
-  const result = arr.slice();
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
+export interface GridPhoto {
+  id: string;
+  src: string;
+  width: number;
+  height: number;
+  alt: string | null;
 }
 
-function PhotoCard({
-  src, width, height, alt, index, onClick,
+/**
+ * Presentation only (D-02): the photos arrive already ordered from the server component.
+ * The scroll-in reveal is kept (D-08) but is pure enhancement: tiles are visible in the server HTML, and
+ * portfolio.css only hides/animates them from 1100px up and never under prefers-reduced-motion.
+ */
+function Tile({
+  photo, index, total, label, onOpen, priority,
 }: {
-  src: string; width: number; height: number; alt?: string;
-  index: number; onClick: () => void;
+  photo: GridPhoto; index: number; total: number; label: string; onOpen: () => void; priority: boolean;
 }) {
-  const ref              = useRef<HTMLDivElement>(null);
-  const [vis,  setVis]   = useState(false);
-  const [hov,  setHov]   = useState(false);
+  const t = useT();
+  const ref = useRef<HTMLButtonElement>(null);
+  const [waiting, setWaiting] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const obs = new IntersectionObserver(
-      ([entry]) => setVis(entry.isIntersecting),
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setWaiting(false);
+          obs.disconnect(); // reveal once
+        } else {
+          setWaiting(true); // below the fold: wait for the scroll
+        }
+      },
       { threshold: 0.08, rootMargin: '0px 0px -40px 0px' },
     );
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
 
-  const delay = (index % 4) * 60;
-
   return (
-    <div
+    <button
       ref={ref}
-      style={{
-        breakInside:  'avoid',
-        marginBottom: 'clamp(10px,1.4vmin,20px)',
-        display:      'block',
-        position:     'relative',
-        opacity:       vis ? 1 : 0,
-        transform:     vis ? 'translateY(0) scale(1)' : 'translateY(32px) scale(0.97)',
-        transition:   `opacity 0.7s cubic-bezier(0.22,1,0.36,1) ${delay}ms,
-                       transform 0.7s cubic-bezier(0.22,1,0.36,1) ${delay}ms`,
-      }}
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
+      type="button"
+      className="ph-tile"
+      data-waiting={waiting ? 'true' : undefined}
+      style={{ ['--ph-delay' as string]: `${(index % 4) * 60}ms` }}
+      aria-label={t.portfolio.openPhoto.replace('{i}', String(index + 1)).replace('{n}', String(total))}
+      onClick={onOpen}
     >
-      {/* image */}
-      <div
-        onClick={onClick}
-        style={{ overflow: 'hidden', cursor: 'zoom-in', display: 'block' }}
-      >
-        <Image
-          src={src}
-          alt={alt ?? ''}
-          width={width}
-          height={height}
-          draggable={false}
-          style={{
-            display:        'block',
-            width:          '100%',
-            height:         'auto',
-            transform:      hov ? 'scale(1.025)' : 'scale(1)',
-            transition:     'transform 0.5s cubic-bezier(0.22,1,0.36,1)',
-            userSelect:     'none',
-            WebkitUserSelect: 'none',
-            pointerEvents:  'none',
-          }}
-        />
-      </div>
-    </div>
+      <Image
+        src={photo.src}
+        alt={photo.alt?.trim() || t.portfolio.photoAlt.replace('{NAME}', label).replace('{i}', String(index + 1))}
+        width={photo.width}
+        height={photo.height}
+        sizes="(max-width: 560px) 50vw, (max-width: 1100px) 33vw, 25vw"
+        priority={priority}
+        draggable={false}
+      />
+    </button>
   );
 }
 
-export default function PortfolioGrid() {
-  const { mode } = useDayNight();
+export default function PortfolioGrid({ photos, slug, name }: { photos: GridPhoto[]; slug: string; name: string }) {
   const t = useT();
-  const [photos,   setPhotos]   = useState<PortfolioPhoto[]>([]);
   const [lightbox, setLightbox] = useState<number | null>(null);
-  const [fading,   setFading]   = useState(false);
+  const label = name.toLocaleUpperCase('fr');
 
-  useEffect(() => {
-    let cancelled = false;
-    setFading(true);
-
-    const timeout = setTimeout(async () => {
-      const supabase = createClient();
-      let query = supabase.from('portfolio_photos').select('*');
-      if (mode === 'day') {
-        query = query.or('is_day.is.null,is_day.eq.true');
-      } else {
-        query = query.or('is_day.is.null,is_day.eq.false');
-      }
-      const { data } = await query;
-      if (!cancelled) {
-        setPhotos(shuffle(data ?? []));
-        setFading(false);
-      }
-    }, 300);
-
-    return () => {
-      cancelled = true;
-      clearTimeout(timeout);
-    };
-  }, [mode]);
-
-  const lbPhotos: LBPhoto[] = photos.map((p) => ({
-    src: p.src, width: p.width, height: p.height, alt: p.alt ?? '', context: 'Portfolio',
+  const lbPhotos = photos.map((p, i) => ({
+    src: p.src,
+    width: p.width,
+    height: p.height,
+    alt: p.alt?.trim() || t.portfolio.photoAlt.replace('{NAME}', label).replace('{i}', String(i + 1)),
+    context: 'Portfolio',
   }));
 
   return (
-    <>
-      <div
-        style={{
-          position:   'relative',
-          transition: 'opacity 0.3s ease',
-          opacity:    fading ? 0 : 1,
-          willChange: fading ? 'opacity' : 'auto',
-        }}
-      >
-        <div
-          aria-live="polite"
-          aria-atomic="true"
-          style={{
-            position:   'absolute',
-            width:      1,
-            height:     1,
-            overflow:   'hidden',
-            clip:       'rect(0,0,0,0)',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          {fading ? t.portfolio.loading : `${photos.length} ${t.portfolio.loaded}`}
-        </div>
-
-        {photos.length === 0 ? (
-          <div className="text-center py-8 text-sm opacity-60">
-            {t.portfolio.empty}
-          </div>
-        ) : (
-          <section style={{ padding: 'clamp(2rem,4vw,4rem) clamp(1rem,3vw,3rem)', columns: '4 180px', columnGap: 'clamp(10px,1.4vmin,20px)' }}>
-            {photos.map((photo, i) => (
-              <PhotoCard
-                key={photo.id}
-                src={photo.src}
-                width={photo.width}
-                height={photo.height}
-                alt={photo.alt ?? ''}
-                index={i}
-                onClick={() => setLightbox(i)}
-              />
-            ))}
-          </section>
-        )}
-      </div>
+    // data-track-category: contract C2, read by the phase 14 audience tracking. It wraps the grid AND the
+    // lightbox so a view first seen in the lightbox carries the page's category too (14-REVIEW M1).
+    <div data-track-category={slug} style={{ display: 'contents' }}>
+      <section className="ph-grid" aria-label={label}>
+        {photos.map((photo, i) => (
+          <Tile
+            key={photo.id}
+            photo={photo}
+            index={i}
+            total={photos.length}
+            label={label}
+            priority={i < 4}
+            onOpen={() => setLightbox(i)}
+          />
+        ))}
+      </section>
 
       {lightbox !== null && (
         <Lightbox
@@ -178,6 +109,6 @@ export default function PortfolioGrid() {
           onPrev={() => setLightbox((lightbox - 1 + photos.length) % photos.length)}
         />
       )}
-    </>
+    </div>
   );
 }

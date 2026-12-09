@@ -1,0 +1,25 @@
+{
+ "results": [
+  {
+   "id": "A08/S8 no-JS inline list m",
+   "ok": true,
+   "detail": "{\"links\":[{\"href\":\"/portfolio\",\"h\":44,\"cur\":null},{\"href\":\"/portfolio/djs\",\"h\":44,\"cur\":\"page\"},{\"href\":\"/portfolio/corporate\",\"h\":44,\"cur\":null},{\"href\":\"/portfolio/portraits\",\"h\":44,\"cur\":null}],\"csVisible\":false,\"help\":true,\"tiles\":7,\"hiddenTiles\":0}"
+  },
+  {
+   "id": "measure s8-no-js-m",
+   "ok": true,
+   "detail": "{\"o\":false,\"s\":[],\"t\":[],\"c\":[]}"
+  },
+  {
+   "id": "A08/S8 no-JS inline list d",
+   "ok": true,
+   "detail": "{\"links\":[{\"href\":\"/portfolio\",\"h\":44,\"cur\":null},{\"href\":\"/portfolio/djs\",\"h\":44,\"cur\":\"page\"},{\"href\":\"/portfolio/corporate\",\"h\":44,\"cur\":null},{\"href\":\"/portfolio/portraits\",\"h\":44,\"cur\":null}],\"csVisible\":false,\"help\":true,\"tiles\":7,\"hiddenTiles\":0}"
+  },
+  {
+   "id": "measure s8-no-js-d",
+   "ok": true,
+   "detail": "{\"o\":false,\"s\":[],\"t\":[],\"c\":[]}"
+  }
+ ],
+ "errors": []
+}

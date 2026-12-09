@@ -1,0 +1,93 @@
+/* Home page (phase 16): PRESTATIONS grid and the enlarged "cube" (HOME-04, contract section 2). */
+
+.prestations-grid {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  /* the cube takes about half of the width (it used to be capped at 420 px) */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(2.5rem, 5vw, 6rem);
+  align-items: start;
+}
+.cube-col { position: relative; align-self: stretch; min-width: 0; }
+
+/* ── Cube: 4 tiles positioned in % of the box; 3 irregular compositions ── */
+.cube {
+  position: relative;
+  width: 100%;
+  height: clamp(420px, 60vw, 720px);
+  --gap: 6px;
+  --cube-bg: var(--bg, #080808);
+}
+.cube .cp {
+  position: absolute;
+  overflow: hidden;
+  background: #0a0a0a;
+  /* ring of the page colour: separates tiles that overlap */
+  box-shadow: 0 0 0 var(--gap) var(--cube-bg);
+}
+.cube .cp-img { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important; }
+.cube .cp:hover .cp-img { transform: scale(1.04); }
+.cube .cp::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(200, 169, 126, 0.07), transparent 60%);
+  pointer-events: none;
+}
+
+/* A "Eclat": uneven rectangles that overlap, offset in height (default) */
+.cube-a .t1 { left: 0;   top: 6%;  width: 58%; height: 52%; z-index: 1; }
+.cube-a .t2 { left: 40%; top: 0;   width: 60%; height: 33%; z-index: 2; }
+.cube-a .t3 { left: 8%;  top: 62%; width: 40%; height: 30%; z-index: 3; }
+.cube-a .t4 { left: 52%; top: 40%; width: 48%; height: 60%; z-index: 2; }
+
+/* B "Faille": 4 parallelograms on one diagonal, 2 offset columns */
+.cube-b { --gap: 0px; }
+.cube-b .cp { box-shadow: none; clip-path: polygon(9% 0, 100% 0, 91% 100%, 0 100%); }
+.cube-b .t1 { left: 0;   top: 0;   width: 51%; height: 43%; }
+.cube-b .t3 { left: 0;   top: 46%; width: 51%; height: 54%; }
+.cube-b .t2 { left: 49%; top: 10%; width: 51%; height: 50%; }
+.cube-b .t4 { left: 49%; top: 63%; width: 51%; height: 37%; }
+
+/* C "Arche": mixed shapes (arch, ellipse, circle, large rounded corner) */
+.cube-c .t1 { left: 0;   top: 8%;  width: 46%; height: 56%; border-radius: 999px 999px 0 0; z-index: 1; }
+.cube-c .t2 { left: 38%; top: 0;   width: 62%; height: 30%; border-radius: 50%; z-index: 2; }
+.cube-c .t3 { left: 6%;  top: 68%; width: 34%; height: 28%; border-radius: 50%; z-index: 2; }
+.cube-c .t4 { left: 48%; top: 36%; width: 52%; height: 64%; border-radius: 150px 0 0 0; z-index: 1; }
+
+/* Mobile (<= 760 px): one column, 640 px tall box, vertical staggered pile (left tile, right tile, ...) */
+@media (max-width: 760px) {
+  .prestations-grid { grid-template-columns: 1fr; }
+  .prestations-grid > *:last-child { margin-top: 4rem; padding-bottom: 3.5rem; }
+  .cube { height: 640px; }
+  .cube-a .t1 { left: 0;   top: 0;   width: 70%; height: 28%; }
+  .cube-a .t2 { left: 36%; top: 23%; width: 64%; height: 24%; }
+  .cube-a .t3 { left: 0;   top: 44%; width: 58%; height: 25%; }
+  .cube-a .t4 { left: 34%; top: 64%; width: 66%; height: 36%; }
+  .cube-b .t1 { left: 0;   top: 0;    width: 68%; height: 26%; }
+  .cube-b .t2 { left: 32%; top: 24.5%; width: 68%; height: 26%; }
+  .cube-b .t3 { left: 0;   top: 49%;  width: 68%; height: 24%; }
+  .cube-b .t4 { left: 32%; top: 73%;  width: 68%; height: 27%; }
+  .cube-c .t1 { left: 0;   top: 0;   width: 58%; height: 34%; border-radius: 999px 999px 0 0; }
+  .cube-c .t2 { left: 30%; top: 30%; width: 70%; height: 20%; }
+  .cube-c .t3 { left: 0;   top: 52%; width: 44%; height: 21%; }
+  .cube-c .t4 { left: 30%; top: 66%; width: 70%; height: 34%; border-radius: 90px 0 0 0; }
+}
+
+/* Reveal: armed by script only (without JavaScript the tiles are simply visible) */
+.cube.anim .cp { opacity: 0; transform: translateY(24px); }
+.cube.anim.in .cp {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cube.anim.in .t2 { transition-delay: 90ms; }
+.cube.anim.in .t3 { transition-delay: 180ms; }
+.cube.anim.in .t4 { transition-delay: 270ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cube.anim .cp,
+  .cube.anim.in .cp { opacity: 1; transform: none; transition: none; }
+  .cube .cp-img { transition: none !important; }
+}

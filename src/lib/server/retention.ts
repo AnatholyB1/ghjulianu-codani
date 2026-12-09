@@ -1,5 +1,6 @@
 import 'server-only';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { proContactsCutoff } from '@/lib/server/proContacts';
 
 /**
  * Retention promised by the privacy page (D-14), applied by /api/cron/purge-events:
@@ -23,12 +24,19 @@ export function retentionCutoffs(now: Date) {
   };
 }
 
+/** Postgres undefined_table / PostgREST schema-cache miss. */
+const MISSING_TABLE_CODES = new Set(['42P01', 'PGRST205']);
+
 export interface RetentionResult {
   downloadRequests: number | null;
   rateLimits: number | null;
   pendingSubscribers: number | null;
+  /** pro_contacts whose last request is older than PRO_CONTACT_RETENTION_YEARS (3 years) */
+  proContacts: number | null;
   /** names of steps that failed (their count is null) */
   failed: string[];
+  /** steps skipped because their table does not exist yet (migration not applied): not a failure */
+  skipped: string[];
 }
 
 /** `scope` narrows each step to marked rows. Used by the e2e test only; the cron passes nothing. */
@@ -44,10 +52,21 @@ export async function purgeExpired(
 ): Promise<RetentionResult> {
   const c = retentionCutoffs(now);
   const failed: string[] = [];
+  const skipped: string[] = [];
 
-  async function step(name: string, run: () => PromiseLike<{ count: number | null; error: { code?: string; message: string } | null }>) {
+  async function step(
+    name: string,
+    run: () => PromiseLike<{ count: number | null; error: { code?: string; message: string } | null }>,
+    opts: { tolerateMissingTable?: boolean } = {},
+  ) {
     try {
       const { count, error } = await run();
+      if (error && opts.tolerateMissingTable && MISSING_TABLE_CODES.has(error.code ?? '')) {
+        // Code deployed before the migration: nothing to purge yet, do not fail the whole cron.
+        console.warn(`[retention] ${name} skipped: table missing (migration not applied yet)`);
+        skipped.push(name);
+        return null;
+      }
       if (error) throw new Error(error.code ?? error.message);
       return count ?? 0;
     } catch (e) {
@@ -78,5 +97,11 @@ export async function purgeExpired(
     return q;
   });
 
-  return { downloadRequests, rateLimits, pendingSubscribers, failed };
+  const proContacts = await step('pro_contacts', () => {
+    let q = db.from('pro_contacts').delete({ count: 'exact' }).lt('last_request_at', proContactsCutoff(now));
+    if (scope.emailLike) q = q.like('email', scope.emailLike);
+    return q;
+  }, { tolerateMissingTable: true });
+
+  return { downloadRequests, rateLimits, pendingSubscribers, proContacts, failed, skipped };
 }

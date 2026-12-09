@@ -1,0 +1,30 @@
+{
+ "results": [
+  {
+   "id": "error scenario /portfolio: 500 (never 404/200-empty) + unavailable message",
+   "ok": true,
+   "detail": "status 500 text=\"PHOTOGRAPHIEPortfolioLe portfolio est momentanément indisponibleUn problème de chargement \""
+  },
+  {
+   "id": "error scenario /portfolio/djs: 500 (never 404/200-empty) + unavailable message",
+   "ok": true,
+   "detail": "status 500 text=\"PHOTOGRAPHIEPortfolioLe portfolio est momentanément indisponibleUn problème de chargement \""
+  },
+  {
+   "id": "error scenario /portfolio/zzz: 500 (never 404/200-empty) + unavailable message",
+   "ok": true,
+   "detail": "status 500 text=\"PHOTOGRAPHIEPortfolioLe portfolio est momentanément indisponibleUn problème de chargement \""
+  },
+  {
+   "id": "sitemap survives the read error (static routes only, 200)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "errors": [
+  "fr-d console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+  "fr-d console: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+  "fr-d console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "fr-d console: Refused to execute script from 'http://localhost:3105/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+ ]
+}

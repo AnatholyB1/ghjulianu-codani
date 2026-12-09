@@ -1,0 +1,258 @@
+[
+ {
+  "page": "nav-en.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 980,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 64,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 374,
+   "vw": 390
+  }
+ },
+ {
+  "page": "nav-fr.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 980,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 64,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 374,
+   "vw": 390
+  }
+ },
+ {
+  "page": "nav-en.html",
+  "vp": "desktop",
+  "overflowX": 0,
+  "docH": 988,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 88,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1400,
+   "vw": 1440
+  }
+ },
+ {
+  "page": "nav-fr.html",
+  "vp": "desktop",
+  "overflowX": 0,
+  "docH": 988,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 88,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1400,
+   "vw": 1440
+  }
+ },
+ {
+  "page": "nav-en.html",
+  "vp": "w1024",
+  "overflowX": 0,
+  "docH": 856,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 64,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1008,
+   "vw": 1024
+  }
+ },
+ {
+  "page": "nav-fr.html",
+  "vp": "w1024",
+  "overflowX": 0,
+  "docH": 856,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 64,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1008,
+   "vw": 1024
+  }
+ },
+ {
+  "page": "nav-en.html",
+  "vp": "w1180",
+  "overflowX": 0,
+  "docH": 888,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 88,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1152,
+   "vw": 1180
+  }
+ },
+ {
+  "page": "nav-fr.html",
+  "vp": "w1180",
+  "overflowX": 0,
+  "docH": 888,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 88,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1152,
+   "vw": 1180
+  }
+ },
+ {
+  "page": "nav-en.html",
+  "vp": "w1181",
+  "overflowX": 0,
+  "docH": 888,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 88,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1153,
+   "vw": 1181
+  }
+ },
+ {
+  "page": "nav-fr.html",
+  "vp": "w1181",
+  "overflowX": 0,
+  "docH": 888,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 88,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1153,
+   "vw": 1181
+  }
+ },
+ {
+  "page": "nav-en.html",
+  "vp": "w1280",
+  "overflowX": 0,
+  "docH": 888,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 88,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1240,
+   "vw": 1280
+  }
+ },
+ {
+  "page": "nav-fr.html",
+  "vp": "w1280",
+  "overflowX": 0,
+  "docH": 888,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 88,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1240,
+   "vw": 1280
+  }
+ },
+ {
+  "page": "nav-en.html",
+  "vp": "w360",
+  "overflowX": 0,
+  "docH": 876,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 64,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 348,
+   "vw": 360
+  }
+ },
+ {
+  "page": "nav-fr.html",
+  "vp": "w360",
+  "overflowX": 0,
+  "docH": 876,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 64,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 348,
+   "vw": 360
+  }
+ },
+ {
+  "page": "nav-en.html",
+  "vp": "w320",
+  "overflowX": 0,
+  "docH": 776,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 64,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 308,
+   "vw": 320
+  }
+ },
+ {
+  "page": "nav-fr.html",
+  "vp": "w320",
+  "overflowX": 0,
+  "docH": 776,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 64,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 308,
+   "vw": 320
+  }
+ }
+]

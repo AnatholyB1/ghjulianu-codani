@@ -1,0 +1,47 @@
+/* Phase 13 admin albums list (ALB-05, D-09, D-10). Reference for AlbumSortableList.tsx. All text >= 14px, targets >= 44px. */
+.adm{max-width:1040px;margin:0 auto;padding:var(--s4) var(--s4) var(--s7);--line:rgba(255,255,255,.07)}
+.adm-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3);min-height:56px;border-bottom:1px solid var(--line);margin-bottom:var(--s5)}
+.adm-top b{font:italic 400 1.3rem/1 var(--font-display);letter-spacing:.06em}
+.adm-nav{display:flex;gap:var(--s1);flex-wrap:wrap;list-style:none}
+.adm-nav a{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 var(--s3);font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-aa);text-decoration:none}
+.adm-nav a[aria-current=page]{color:var(--text);border-bottom:1px solid var(--accent)}
+.adm h1{font:italic 300 clamp(1.75rem,6vw,2.25rem)/1.15 var(--font-display)}
+.adm .eyebrow{font-size:.875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-aa)}
+.adm-head{display:flex;flex-wrap:wrap;gap:var(--s4);align-items:flex-end;justify-content:space-between;margin-bottom:var(--s5)}
+.btn{min-height:var(--tap);display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);padding:0 var(--s5);font:600 .875rem/1 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid var(--btn-border);background:transparent;color:var(--text)}
+.btn:hover{background:rgba(255,255,255,.08)}
+.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn.danger{border-color:#c85050;color:var(--danger)}
+.btn.accent{border-color:var(--accent);color:var(--accent-text)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.filters{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s3);list-style:none}
+.chip{min-height:var(--tap);display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s4);border:1px solid var(--nav-lang-border,#74746e);background:transparent;color:var(--text);font:500 .875rem/1 var(--font-ui);letter-spacing:.06em;cursor:pointer}
+.chip small{color:var(--muted-aa);font-size:.875rem}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.chip[aria-pressed=true] small{color:var(--on-accent)}
+.hint{font-size:.875rem;color:var(--muted-aa);margin:var(--s2) 0 var(--s4)}
+.confirm{border:1px solid var(--accent);background:rgba(200,169,126,.07);padding:var(--s4);margin-bottom:var(--s4);display:flex;flex-wrap:wrap;gap:var(--s4);align-items:center;justify-content:space-between}
+.confirm p{max-width:60ch}
+.confirm p b{display:block;font:italic 400 1.25rem/1.25 var(--font-display);margin-bottom:var(--s1)}
+.toast{border:1px solid var(--ok);color:var(--ok);padding:var(--s3) var(--s4);margin-bottom:var(--s4);font-size:.875rem}
+.rows{list-style:none;display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line)}
+.row{background:var(--surface);display:grid;grid-template-columns:auto 56px 1fr;gap:var(--s3) var(--s4);align-items:center;padding:var(--s3) var(--s4)}
+.row.no-handle{grid-template-columns:56px 1fr}
+.handle{width:var(--tap);height:var(--tap);display:inline-flex;align-items:center;justify-content:center;color:var(--muted-aa);font-size:1.25rem;cursor:grab;background:none;border:0}
+.thumb{width:56px;height:56px;object-fit:cover;filter:brightness(.85)}
+.info{min-width:0}
+.info .t{display:block;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);font-size:.875rem;color:var(--muted-aa);margin-top:2px}
+.pill{border:1px solid var(--border-strong);padding:0 var(--s2);color:var(--text);letter-spacing:.04em}
+.pub{color:var(--ok)}.priv{color:var(--accent-text)}
+.row .ops{grid-column:1/-1;display:flex;gap:var(--s2);justify-content:flex-end}
+.row.new{box-shadow:inset 0 0 0 1px rgba(200,169,126,.35)}
+@media(min-width:760px){
+  .row{grid-template-columns:auto 56px 1fr auto}
+  .row.no-handle{grid-template-columns:56px 1fr auto}
+  .row .ops{grid-column:auto}
+}
+.adm .empty-list{border:1px dashed var(--border-strong);padding:var(--s7) var(--s4);text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--s4)}
+.adm .empty-list h2{font:italic 300 1.8rem/1.2 var(--font-display)}
+.adm .empty-list p{color:var(--muted-aa)}
+.save{font-size:.875rem;color:var(--muted-aa);min-height:24px;margin-bottom:var(--s2)}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useReducer, useRef, useCallback, memo, useState } from 'react';
+import { useRef, useCallback, useState } from 'react';
 import { uploadFile } from '@/app/admin/actions';
 import { compressImage, getBucketPreset, formatSize } from '@/lib/compressImage';
 
@@ -127,6 +127,8 @@ export default function MultiImageUpload({ bucket, onUpload, onComplete }: Props
 
       {/* Drop zone */}
       <div
+        role="button" tabIndex={0} aria-label="Choisir des images à importer"
+        onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && !running) { e.preventDefault(); inputRef.current?.click(); } }}
         onClick={() => !running && inputRef.current?.click()}
         onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
         onDragLeave={() => setDrag(false)}
@@ -147,10 +149,10 @@ export default function MultiImageUpload({ bucket, onUpload, onComplete }: Props
         }}
       >
         <p style={{ fontSize: '1.6rem', opacity: 0.3, lineHeight: 1 }}>↑</p>
-        <p style={{ fontSize: '0.65rem', letterSpacing: '0.12em', color: '#7a7a74' }}>
+        <p style={{ fontSize: '0.875rem', letterSpacing: '0.12em', color: '#9b9b94' }}>
           CLIQUER OU GLISSER DES IMAGES
         </p>
-        <p style={{ fontSize: '0.58rem', color: '#4a4a44', letterSpacing: '0.06em' }}>
+        <p style={{ fontSize: '0.875rem', color: '#9b9b94', letterSpacing: '0.06em' }}>
           Sélection multiple supportée
         </p>
       </div>
@@ -166,7 +168,7 @@ export default function MultiImageUpload({ bucket, onUpload, onComplete }: Props
 
       {/* Preview grid */}
       {items.length > 0 && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(80px, 1fr))', gap: '4px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(104px, 1fr))', gap: '4px' }}>
           {items.map((item) => (
             <div key={item.id} style={{ position: 'relative', aspectRatio: '1', overflow: 'hidden', background: '#1a1a1a' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -188,12 +190,12 @@ export default function MultiImageUpload({ bucket, onUpload, onComplete }: Props
               {/* Status overlay */}
               {item.status === 'compressing' && (
                 <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(8,8,8,0.55)' }}>
-                  <span style={{ fontSize: '0.5rem', letterSpacing: '0.08em', color: '#c8a97e', textAlign: 'center', padding: '2px' }}>ZIP</span>
+                  <span style={{ fontSize: '0.75rem', letterSpacing: '0.08em', color: '#c8a97e', textAlign: 'center', padding: '2px' }}>ZIP</span>
                 </div>
               )}
               {item.status === 'uploading' && (
                 <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(8,8,8,0.5)' }}>
-                  <span style={{ fontSize: '0.56rem', letterSpacing: '0.1em', color: '#c8a97e' }}>…</span>
+                  <span style={{ fontSize: '0.75rem', letterSpacing: '0.1em', color: '#c8a97e' }}>…</span>
                 </div>
               )}
               {item.status === 'done' && (
@@ -203,7 +205,7 @@ export default function MultiImageUpload({ bucket, onUpload, onComplete }: Props
               )}
               {item.status === 'error' && (
                 <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(8,8,8,0.6)', padding: '4px' }}>
-                  <span style={{ fontSize: '0.5rem', color: '#e07070', textAlign: 'center', lineHeight: 1.3 }}>
+                  <span style={{ fontSize: '0.75rem', color: '#e07070', textAlign: 'center', lineHeight: 1.3 }}>
                     {item.error || 'erreur'}
                   </span>
                 </div>
@@ -212,9 +214,9 @@ export default function MultiImageUpload({ bucket, onUpload, onComplete }: Props
               {/* Remove button (only when not running) */}
               {!running && item.status !== 'uploading' && (
                 <button
-                  type="button"
+                  type="button" aria-label="Retirer cette image de la liste"
                   onClick={() => removeItem(item.id)}
-                  style={{ position: 'absolute', top: '3px', right: '3px', background: 'rgba(8,8,8,0.75)', border: 'none', color: '#e07070', width: '18px', height: '18px', fontSize: '9px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                  style={{ position: 'absolute', top: 0, right: 0, background: 'transparent', border: 'none', color: '#e07070', width: '44px', height: '44px', fontSize: '14px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                 >
                   ✕
                 </button>
@@ -222,12 +224,12 @@ export default function MultiImageUpload({ bucket, onUpload, onComplete }: Props
 
               {/* Dimensions / savings badge */}
               {item.status === 'pending' && (
-                <div style={{ position: 'absolute', bottom: '2px', left: '3px', fontSize: '0.45rem', color: 'rgba(255,255,255,0.4)', letterSpacing: '0.04em', lineHeight: 1 }}>
+                <div style={{ position: 'absolute', bottom: '2px', left: '3px', fontSize: '0.75rem', color: 'rgba(255,255,255,0.4)', letterSpacing: '0.04em', lineHeight: 1 }}>
                   {item.width}×{item.height} · {formatSize(item.file.size)}
                 </div>
               )}
               {item.status === 'done' && item.savedPct !== undefined && item.savedPct > 0 && (
-                <div style={{ position: 'absolute', bottom: '2px', left: '3px', fontSize: '0.45rem', color: '#6dbf7a', letterSpacing: '0.04em', lineHeight: 1 }}>
+                <div style={{ position: 'absolute', bottom: '2px', left: '3px', fontSize: '0.75rem', color: '#6dbf7a', letterSpacing: '0.04em', lineHeight: 1 }}>
                   -{item.savedPct}%
                 </div>
               )}
@@ -247,8 +249,8 @@ export default function MultiImageUpload({ bucket, onUpload, onComplete }: Props
               background:    '#E8E4DC',
               color:         '#080808',
               border:        'none',
-              padding:       '0.65rem 1.2rem',
-              fontSize:      '0.62rem',
+              padding:       '0.65rem 1.2rem', minHeight: '44px',
+              fontSize:      '0.875rem',
               letterSpacing: '0.14em',
               cursor:        running ? 'wait' : 'pointer',
               fontFamily:    'inherit',
@@ -261,7 +263,7 @@ export default function MultiImageUpload({ bucket, onUpload, onComplete }: Props
               : `AJOUTER ${pendingCount} PHOTO${pendingCount > 1 ? 'S' : ''}`}
           </button>
           {(doneCount > 0 || errorCount > 0) && !running && (
-            <span style={{ fontSize: '0.6rem', color: '#7a7a74', letterSpacing: '0.06em' }}>
+            <span style={{ fontSize: '0.875rem', color: '#9b9b94', letterSpacing: '0.06em' }}>
               {doneCount > 0 && <span style={{ color: '#6dbf7a' }}>{doneCount} ok </span>}
               {errorCount > 0 && <span style={{ color: '#e07070' }}>{errorCount} erreur(s)</span>}
             </span>
