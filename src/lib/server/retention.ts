@@ -1,5 +1,6 @@
 import 'server-only';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { proContactsCutoff } from '@/lib/server/proContacts';
 
 /**
  * Retention promised by the privacy page (D-14), applied by /api/cron/purge-events:
@@ -27,6 +28,8 @@ export interface RetentionResult {
   downloadRequests: number | null;
   rateLimits: number | null;
   pendingSubscribers: number | null;
+  /** pro_contacts whose last request is older than PRO_CONTACT_RETENTION_YEARS (3 years) */
+  proContacts: number | null;
   /** names of steps that failed (their count is null) */
   failed: string[];
 }
@@ -78,5 +81,11 @@ export async function purgeExpired(
     return q;
   });
 
-  return { downloadRequests, rateLimits, pendingSubscribers, failed };
+  const proContacts = await step('pro_contacts', () => {
+    let q = db.from('pro_contacts').delete({ count: 'exact' }).lt('last_request_at', proContactsCutoff(now));
+    if (scope.emailLike) q = q.like('email', scope.emailLike);
+    return q;
+  });
+
+  return { downloadRequests, rateLimits, pendingSubscribers, proContacts, failed };
 }

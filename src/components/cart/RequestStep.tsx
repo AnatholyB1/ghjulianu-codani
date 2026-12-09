@@ -229,7 +229,7 @@ export default function RequestStep({
         </label>
 
         <p className="rq-hint">
-          {c.privacyBefore}
+          {items.some((i) => i.source === 'album_photos') ? c.privacyBeforeAlbum : c.privacyBefore}
           <Link href="/politique-de-confidentialite" onClick={onClose}>{c.privacyLink}</Link>
           {c.privacyAfter}
         </p>

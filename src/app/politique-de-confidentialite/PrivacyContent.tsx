@@ -37,6 +37,7 @@ const FR: Doc = {
       body: [
         'Ce site ne collecte que les données strictement utiles à chacune de ses fonctions :',
         '— **Formulaire de contact :** nom, adresse e-mail, message et type de projet.',
+        '— **Contacts professionnels (albums privés) :** lorsque vous demandez des photos d’un album privé, votre adresse e-mail, l’album concerné, la date de votre première et de votre dernière demande et le nombre de demandes sont conservés dans un fichier de suivi.',
         '— **Téléchargement de photos :** votre adresse e-mail, la liste des photos demandées, la date de la demande et une empreinte (hash) irréversible de votre adresse IP, utilisée uniquement pour limiter les abus.',
         '— **Newsletter (facultative) :** votre adresse e-mail, la date et la version du texte de consentement que vous avez accepté, ainsi qu’une empreinte de votre adresse IP comme preuve.',
         '— **Mesure d’audience anonyme :** pages et photos consultées, type d’appareil (mobile, tablette, ordinateur) et pays, sans cookie. Voir la section 7.',
@@ -47,6 +48,7 @@ const FR: Doc = {
       body: [
         '— **Vous envoyer le lien de téléchargement de vos photos** que vous avez demandé : exécution de votre demande (article 6.1.b du RGPD). Ce lien est valable 48 heures et permet 3 sessions de téléchargement de 15 minutes.',
         '— **Vous envoyer la newsletter, si vous cochez la case dédiée :** votre **consentement** (article 6.1.a). Cette case est facultative et décochée par défaut ; le téléchargement ne dépend jamais d’elle. Vous confirmez ensuite votre inscription en cliquant sur un lien reçu par e-mail (double confirmation). Vous pouvez retirer votre consentement à tout moment via le lien de désinscription présent dans chaque e-mail.',
+        '— **Suivre la relation avec les clients professionnels et les prestations livrées** (albums privés) : intérêt légitime (article 6.1.f). Aucun e-mail marketing n’est envoyé à ces contacts sans votre consentement.',
         '— **Répondre à vos demandes de contact ou de devis :** intérêt légitime (article 6.1.f) et mesures précontractuelles (article 6.1.b).',
         '— **Mesurer l’audience de manière anonyme** (photos les plus vues, appareils, pays) afin d’améliorer le site : intérêt légitime (article 6.1.f). Aucune donnée n’est recoupée avec d’autres traitements.',
         '— **Sécurité et prévention des abus** (limitation du nombre de demandes) : intérêt légitime (article 6.1.f).',
@@ -57,6 +59,7 @@ const FR: Doc = {
       title: '4. Durées de conservation',
       body: [
         '— **Abonnés à la newsletter :** jusqu’à votre désinscription, et au maximum **3 ans** après votre dernier contact avec nous. Après désinscription, une trace minimale est conservée pour respecter votre choix.',
+        '— **Contacts professionnels (albums privés) :** **3 ans** après votre dernière demande, puis suppression automatique. Ce fichier est distinct des demandes de téléchargement ci-dessous : la suppression de l’un n’efface pas l’autre.',
         '— **Demandes de téléchargement (e-mail, liste de photos) :** **90 jours** après l’expiration du lien.',
         '— **Données de mesure d’audience (événements bruts) :** **13 mois** maximum, puis suppression ; seules des statistiques agrégées non personnelles peuvent être conservées.',
         '— **Compteurs de limitation d’abus :** quelques jours au plus.',
@@ -78,6 +81,7 @@ const FR: Doc = {
       title: '6. Vos droits',
       body: [
         'Conformément au RGPD et à la loi Informatique et Libertés, vous disposez des droits suivants : **accès**, **rectification**, **effacement**, **limitation**, **opposition**, **portabilité**, ainsi que le droit de retirer votre consentement à tout moment et de définir des directives sur le sort de vos données après votre décès.',
+        'Pour le fichier des contacts professionnels, vous pouvez demander à tout moment l’**effacement** de votre adresse e-mail ou vous **opposer** à ce traitement : écrivez à {email}, la suppression est effectuée sur simple demande.',
         'Pour exercer ces droits, ou pour demander la suppression de votre adresse e-mail de nos fichiers, écrivez à : {email}. Une réponse vous est apportée dans un délai d’un mois.',
         'En l’absence de réponse satisfaisante, vous pouvez introduire une réclamation auprès de la **CNIL** — www.cnil.fr.',
       ],
@@ -123,6 +127,7 @@ const EN: Doc = {
       body: [
         'This site only collects the data strictly needed for each of its features:',
         '— **Contact form:** name, email address, message and project type.',
+        '— **Professional contacts (private albums):** when you request photos from a private album, your email address, the album concerned, the dates of your first and last request and the number of requests are kept in a tracking file.',
         '— **Photo downloads:** your email address, the list of requested photos, the request date and an irreversible hash of your IP address, used only to limit abuse.',
         '— **Newsletter (optional):** your email address, the date and version of the consent text you accepted, and a hash of your IP address as proof.',
         '— **Anonymous audience measurement:** pages and photos viewed, device type (mobile, tablet, desktop) and country, without any cookie. See section 7.',
@@ -133,6 +138,7 @@ const EN: Doc = {
       body: [
         '— **Sending you the download link for the photos you requested:** performance of your request (GDPR article 6.1.b). The link is valid for 48 hours and allows 3 download sessions of 15 minutes.',
         '— **Sending you the newsletter, if you tick the dedicated box:** your **consent** (article 6.1.a). The box is optional and unticked by default; your download never depends on it. You then confirm your subscription by clicking a link sent by email (double opt-in). You can withdraw your consent at any time using the unsubscribe link included in every email.',
+        '— **Following up professional clients and the services delivered** (private albums): legitimate interest (article 6.1.f). No marketing email is sent to these contacts without your consent.',
         '— **Answering your contact or quote requests:** legitimate interest (article 6.1.f) and pre-contractual measures (article 6.1.b).',
         '— **Measuring audience anonymously** (most viewed photos, devices, countries) to improve the site: legitimate interest (article 6.1.f). No data is cross-referenced with other processing.',
         '— **Security and abuse prevention** (limiting the number of requests): legitimate interest (article 6.1.f).',
@@ -143,6 +149,7 @@ const EN: Doc = {
       title: '4. Retention periods',
       body: [
         '— **Newsletter subscribers:** until you unsubscribe, and at most **3 years** after your last contact with us. After unsubscribing, a minimal record is kept to honour your choice.',
+        '— **Professional contacts (private albums):** **3 years** after your last request, then automatic deletion. This file is separate from the download requests below: deleting one does not erase the other.',
         '— **Download requests (email, photo list):** **90 days** after the link expires.',
         '— **Audience measurement data (raw events):** at most **13 months**, then deleted; only non-personal aggregated statistics may be kept.',
         '— **Abuse-limiting counters:** a few days at most.',
@@ -164,6 +171,7 @@ const EN: Doc = {
       title: '6. Your rights',
       body: [
         'Under the GDPR and the French Data Protection Act you have the rights of **access**, **rectification**, **erasure**, **restriction**, **objection** and **portability**, the right to withdraw your consent at any time, and the right to set directives on what happens to your data after your death.',
+        'For the professional contacts file, you may at any time ask for your email address to be **erased** or **object** to this processing: write to {email}; deletion is carried out on simple request.',
         'To exercise these rights, or to ask for your email address to be removed from our records, write to: {email}. We reply within one month.',
         'If you are not satisfied with our answer, you may lodge a complaint with the **CNIL** — www.cnil.fr.',
       ],

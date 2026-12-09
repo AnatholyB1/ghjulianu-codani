@@ -10,6 +10,7 @@ import { siteUrl } from '@/lib/server/email/layout';
 import DownloadLinkEmail, { downloadEmailSubject, downloadEmailText } from '@/lib/server/email/templates/DownloadLinkEmail';
 import { logEvent, safeVisitorHash, deviceClass, countryOf } from '@/lib/server/events';
 import { enqueueConfirmation } from '@/lib/server/newsletter';
+import { upsertProContacts } from '@/lib/server/proContacts';
 import {
   GLOBAL_EMAIL_KEY, GLOBAL_EMAIL_WINDOW_SECONDS, IP_DAILY_WINDOW_SECONDS, downloadIpDailyCap, LIMITS, LINK_TTL_HOURS, downloadEmailDailyCap, checkFormToken, normalizeEmail, parsePhotoRefs, signFormToken, verifyAlbumAccess,
   type PhotoRef,
@@ -120,6 +121,7 @@ export async function requestDownload(input: RequestInput): Promise<RequestResul
     // 6. private-album check (signed cookie set by the key flow)
     const distinctAlbumIds = [...new Set((albumRes.data ?? []).map((p) => p.album_id))];
     let albumTitle: string | null = null;
+    let privateAlbums: { id: string; title: string; is_public: boolean }[] = [];
     if (distinctAlbumIds.length) {
       const { data: albums, error } = await db
         .from('albums')
@@ -136,6 +138,7 @@ export async function requestDownload(input: RequestInput): Promise<RequestResul
         }
       }
       if (albums.length === 1) albumTitle = albums[0].title;
+      privateAlbums = albums.filter((a) => !a.is_public).map((a) => ({ id: a.id, title: a.title, is_public: false }));
     }
 
     // 6b. per-email bucket, consumed only now that the request is valid (a bad cart cannot burn a victim's quota) -> silent
@@ -217,6 +220,11 @@ export async function requestDownload(input: RequestInput): Promise<RequestResul
       email_status: emailStatus,
       ...(emailStatus === 'failed' ? { revoked_at: new Date().toISOString() } : {}),
     }).eq('id', row.id);
+
+    // 9b. pro contacts (PRO-01): one row per PRIVATE album of the request. Never throws, never alters the response.
+    if (emailStatus !== 'failed' && privateAlbums.length) {
+      await upsertProContacts(db, email, lang, privateAlbums);
+    }
 
     // 10. analytics (never throws)
     await logEvent({
