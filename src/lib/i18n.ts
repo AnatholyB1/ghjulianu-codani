@@ -182,9 +182,15 @@ const translations = {
 
     // ── Albums ──────────────────────────────────────────────
     albums: {
-      all:    'TOUT',
-      drag:   '← GLISSER →',
-      dateLocale: 'fr-FR',
+      h1:         'Albums',
+      countOne:   '1 album',
+      countMany:  '{n} albums',
+      region:     'Albums {category}, défilement horizontal',
+      help:       'Faites glisser, ou utilisez les flèches gauche et droite, pour parcourir ces albums.',
+      empty:      'Aucun album pour le moment.',
+      emptySub:   'De nouveaux albums arrivent bientôt. En attendant, le portfolio rassemble une sélection récente.',
+      emptyCta:   'Voir le portfolio',
+      private:    'Album privé',
     },
     // ── Client page ────────────────────────────────────────────
     client: {
@@ -421,9 +427,15 @@ const translations = {
     },
 
     albums: {
-      all:    'ALL',
-      drag:   '← DRAG →',
-      dateLocale: 'en-GB',
+      h1:         'Albums',
+      countOne:   '1 album',
+      countMany:  '{n} albums',
+      region:     '{category} albums, horizontal scroll',
+      help:       'Drag, or use the left and right arrow keys, to browse these albums.',
+      empty:      'No albums yet.',
+      emptySub:   'New albums are on their way. In the meantime, the portfolio holds a recent selection.',
+      emptyCta:   'View portfolio',
+      private:    'Private album',
     },
 
     // ── Client page ──────────────────────────────────────────────────────────────────────────────────────

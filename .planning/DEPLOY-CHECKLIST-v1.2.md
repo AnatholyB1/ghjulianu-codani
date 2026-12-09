@@ -11,3 +11,5 @@ Human actions deferred to go-live. Each item: what, who, status.
 
 - Ordre de déploiement : appliquer les migrations (dont 20261207000002 qui contient la fonction RPC `count_pro_contacts_emails`/`count_pro_contact_emails`) AVANT le code de la phase 15. Le test RLS anon/authenticated sur la base réelle reste à faire après application.
 - RGPD (à valider par l'utilisateur) : un email saisi par un tiers dans le formulaire d'album privé est conservé 3 ans ; relecture juridique de la politique (Q1) à faire.
+- Poignée clavier admin albums : différée (pas de bibliothèque DnD ; décision phase 13). Alternative accessible actuelle : bouton « Trier par date ». À reprendre si une bibliothèque DnD est adoptée.
+- Phase 13 : vérifier `pg_policies` de `albums` en production (`albums_auth_all` remplacée par `albums_admin_all`, migration 20261107000006) ; unifier `is_portfolio_admin()` et `ADMIN_EMAILS`.
