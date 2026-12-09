@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { loadCategoryPhotos } from './data';
+import { loadCategoryCover, loadCategoryPhotos } from './data';
 import PortfolioGrid from './PortfolioGrid';
 import { EmptyCategoryState } from './PortfolioStates';
 import { categoryHref, type IndexedCategory } from '@/lib/portfolioIndex';
@@ -32,7 +32,8 @@ export default async function CategoryView({
   );
 }
 
-/** D-09: titles, descriptions, clean canonical, Open Graph image = first photo of the category. */
+/** D-09: titles, descriptions, clean canonical, Open Graph image = deterministic cover (lowest sort_order),
+ * read apart from the shuffled grid so it is identical on every request. */
 export async function categoryMetadata(category: IndexedCategory): Promise<Metadata> {
   const isDefault = category.is_default;
   const path = categoryHref(category);
@@ -43,7 +44,7 @@ export async function categoryMetadata(category: IndexedCategory): Promise<Metad
 
   let image: { url: string; width: number; height: number; alt: string } | null = null;
   if (category.photoCount > 0) {
-    const first = (await loadCategoryPhotos(category.id, category.portfolio_order))[0];
+    const first = await loadCategoryCover(category.id);
     if (first) image = { url: first.src, width: first.width, height: first.height, alt: first.alt?.trim() || title };
   }
 
