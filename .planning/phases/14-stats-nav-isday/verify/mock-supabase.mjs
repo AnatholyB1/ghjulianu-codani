@@ -117,12 +117,13 @@ http.createServer(async (req, res) => {
   const table = m[1];
 
   if (req.method === 'POST' && table === 'events') {
-    const body = await readBody(req);
-    attempts.push(body);
-    if (scenario.legacyEvents && body && 'category_id' in body) {
+    const raw = await readBody(req);
+    const rows = Array.isArray(raw) ? raw : [raw]; // logEvent inserts one object, logDownloads inserts an array
+    attempts.push(...rows);
+    if (scenario.legacyEvents && rows.some((r) => r && 'category_id' in r)) {
       return json(res, 400, { code: '42703', message: 'column "category_id" of relation "events" does not exist', details: null, hint: null });
     }
-    events.push(body);
+    events.push(...rows);
     return json(res, 201, []);
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 201, []);
