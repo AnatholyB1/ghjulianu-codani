@@ -8,3 +8,6 @@ Human actions deferred to go-live. Each item: what, who, status.
 - [ ] Client budget: 240 € announced for the month; the full scope (optional items included) likely exceeds it: invoice/plan with the client.
 
 - [ ] Phase 15: apply supabase/migrations/20261207000002_v12_pro_contacts.sql to production (creates pro_contacts, upsert_pro_contact, one-time backfill; idempotent). Until applied, contact capture logs a warning and the download flow is unaffected. Confirm RLS afterwards (anon/authenticated get permission denied).
+
+- Ordre de déploiement : appliquer les migrations (dont 20261207000002 qui contient la fonction RPC `count_pro_contacts_emails`/`count_pro_contact_emails`) AVANT le code de la phase 15. Le test RLS anon/authenticated sur la base réelle reste à faire après application.
+- RGPD (à valider par l'utilisateur) : un email saisi par un tiers dans le formulaire d'album privé est conservé 3 ans ; relecture juridique de la politique (Q1) à faire.
