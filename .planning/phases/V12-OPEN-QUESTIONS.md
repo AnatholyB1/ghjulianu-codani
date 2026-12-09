@@ -44,3 +44,10 @@ Pas de recommandation technique : décision commerciale. Le plan de vagues actue
 - 15-Q1 : une ligne par (email, album) ; la maquette affiche les deux compteurs (contacts uniques / lignes).
 - 15-Q2 : libellé « téléchargement » côté client (colonne « Dernier téléchargement »).
 - 15-Q3 : bouton pour inverser l'ordre de tri (plus ancien d'abord) ajouté.
+
+## Validation maquettes (utilisateur, 2026-12-09)
+- Maquettes 11-16 : validées.
+- Cube accueil : composition A « Éclat » par défaut (admin permet de changer).
+- Texte d'aide du sélecteur portfolio : permanent.
+- Apparition des photos au défilement : conservée.
+- Transition : nom de la catégorie d'arrivée affiché ; non rejouée sur le bouton Retour du navigateur.
