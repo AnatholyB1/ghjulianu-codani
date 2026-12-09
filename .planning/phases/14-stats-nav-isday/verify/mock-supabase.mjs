@@ -130,7 +130,11 @@ http.createServer(async (req, res) => {
 
   const rows = db[table];
   if (!rows) return json(res, 200, []);
-  const list = filter(rows, url.searchParams);
+  let list = filter(rows, url.searchParams);
+  // PostgREST embed used by the portfolio grid: select=sort_order,photo:portfolio_photos(*)
+  if (table === 'portfolio_photo_categories' && /photo:portfolio_photos/.test(url.searchParams.get('select') ?? '')) {
+    list = list.map((r) => ({ ...r, photo: { ...db.portfolio_photos.find((p) => p.id === r.photo_id), width: 800, height: 600, alt: null, created_at: '2026-01-01T00:00:00Z' } }));
+  }
   if (/pgrst\.object/.test(req.headers.accept ?? '')) {
     return list.length === 1 ? json(res, 200, list[0]) : json(res, 406, { code: 'PGRST116', details: `The result contains ${list.length} rows`, hint: null, message: 'Cannot coerce' });
   }
