@@ -29,3 +29,5 @@ User authorized: decide recommended options; escalate non-recommended questions 
 - Waiting: D2 design (12+16).
 - 2026-12-09 D2 design 12+16 merged (1cf4dda). Wave 0b COMPLETE. Gallery: .planning/DESIGN-GALLERY-v1.2.html (136 PNGs). WAITING USER VALIDATION of mockups (+ cube A/B/C choice, D2 open questions in 12/16-DESIGN-CRITIQUE.md).
 - 2026-12-09 mockups VALIDATED by user; wave 1 launched (build-11, build-15-ui). NEXT (after validation): wave 1 = build 11 (full) || build 15 UI (/admin/contacts, nav entry, CSV route, truthful private-album wording). Then wave 2 = 12 || 13 + audits 11/15. Wave 3 = 14 || 16. Builders: `git checkout -B phase/NN-... milestone/v1.2`, gate tsc+eslint+build, merge integration before reporting. Orchestrator context was ~65% at this point: resume in a fresh session reading this file.
+- 2026-12-09 phase 15 UI merged (730d0f4; tsc+eslint on touched files green, build green on branch). PRO-01..06 done in code; not proven vs real Supabase/admin login. Repo-wide eslint has 31 errors in other files (baseline NOT compared: check against dev). Audit of 15 pending (wave 2 audit lane).
+- build-11 still running (branch phase/11-categories).

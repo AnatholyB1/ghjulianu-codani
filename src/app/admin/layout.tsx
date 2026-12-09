@@ -12,6 +12,7 @@ const NAV = [
   { label: 'CATÉGORIES',  href: '/admin/categories' },
   { label: 'STATS',       href: '/admin/stats' },
   { label: 'NEWSLETTER',  href: '/admin/newsletter' },
+  { label: 'CONTACTS PROS', href: '/admin/contacts' },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
