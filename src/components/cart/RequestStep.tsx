@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { AlertCircle, Mail } from 'lucide-react';
-import { requestDownload, issueFormToken } from '@/app/telechargement/actions';
+import { requestDownload, issueFormToken, getCartPrivacy } from '@/app/telechargement/actions';
 import { useCart } from '@/contexts/CartContext';
 import { useLang } from '@/contexts/LanguageContext';
 import { REQUEST_COPY } from '@/lib/requestCopy';
@@ -45,6 +45,19 @@ export default function RequestStep({
   const [touched, setTouched] = useState(false);
   const [phase, setPhase] = useState<Phase>({ p: 'idle' });
   const [token, setToken] = useState<string | null>(null);
+  /** null = unknown (loading or lookup failed): neutral wording that is true either way */
+  const [anyPrivate, setAnyPrivate] = useState<boolean | null>(null);
+
+  const albumPhotoKey = items.filter((i) => i.source === 'album_photos').map((i) => i.photoId).join(',');
+  useEffect(() => {
+    let alive = true;
+    if (!albumPhotoKey) { setAnyPrivate(false); return; }
+    setAnyPrivate(null);
+    getCartPrivacy(albumPhotoKey.split(','))
+      .then((r) => { if (alive) setAnyPrivate(r ? r.anyPrivate : null); })
+      .catch(() => { if (alive) setAnyPrivate(null); });
+    return () => { alive = false; };
+  }, [albumPhotoKey]);
 
   const loading = phase.p === 'loading';
   const emailInvalid = (touched || phase.p === 'invalid') && !EMAIL_OK.test(email.trim());
@@ -229,7 +242,7 @@ export default function RequestStep({
         </label>
 
         <p className="rq-hint">
-          {items.some((i) => i.source === 'album_photos') ? c.privacyBeforeAlbum : c.privacyBefore}
+          {anyPrivate === false ? c.privacyBefore : anyPrivate === true ? c.privacyBeforePrivate : c.privacyBeforeAlbum}
           <Link href="/politique-de-confidentialite" onClick={onClose}>{c.privacyLink}</Link>
           {c.privacyAfter}
         </p>
