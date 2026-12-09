@@ -3,14 +3,17 @@ import { getAdminClient } from '@/lib/server/supabaseAdmin';
 import { hit, hashIdentifier } from '@/lib/server/rateLimit';
 import { countryOf, deviceClass, ipVisitorHash, logEvent } from '@/lib/server/events';
 import { isBotUserAgent } from '@/lib/server/bots';
+import { portfolioViewCategory } from '@/lib/server/trackCategory';
 
 /**
  * POST /api/track : anonymous audience measurement (KPI-03).
  *
  * The client is trusted for NOTHING but a photo identifier (uuid, or the image
- * URL it displays, resolved server-side to a row id). Device, country, visitor
- * hash, day/night, album and timestamp are all derived here. No cookie is set,
- * no IP / UA is stored. Well-formed input always answers 204 (bots,
+ * URL it displays, resolved server-side to a row id) and, for portfolio photos,
+ * the slug of the category page it was seen on (contract C2). The slug is only a
+ * hint: it is validated against the categories table AND against the photo's
+ * links before it is used (phase 14, D-02). Device, country, visitor hash, album,
+ * category and timestamp are all derived here. No cookie is set, no IP / UA is stored. Well-formed input always answers 204 (bots,
  * rate-limited, unknown photo and duplicates are silently dropped).
  */
 export const runtime = 'nodejs';
@@ -58,20 +61,20 @@ function cleanSrc(v: unknown): string | null {
 interface PhotoRow {
   id: string;
   album_id: string | null;
-  is_day: boolean | null;
+  /** true for a portfolio photo (no album): its category comes from the page it was seen on. */
+  portfolio: boolean;
 }
 
 async function resolvePhoto(photoId: string | null, src: string | null): Promise<PhotoRow | null> {
   const db = getAdminClient();
   for (const table of ['album_photos', 'portfolio_photos'] as const) {
-    const sel = table === 'album_photos' ? 'id, album_id, is_day' : 'id, is_day';
+    const sel = table === 'album_photos' ? 'id, album_id' : 'id';
     const base = db.from(table).select(sel).limit(1);
     const { data } = await (photoId ? base.eq('id', photoId) : base.eq('src', src as string)).maybeSingle<{
       id: string;
       album_id?: string | null;
-      is_day: boolean | null;
     }>();
-    if (data) return { id: data.id, album_id: data.album_id ?? null, is_day: data.is_day ?? null };
+    if (data) return { id: data.id, album_id: data.album_id ?? null, portfolio: table === 'portfolio_photos' };
   }
   return null;
 }
@@ -88,7 +91,7 @@ export async function POST(req: NextRequest) {
     return bad();
   }
   if (typeof body !== 'object' || body === null) return bad();
-  const { type, photo_id: rawId, src: rawSrc } = body as Record<string, unknown>;
+  const { type, photo_id: rawId, src: rawSrc, category: rawCategory } = body as Record<string, unknown>;
 
   if (typeof type !== 'string' || !ALLOWED_TYPES.has(type)) return bad();
   const photoId = typeof rawId === 'string' && UUID_RE.test(rawId) ? rawId : null;
@@ -113,7 +116,8 @@ export async function POST(req: NextRequest) {
       type: 'view',
       photo_id: photo.id,
       album_id: photo.album_id,
-      is_day: photo.is_day,
+      // album photo: logEvent derives albums.category_id; portfolio photo: validated page category (C2).
+      ...(photo.portfolio ? { category_id: await portfolioViewCategory(photo.id, rawCategory) } : {}),
       device: deviceClass(req),
       country: countryOf(req),
       visitor_hash: vh,

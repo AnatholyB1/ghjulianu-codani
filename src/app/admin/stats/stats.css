@@ -1,5 +1,5 @@
 /* Scoped copy of the validated design CSS (design/stats.css). Chrome/body rules dropped. */
-.st{--bg:#0a0a0a;--surface:#0e0e0e;--surface-2:#141414;--border:rgba(255,255,255,.07);--border-strong:rgba(255,255,255,.14);--text:#E8E4DC;--muted:#9a9a93;--accent:#c8a97e;--c-views:#3987e5;--c-downloads:#d95926;--c-aqua:#199e70;--c-day:#c98500;--c-night:#9085e9;--up:#5fc79a;--down:#ff8a80;--flat:#9a9a93;--focus:#E8E4DC;--font-display:var(--font-cormorant,'Cormorant Garamond',Georgia,serif);--font-sans:var(--font-space,'Space Grotesk','DM Sans',system-ui,sans-serif);--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--fs-body:14px;--fs-label:14px;--fs-small:14px;--fs-kpi:clamp(2rem,8vw,2.75rem);--fs-h1:clamp(1.75rem,6vw,2.25rem);--fs-h2:1.25rem;--tap:44px;color-scheme:dark;color:var(--text);font:400 var(--fs-body)/1.5 var(--font-sans)}
+.st{--bg:#0a0a0a;--surface:#0e0e0e;--surface-2:#141414;--border:rgba(255,255,255,.07);--border-strong:rgba(255,255,255,.14);--text:#E8E4DC;--muted:#9a9a93;--accent:#c8a97e;--c-views:#3987e5;--c-downloads:#d95926;--c-aqua:#199e70;--up:#5fc79a;--down:#ff8a80;--flat:#9a9a93;--focus:#E8E4DC;--font-display:var(--font-cormorant,'Cormorant Garamond',Georgia,serif);--font-sans:var(--font-space,'Space Grotesk','DM Sans',system-ui,sans-serif);--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--fs-body:14px;--fs-label:14px;--fs-small:14px;--fs-kpi:clamp(2rem,8vw,2.75rem);--fs-h1:clamp(1.75rem,6vw,2.25rem);--fs-h2:1.25rem;--tap:44px;color-scheme:dark;color:var(--text);font:400 var(--fs-body)/1.5 var(--font-sans)}
 .st *{box-sizing:border-box;margin:0}
 .st a{color:inherit}
 .st :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
@@ -139,3 +139,29 @@
 @media(forced-colors:active){.st .seg a[aria-current=true]{outline:2px solid CanvasText}
 .st .stack i{border:1px solid CanvasText}
 }
+/* Phase 14: panneau « Par catégorie » (STAT-01) */
+.st .cat-grid{display:grid;gap:var(--s4);margin-top:var(--s5)}
+@media(min-width:900px){.st .cat-grid{grid-template-columns:2fr 1fr}}
+.st .cat-grid>*{min-width:0}
+.st .catlist{list-style:none;padding:0;display:flex;flex-direction:column}
+.st .catrow{display:grid;grid-template-columns:1fr;gap:var(--s2);padding:var(--s3) 0;border-top:1px solid var(--border)}
+.st .catrow:first-child{border-top:0}
+@media(min-width:700px){.st .catrow{grid-template-columns:200px 1fr;align-items:center;gap:var(--s5)}}
+.st .catname{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px var(--s2);min-width:0}
+.st .catname b{font:italic 400 1.25rem/1.2 var(--font-display);letter-spacing:.03em;text-transform:uppercase;overflow-wrap:anywhere}
+.st .catname .share{color:var(--muted);font-variant-numeric:tabular-nums}
+.st .catname.is-none b,.st .catname.is-gone b{font-style:normal;font-family:var(--font-sans);font-size:var(--fs-body);text-transform:none;letter-spacing:0;font-weight:500;color:var(--text)}
+.st .catname .badge{margin-left:0}
+.st .bars{display:grid;gap:6px}
+.st .bar-line{display:grid;grid-template-columns:1fr 72px;align-items:center;gap:var(--s3)}
+.st .bar-track{height:14px;background:rgba(255,255,255,.05);border-radius:0 4px 4px 0;position:relative}
+.st .bar-track i{display:block;height:100%;min-width:2px;border-radius:0 4px 4px 0}
+.st .bar-line .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.st .bar-line .v small{display:none}
+.st .bar-line.is-zero .bar-track i{display:none}
+.st .bar-line.is-zero .v{color:var(--muted);font-weight:400}
+.st .legend.tight{margin-bottom:var(--s3)}
+.st .empty-note{display:flex;flex-direction:column;gap:var(--s3);padding:var(--s5) 0}
+.st .empty-note p{max-width:60ch}
+.st .legend-note{color:var(--muted);margin-top:var(--s3)}
+@media(forced-colors:active){.st .bar-track i{border:1px solid CanvasText}}
