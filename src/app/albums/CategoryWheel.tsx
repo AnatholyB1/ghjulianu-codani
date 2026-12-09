@@ -53,10 +53,10 @@ export default function CategoryWheel({ id, name, albums, active, eager, wheelRe
     return Math.max(0, end - vp.clientWidth);
   }, []);
 
-  const paint = useCallback(() => {
+  const paint = useCallback((knownMax?: number) => {
     const sec = sectionRef.current;
     if (!sec) return;
-    const max = maxScroll();
+    const max = knownMax ?? maxScroll();
     const reduced = reducedMotion();
     sec.style.setProperty('--x', `${-offset.current}px`);
     sec.style.setProperty('--p', reduced || max <= 0 ? '0' : String(-1 + 2 * (offset.current / max)));
@@ -68,14 +68,15 @@ export default function CategoryWheel({ id, name, albums, active, eager, wheelRe
   const tick = useCallback(() => {
     raf.current = 0;
     let running = false;
+    const max = maxScroll();   // layout reads (getComputedStyle/offsetWidth): once per frame, shared below
     if (!dragging.current) {
       if (target.current !== null) {
         const diff = target.current - offset.current;
         if (Math.abs(diff) < 0.5) { offset.current = target.current; target.current = null; }
         else { offset.current += diff * 0.18; running = true; }
       } else if (Math.abs(velocity.current) >= MIN_VELOCITY) {
-        offset.current = clamp(offset.current + velocity.current);
-        const atEdge = offset.current <= 0 || offset.current >= maxScroll();
+        offset.current = Math.min(Math.max(offset.current + velocity.current, 0), max);
+        const atEdge = offset.current <= 0 || offset.current >= max;
         velocity.current = atEdge ? 0 : velocity.current * FRICTION;
         running = true;
       } else {
@@ -85,9 +86,9 @@ export default function CategoryWheel({ id, name, albums, active, eager, wheelRe
     const vTarget = Math.min(1, Math.abs(velocity.current) / VELOCITY_FULL);
     vSmooth.current += (vTarget - vSmooth.current) * 0.15;
     if (vSmooth.current < 0.005 && vTarget === 0) vSmooth.current = 0; else running = true;
-    paint();
+    paint(max);
     if (running) raf.current = requestAnimationFrame(() => loop.current());
-  }, [clamp, maxScroll, paint]);
+  }, [maxScroll, paint]);
   useEffect(() => { loop.current = tick; }, [tick]);
 
   const kick = useCallback(() => { if (!raf.current) raf.current = requestAnimationFrame(() => loop.current()); }, []);

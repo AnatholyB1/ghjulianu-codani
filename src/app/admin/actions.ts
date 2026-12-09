@@ -186,8 +186,11 @@ async function resolveAlbumCategoryId(supabase: Awaited<ReturnType<typeof create
 export async function createAlbum(formData: FormData) {
   await requireAdmin();
   const supabase    = await createClient();
-  const title       = (formData.get('title') as string).trim();
-  const slug        = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  const title       = String(formData.get('title') ?? '').trim();
+  if (!title) throw new Error('Le titre est obligatoire.');
+  if (title.length > 200) throw new Error('Le titre est trop long (200 caractères maximum).');
+  // Accent-insensitive slug; falls back to album-<short id> when nothing usable remains (e.g. a title of symbols only).
+  const slug        = slugify(title) || `album-${randomBytes(4).toString('hex')}`;
   const year        = (formData.get('year') as string) || null;
   const location    = (formData.get('location') as string) || null;
   const category_id = await resolveAlbumCategoryId(supabase, formData.get('category_id'));
@@ -256,9 +259,16 @@ export async function deleteAlbum(id: string) {
  * Each album receives sort_order = n - index (so first item has highest sort_order,
  * matching the existing `ORDER BY sort_order DESC`).
  */
-export async function reorderAlbums(orderedIds: string[]) {
+export async function reorderAlbums(rawIds: string[]) {
   await requireAdmin();
   const supabase = await createClient();
+  if (!Array.isArray(rawIds) || rawIds.length === 0 || !rawIds.every(isUuid) || new Set(rawIds).size !== rawIds.length) {
+    throw new Error('Ordre invalide.');
+  }
+  const orderedIds = rawIds;
+  const { data: existing, error: readErr } = await supabase.from('albums').select('id').in('id', orderedIds);
+  if (readErr) throw new Error(readErr.message);
+  if ((existing ?? []).length !== orderedIds.length) throw new Error('Ordre invalide : album introuvable.');
   const n = orderedIds.length;
   const results = await Promise.all(
     orderedIds.map((id, idx) =>

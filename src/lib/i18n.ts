@@ -45,6 +45,8 @@ const translations = {
       seeAllAlbums:   'VOIR TOUS LES ALBUMS →',
       noEvents:       "Aucun événement pour l'instant.",
       dateLocale:     'fr-FR',
+      heroAlt:        "Photographie d'ouverture",
+      collageAlt:     ['Photographie de club', 'Ambiance de festival', 'Moment capturé', 'Soirée ONESH'],
     },
 
     // ── About ───────────────────────────────────────────────
@@ -200,7 +202,6 @@ const translations = {
       emptySub:   'De nouveaux albums arrivent bientôt. En attendant, le portfolio rassemble une sélection récente.',
       emptyCta:   'Voir le portfolio',
       private:    'Album privé',
-      dateLocale: 'fr-FR',
     },
     // ── Client page ────────────────────────────────────────────
     client: {
@@ -304,6 +305,8 @@ const translations = {
       seeAllAlbums:   'VIEW ALL ALBUMS →',
       noEvents:       'No events yet.',
       dateLocale:     'en-GB',
+      heroAlt:        'Opening photograph',
+      collageAlt:     ['Club photography', 'Festival atmosphere', 'Captured moment', 'ONESH party'],
     },
 
     about: {
@@ -454,7 +457,6 @@ const translations = {
       emptySub:   'New albums are on their way. In the meantime, the portfolio holds a recent selection.',
       emptyCta:   'View portfolio',
       private:    'Private album',
-      dateLocale: 'en-GB',
     },
 
     // ── Client page ──────────────────────────────────────────────────────────────────────────────────────

@@ -20,3 +20,6 @@ Human actions deferred to go-live. Each item: what, who, status.
   5. Seulement ensuite : `20261207000004_v12_drop_is_day.sql` (IRRÉVERSIBLE : archive `_archive_is_day_v11`, fusion des rollups, DROP de toutes les colonnes `is_day`). Sauvegarde de la base d'abord. Rollback commenté dans le fichier (valeurs archivées restaurables, répartition jour/nuit des événements perdue).
   6. `20261207000005` (16) est indépendante de cet ordre.
   Test des deux migrations sur Postgres jetable : `bash .planning/phases/14-stats-nav-isday/verify/test-migrations.sh` (nécessite initdb/psql, port 3109).
+
+- Poignée clavier admin albums : différée (pas de bibliothèque DnD ; décision phase 13). Alternative accessible actuelle : bouton « Trier par date ». À reprendre si une bibliothèque DnD est adoptée.
+- Phase 13 : vérifier `pg_policies` de `albums` en production (`albums_auth_all` remplacée par `albums_admin_all`, migration 20261107000006) ; unifier `is_portfolio_admin()` et `ADMIN_EMAILS`.
