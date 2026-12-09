@@ -14,8 +14,8 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const req = createRequire(path.join(process.env.PW_DIR ?? process.cwd(), 'package.json'));
 const { chromium } = req('playwright');
-const BASE = 'http://localhost:3108';
-const MOCK = 'http://127.0.0.1:3110';
+const BASE = `http://localhost:${process.env.APP_PORT ?? 3108}`;
+const MOCK = `http://127.0.0.1:${process.env.MOCK_PORT ?? 3110}`;
 const SHOTS = path.join(here, 'shots');
 fs.mkdirSync(SHOTS, { recursive: true });
 
@@ -98,7 +98,8 @@ async function topBar(browser) {
         const txt = await page.textContent('.nb-other');
         const attr = await page.getAttribute('.nb-other', 'lang');
         const al = await page.getAttribute('.nb-other', 'aria-label');
-        check(`B8b label ${w}px ${lang}`, lang === 'fr' ? txt === 'English' && attr === 'en' && al === 'Passer le site en anglais' : txt === 'Français' && attr === 'fr' && al === 'Switch the site to French', `${txt}/${attr}/${al}`);
+        // 14-REVIEW M4 (WCAG 2.5.3): no aria-label, the accessible name IS the visible text, read with its own language voice
+        check(`B8b label ${w}px ${lang}`, lang === 'fr' ? txt === 'English' && attr === 'en' && al === null : txt === 'Français' && attr === 'fr' && al === null, `${txt}/${attr}/${al}`);
       }
       if (w === 390 || w === 1440 || w === 1180 || w === 1179) await page.screenshot({ path: path.join(SHOTS, `nav-${lang}-${w}.png`) });
       await ctx.close();
@@ -184,6 +185,8 @@ async function topBarBehaviour(browser) {
     await page.waitForURL('**/tarifs');
     await sleep(600);
     check('NAV a route change closes the menu', !(await page.evaluate(() => document.querySelector('.nb-menu').classList.contains('is-open'))), '');
+    // 14-REVIEW low 7: closing through a link gives the focus back to the burger (not <body>)
+    check('NAV focus returns to the burger after a link closes the menu', await page.evaluate(() => document.activeElement === document.querySelector('.nb-burger')), await page.evaluate(() => document.activeElement.className || document.activeElement.tagName));
     // other-language button, closed menu
     await page.click('.nb-other');
     await sleep(300);
@@ -355,6 +358,24 @@ async function track() {
   await scenario({ legacyEvents: false });
 }
 
+// 14-REVIEW M1: the lightbox must live INSIDE [data-track-category] so a view first seen there carries the page category.
+async function lightboxScope(browser) {
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+  const { ctx, page, resp } = await open(browser, 1440, 900, '/portfolio/portraits');
+  await ctx.route('https://mock.test/**', (route) => route.fulfill({ status: 200, contentType: 'image/png', body: png }));
+  const tile = page.locator('.ph-grid button').first();
+  if (resp?.status() !== 200 || (await tile.count()) === 0) { check('LIGHTBOX scope: /portfolio/portraits renders a grid with the mock', false, `status ${resp?.status()}`); await ctx.close(); return; }
+  await tile.click();
+  await sleep(600);
+  const r = await page.evaluate(() => {
+    const box = document.querySelector('[data-track-category]');
+    const img = document.querySelector('[role="dialog"] img');
+    return { cat: box?.getAttribute('data-track-category'), grid: !!box?.querySelector('.ph-grid'), imgInside: !!(img && img.closest('[data-track-category]')), dlg: !!img };
+  });
+  check('LIGHTBOX scope: the open lightbox image sits inside [data-track-category=portraits]', r.cat === 'portraits' && r.grid && r.dlg && r.imgInside, JSON.stringify(r));
+  await ctx.close();
+}
+
 async function beacon(browser) {
   // The REAL ViewBeacon in a real browser: an <img> inside [data-track-category] is injected, the browser loads it (routed to a local PNG),
   // the beacon posts to the REAL /api/track which writes to the mock.
@@ -389,6 +410,7 @@ try {
   await stats(browser);
   await track();
   await beacon(browser);
+  await lightboxScope(browser);
 } finally {
   await browser.close();
 }

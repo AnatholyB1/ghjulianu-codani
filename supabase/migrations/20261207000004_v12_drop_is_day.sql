@@ -4,7 +4,10 @@
 --
 -- APPLY ONLY AFTER 20261207000003 is applied, the v1.2 app is deployed and the stats page
 -- was checked (see .planning/DEPLOY-CHECKLIST-v1.2.md). The v1.1 app writes events.is_day and
--- would fail its inserts afterwards (analytics only, never user-facing).
+-- would fail its inserts afterwards, AND the v1.1 admin (admin/actions.ts, albums/[id]/page.tsx) reads and
+-- writes albums.is_day: after this migration the app can NOT go back to v1.1 (point of no return for the app).
+-- A lock_timeout makes the DROP COLUMN give up instead of queueing behind a long query (kpi_dashboard) and
+-- freezing the whole site: if it fails with "canceling statement due to lock timeout", just re-run it.
 --
 --   1. archive is_day of albums / album_photos / portfolio_photos / photos (if it exists)
 --      into public._archive_is_day_v11 (RLS on, no policy, no grant to anon/authenticated)
@@ -16,16 +19,21 @@
 -- Idempotent: a second run archives nothing new, merges nothing, drops nothing.
 --
 -- ROLLBACK (restores the columns and the archived values; the day/night split of events and of
--- events_daily is NOT recoverable, those columns come back NULL):
---   ALTER TABLE public.albums           ADD COLUMN IF NOT EXISTS is_day boolean DEFAULT true;
---   ALTER TABLE public.album_photos     ADD COLUMN IF NOT EXISTS is_day boolean DEFAULT true;
---   ALTER TABLE public.portfolio_photos ADD COLUMN IF NOT EXISTS is_day boolean DEFAULT true;
---   ALTER TABLE public.photos           ADD COLUMN IF NOT EXISTS is_day boolean DEFAULT true;
+-- events_daily is NOT recoverable, those columns come back NULL). Columns are added WITHOUT a default so
+-- existing rows stay NULL ("visible both sides", the majority since 20240626000005); the archive only holds
+-- non-NULL values and restores exactly those; the default is set last, for new rows only:
+--   ALTER TABLE public.albums           ADD COLUMN IF NOT EXISTS is_day boolean;
+--   ALTER TABLE public.album_photos     ADD COLUMN IF NOT EXISTS is_day boolean;
+--   ALTER TABLE public.portfolio_photos ADD COLUMN IF NOT EXISTS is_day boolean;
+--   ALTER TABLE public.photos           ADD COLUMN IF NOT EXISTS is_day boolean;   -- only if the table exists
 --   ALTER TABLE public.events           ADD COLUMN IF NOT EXISTS is_day boolean;
 --   ALTER TABLE public.events_daily     ADD COLUMN IF NOT EXISTS is_day boolean;
 --   UPDATE public.albums a           SET is_day = x.is_day FROM public._archive_is_day_v11 x WHERE x.table_name = 'albums'           AND x.row_id = a.id;
 --   UPDATE public.album_photos a     SET is_day = x.is_day FROM public._archive_is_day_v11 x WHERE x.table_name = 'album_photos'     AND x.row_id = a.id;
 --   UPDATE public.portfolio_photos a SET is_day = x.is_day FROM public._archive_is_day_v11 x WHERE x.table_name = 'portfolio_photos' AND x.row_id = a.id;
+--   ALTER TABLE public.albums           ALTER COLUMN is_day SET DEFAULT true;
+--   ALTER TABLE public.album_photos     ALTER COLUMN is_day SET DEFAULT true;
+--   ALTER TABLE public.portfolio_photos ALTER COLUMN is_day SET DEFAULT true;
 --   ALTER TABLE public.events_daily DROP CONSTRAINT IF EXISTS events_daily_key;
 --   ALTER TABLE public.events_daily ADD CONSTRAINT events_daily_key
 --     UNIQUE NULLS NOT DISTINCT (day, type, album_id, photo_id, is_day, category_id, device);
@@ -50,6 +58,7 @@ BEGIN
 END $$;
 
 BEGIN;
+SET LOCAL lock_timeout = '5s';   -- DROP COLUMN needs ACCESS EXCLUSIVE: fail fast instead of blocking the site
 
 -- 1. Archive --------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS public._archive_is_day_v11 (

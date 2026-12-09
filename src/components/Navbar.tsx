@@ -128,7 +128,6 @@ export default function Navbar() {
             type="button"
             className="nb-other"
             lang={other}
-            aria-label={t.nav.switchToOther}
             onClick={() => choose(other)}
           >
             {otherLabel}
@@ -163,6 +162,7 @@ export default function Navbar() {
             href={link.href}
             className={`nb-m${link.href === '/mon-album' ? ' nb-cta' : ''}`}
             aria-current={isActive(link.href) ? 'page' : undefined}
+            onClick={() => { setOpenAt(null); burgerRef.current?.focus(); }}
             style={{ '--d': `${i * 0.06}s` } as CSSProperties}
           >
             {link.label}
