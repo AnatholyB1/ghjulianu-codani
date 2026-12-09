@@ -86,9 +86,12 @@ CREATE POLICY site_images_admin_write ON public.site_images
   USING (public.is_portfolio_admin()) WITH CHECK (public.is_portfolio_admin());
 
 -- 5. Storage bucket site-assets ----------------------------------------------
-INSERT INTO storage.buckets (id, name, public)
-VALUES ('site-assets', 'site-assets', true)
-ON CONFLICT (id) DO NOTHING;
+-- Server-side limits (phase 16 audit): 10 MB and image types only, whatever the browser sends.
+INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+VALUES ('site-assets', 'site-assets', true, 10485760, ARRAY['image/jpeg','image/png','image/webp','image/avif'])
+ON CONFLICT (id) DO UPDATE
+  SET file_size_limit = EXCLUDED.file_size_limit,
+      allowed_mime_types = EXCLUDED.allowed_mime_types;
 
 DROP POLICY IF EXISTS "public read site-assets" ON storage.objects;
 CREATE POLICY "public read site-assets" ON storage.objects

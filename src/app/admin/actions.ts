@@ -2,6 +2,7 @@
 
 import { createClient } from '@/utils/supabase/server';
 import { requireAdmin } from '@/lib/server/requireAdmin';
+import { isUploadBucket, uploadExtension } from '@/lib/uploadPolicy';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { randomBytes } from 'crypto';
@@ -528,8 +529,10 @@ export async function reorderCategoryPhotos(categoryId: string, orderedPhotoIds:
 
 export async function uploadFile(bucket: string, file: File): Promise<string> {
   await requireAdmin();
+  if (!isUploadBucket(bucket)) throw new Error('Bucket non autorisé');
+  const ext = uploadExtension(file?.type);
+  if (!ext) throw new Error('Format non pris en charge (JPEG, PNG, WebP ou AVIF)');
   const supabase = await createClient();
-  const ext      = file.name.split('.').pop();
   const path     = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
   // Each path is timestamp+random and never overwritten (upsert: false), so the
   // object is immutable — cache it for a year instead of Supabase's 1h default.
