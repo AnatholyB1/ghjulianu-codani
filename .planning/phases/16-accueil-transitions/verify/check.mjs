@@ -193,9 +193,21 @@ const openSelector = async (page) => { await page.click('#cs-btn'); await page.w
 const gotoPortfolio = async (page, path = '/portfolio') => { await page.goto(BASE + path); await settle(page, 600); await page.evaluate(RECORDER); };
 const rec = (page) => page.evaluate(() => window.__rec);
 
+// The portfolio layout now caches the transition config (tag revalidated by the admin actions): flipping the mock state
+// is invisible until the cache is expired, so flush it the way production does, through a real admin save.
+async function bust() {
+  const { ctx, page } = await mk('d', { admin: true });
+  setState();
+  await page.goto(BASE + '/admin/accueil'); await settle(page, 400);
+  await page.locator('#acc-sw').click();
+  await page.locator('.savebar .btn.go').click();
+  await page.waitForFunction(() => document.querySelector('.savebar p')?.textContent?.includes('Aucune modification'), null, { timeout: 10000 }).catch(() => {});
+  await ctx.close();
+}
+
 async function transitionSuite() {
   console.log('\n# TRANSITION');
-  setState();
+  await bust(); setState();
   const runs = [];
   const targets = ['/portfolio/djs', '/portfolio/corporate', '/portfolio/portraits', '/portfolio/djs', '/portfolio/corporate'];
   let sample = null;
@@ -272,7 +284,7 @@ async function transitionSuite() {
   }
 
   // admin choices: chosen photos first (in order), completed automatically; cyclic repetition for 2 photos
-  setState({ chosen: { [CAT.djs]: [photoId(2, 5), photoId(2, 1)] } });
+  await bust(); setState({ chosen: { [CAT.djs]: [photoId(2, 5), photoId(2, 1)] } });
   {
     const { ctx, page } = await mk('d');
     await gotoPortfolio(page); await openSelector(page);
@@ -290,7 +302,7 @@ async function transitionSuite() {
   }
 
   // P16-A05 reduced motion, P16-A06 switch off, tables missing, no JS, A08 images not ready, A07 guard
-  setState();
+  await bust(); setState();
   {
     const { ctx, page } = await mk('d', { ctx: { reducedMotion: 'reduce' } });
     await gotoPortfolio(page); await openSelector(page);
@@ -300,7 +312,7 @@ async function transitionSuite() {
     await ctx.close();
   }
   for (const [label, st, id] of [['P16-A06 switch off in the admin', { settings: { category_transition_enabled: false, collage_layout: 'a' } }, 'P16-A06'], ['site_settings missing (migration not applied)', { mode: 'missing' }, 'fail-soft'], ['database error on the settings read path', { settings: null }, 'fail-soft row absent']]) {
-    setState(st);
+    await bust(); setState(st);
     const { ctx, page } = await mk('d');
     await gotoPortfolio(page); const hasSel = await page.$('#cs-btn');
     let ok = false; let detail = 'no selector';
@@ -308,7 +320,7 @@ async function transitionSuite() {
     note(`${label}: 0 overlay, plain navigation works`, ok, detail);
     await ctx.close();
   }
-  setState();
+  await bust(); setState();
   {
     const { ctx, page } = await mk('d', { ctx: { javaScriptEnabled: false } });
     const res = await page.goto(BASE + '/portfolio'); await page.waitForTimeout(500);
@@ -328,7 +340,7 @@ async function transitionSuite() {
     note('P16-A08 images not decoded within 400 ms: navigation without overlay', (await page.evaluate(() => window.__starts)) === 0 && !!nav && nav.t < 1200, nav ? `navigated at ${nav.t.toFixed(0)} ms` : 'no navigation');
     await ctx.close();
   }
-  setState({ slowCategoryMs: 3000 });
+  await bust(); setState({ slowCategoryMs: 3000 });
   {
     const { ctx, page } = await mk('d');
     await gotoPortfolio(page); await openSelector(page);
@@ -337,7 +349,7 @@ async function transitionSuite() {
     note('P16-A07 guard: route slowed to 3 s, overlay removed at 1800 ms +-100', !!gone && gone.t >= 1650 && gone.t <= 1900, gone ? `${gone.t.toFixed(0)} ms (route arrived at ${nav ? nav.t.toFixed(0) : '?'} ms)` : 'never removed');
     await ctx.close();
   }
-  setState();
+  await bust(); setState();
 }
 
 // ───────────────────────────── ADMIN ─────────────────────────────
@@ -455,6 +467,9 @@ async function adminSuite() {
     note('migration missing: slot C4 explains it instead of failing', (await page.locator('#transition').innerText()).includes('pas disponible'), '');
     await page.goto(`${BASE}/admin/accueil`); await settle(page, 600);
     note('migration missing: /admin/accueil shows the warning, defaults, no crash', (await page.locator('.callout.warn').count()) === 1 && (await page.$$('.acc .slot')).length === 8, '');
+    // M1 (audit): a failed read must never be saved over the real settings.
+    await page.locator('#acc-sw').click();
+    note('M1 settings unreadable: Enregistrer stays disabled even after a change, with an explicit FR/EN message', (await page.locator('.savebar .btn.go').isDisabled()) && (await page.locator('.savebar').innerText()).includes('Saving disabled') && (await page.locator('.callout.warn').innerText()).includes('Reload'), '');
     setState({ authed: false });
     const ctx2 = await browser.newContext(VIEWS.d); const p2 = await ctx2.newPage();
     await p2.goto(BASE + '/admin/accueil'); note('not signed in: /admin/accueil redirects to the login', p2.url().includes('/admin/login'), p2.url());
@@ -464,7 +479,17 @@ async function adminSuite() {
   setState();
 }
 
+// M4 (audit): upload policy (bucket whitelist, extension derived from the validated MIME type, never from the file name).
+async function uploadPolicySuite() {
+  const m = await import(new URL('../../../../src/lib/uploadPolicy.ts', import.meta.url).href);
+  note('M4 uploadFile policy: known buckets accepted', ['album-covers', 'album-backgrounds', 'album-photos', 'portfolio-photos', 'site-assets'].every(m.isUploadBucket), '');
+  note('M4 uploadFile policy: unknown / odd buckets refused', ['', 'documents', 'site-assets/../x', '../album-photos', 'ALBUM-PHOTOS', undefined, 42, null].every((b) => !m.isUploadBucket(b)), '');
+  note('M4 uploadFile policy: extension from the MIME type only', m.uploadExtension('image/jpeg') === 'jpg' && m.uploadExtension('image/png') === 'png' && m.uploadExtension('image/webp') === 'webp' && m.uploadExtension('image/avif') === 'avif', '');
+  note('M4 uploadFile policy: other MIME types refused (svg, html, gif, empty, prototype keys)', ['image/svg+xml', 'text/html', 'application/octet-stream', 'image/gif', '', 'constructor', '__proto__', undefined].every((t) => m.uploadExtension(t) === null), '');
+}
+
 try {
+  if (suite === 'policy' || suite === 'all') await uploadPolicySuite();
   if (suite === 'home' || suite === 'all') await homeSuite();
   if (suite === 'transition' || suite === 'all') await transitionSuite();
   if (suite === 'admin' || suite === 'all') await adminSuite();

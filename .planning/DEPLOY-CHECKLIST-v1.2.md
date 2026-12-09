@@ -23,3 +23,10 @@ Human actions deferred to go-live. Each item: what, who, status.
 
 - Poignée clavier admin albums : différée (pas de bibliothèque DnD ; décision phase 13). Alternative accessible actuelle : bouton « Trier par date ». À reprendre si une bibliothèque DnD est adoptée.
 - Phase 13 : vérifier `pg_policies` de `albums` en production (`albums_auth_all` remplacée par `albums_admin_all`, migration 20261107000006) ; unifier `is_portfolio_admin()` et `ADMIN_EMAILS`.
+
+- Phase 16 (accueil et transitions), migration `20261207000008_v12_site_settings.sql` (NON appliquée) :
+  - QUESTION CLIENT À POSER : la transition entre catégories doit-elle être active dès le déploiement ? La colonne `category_transition_enabled` vaut `true` par défaut (décision D-01 conservée) : appliquer la migration l'allume pour les visiteurs sans action de l'admin. Si la réponse est non, changer le défaut de la colonne et la ligne insérée à `false` AVANT d'appliquer, ou la couper dans `/admin/accueil` juste après.
+  - Un réglage illisible (base indisponible, migration absente) coupe la transition (navigation simple) : comportement voulu, conservé.
+  - Le bucket `site-assets` est créé avec `file_size_limit` 10 Mo et types jpeg/png/webp/avif (`ON CONFLICT DO UPDATE`, donc aussi si le bucket existe déjà).
+  - L'accueil est désormais en ISR (`revalidate = 3600`) : l'enregistrement admin le rafraîchit immédiatement. Si la migration est appliquée APRÈS le build, l'accueil garde les images d'origine jusqu'au prochain enregistrement admin ou jusqu'à 1 h ; tant que la lecture échoue, la page précédente est servie (erreur journalisée à la régénération).
+  - Limites connues, non corrigées : un seul texte alternatif par image (FR et EN identiques) ; l'enregistrement admin de l'accueil n'est pas atomique (réglages, images, suppressions en séquence) ; Retour du navigateur pressé dans les 580 premières ms de la transition rejoue la catégorie quittée ; `is_portfolio_admin()` (migration 20261107000006) code deux e-mails en dur alors que l'app lit `ADMIN_EMAILS` (hérité, à unifier).
