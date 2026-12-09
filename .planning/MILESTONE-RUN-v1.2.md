@@ -24,3 +24,6 @@ User authorized: decide recommended options; escalate non-recommended questions 
 - 2026-12-07 discuss 11-16 merged (345291d); user answers recorded (bce5ba0): RGPD legitimate interest 3 years, cube = 3 proposals, phase 16 built now.
 - 2026-12-07 PAUSED by user. Stopped before any commit: design D1/D2/D3 (branches design/v12-d1-admin, d2-portfolio, d3-albums-nav at 345291d) and build-15-backend (phase/15-backend at bce5ba0). Possible uncommitted WIP in their agent worktrees: ignore it and restart from the integration branch.
 - RESUME: relaunch the 3 design agents + build-15-backend with the same briefs, then mockup gallery -> user validation -> waves 1-3.
+- 2026-12-09 resumed after network cut. Merged: D3 design 13+14 (cf854c0), D1 design 11+15 (059b1ed), phase 15 backend (624d619, tsc green; build+6/6 script green on branch). Decisions 13/14 and 11/15 recorded in V12-OPEN-QUESTIONS.md.
+- OPEN ITEM (phase 15 UI wave): private-album wording in the download form also shows for public-album requests (client does not know privacy) — make the copy truthful (pass is_private to the form or neutral wording). Also: /admin/contacts page, NAV entry, CSV download route still to build after mockup validation.
+- Waiting: D2 design (12+16).
