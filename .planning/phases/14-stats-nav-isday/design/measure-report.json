@@ -1,0 +1,290 @@
+[
+ {
+  "page": "nav-en.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 980,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 64,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 374,
+   "vw": 390
+  }
+ },
+ {
+  "page": "nav-focus.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 980,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 64,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 374,
+   "vw": 390
+  }
+ },
+ {
+  "page": "nav-fr.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 980,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 64,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 374,
+   "vw": 390
+  }
+ },
+ {
+  "page": "nav-menu-open-en.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 980,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 64,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 374,
+   "vw": 390
+  }
+ },
+ {
+  "page": "nav-menu-open.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 980,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 64,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 374,
+   "vw": 390
+  }
+ },
+ {
+  "page": "nav-scrolled.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 980,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 64,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 374,
+   "vw": 390
+  }
+ },
+ {
+  "page": "stats-categories-empty.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 1059,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 52,
+   "overflow": 313,
+   "overlap": false,
+   "rightEdge": null,
+   "vw": 390
+  }
+ },
+ {
+  "page": "stats-categories-tables.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 1992,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 52,
+   "overflow": 313,
+   "overlap": false,
+   "rightEdge": null,
+   "vw": 390
+  }
+ },
+ {
+  "page": "stats-categories.html",
+  "vp": "mobile",
+  "overflowX": 0,
+  "docH": 1687,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 52,
+   "overflow": 313,
+   "overlap": false,
+   "rightEdge": null,
+   "vw": 390
+  }
+ },
+ {
+  "page": "nav-en.html",
+  "vp": "desktop",
+  "overflowX": 0,
+  "docH": 988,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 88,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1400,
+   "vw": 1440
+  }
+ },
+ {
+  "page": "nav-focus.html",
+  "vp": "desktop",
+  "overflowX": 0,
+  "docH": 988,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 88,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1400,
+   "vw": 1440
+  }
+ },
+ {
+  "page": "nav-fr.html",
+  "vp": "desktop",
+  "overflowX": 0,
+  "docH": 988,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 88,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1400,
+   "vw": 1440
+  }
+ },
+ {
+  "page": "nav-menu-open-en.html",
+  "vp": "desktop",
+  "overflowX": 0,
+  "docH": 988,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 88,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1400,
+   "vw": 1440
+  }
+ },
+ {
+  "page": "nav-menu-open.html",
+  "vp": "desktop",
+  "overflowX": 0,
+  "docH": 988,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 88,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1400,
+   "vw": 1440
+  }
+ },
+ {
+  "page": "nav-scrolled.html",
+  "vp": "desktop",
+  "overflowX": 0,
+  "docH": 988,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 88,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": 1400,
+   "vw": 1440
+  }
+ },
+ {
+  "page": "stats-categories-empty.html",
+  "vp": "desktop",
+  "overflowX": 0,
+  "docH": 900,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 44,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": null,
+   "vw": 1440
+  }
+ },
+ {
+  "page": "stats-categories-tables.html",
+  "vp": "desktop",
+  "overflowX": 0,
+  "docH": 1299,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 44,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": null,
+   "vw": 1440
+  }
+ },
+ {
+  "page": "stats-categories.html",
+  "vp": "desktop",
+  "overflowX": 0,
+  "docH": 994,
+  "smallText": [],
+  "smallTap": [],
+  "lowContrast": [],
+  "navFit": {
+   "h": 44,
+   "overflow": 0,
+   "overlap": false,
+   "rightEdge": null,
+   "vw": 1440
+  }
+ }
+]

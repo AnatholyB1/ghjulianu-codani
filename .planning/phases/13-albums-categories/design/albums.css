@@ -3,7 +3,7 @@
 .albums{padding-top:var(--navbar-h);--gutter:clamp(24px,3vw,48px);--head-h:56px;--foot-h:20px}
 .wheel{--wheel-h:clamp(260px,42vh,420px);--track-h:calc(var(--wheel-h) - var(--head-h) - var(--foot-h));
   position:relative;height:var(--wheel-h);border-bottom:1px solid var(--border);overflow:hidden;--zoom:1;--p:0;--v:0;user-select:none;-webkit-user-select:none}
-@media(min-width:1101px){.albums{--wheel-h-d:clamp(300px,calc((100vh - var(--navbar-h)) / 2),520px)}.wheel{--wheel-h:var(--wheel-h-d)}}
+@media(min-width:1180px){.albums{--wheel-h-d:clamp(300px,calc((100vh - var(--navbar-h)) / 2),520px)}.wheel{--wheel-h:var(--wheel-h-d)}}
 .wheel-head{height:var(--head-h);display:flex;align-items:baseline;gap:var(--s4);padding:var(--s3) var(--gutter) 0}
 .wheel-head h2{font:italic 400 clamp(1.4rem,3vw,2.4rem)/1 var(--font-display);text-transform:uppercase;letter-spacing:.04em;color:var(--text)}
 .wheel-head .count{font-size:.875rem;letter-spacing:.08em;color:var(--muted-aa)}
@@ -52,3 +52,5 @@
 .tag{font-size:.875rem;letter-spacing:.06em;border:1px solid var(--border-strong);padding:2px 10px;color:var(--text)}
 .tag.bad{border-color:var(--danger);color:var(--danger)}
 .tag.good{border-color:var(--ok);color:var(--ok)}
+/* reference marker so the image shift is readable in the effect strip */
+.frame .vp::after{content:"";position:absolute;top:0;bottom:0;left:52px;border-left:1px dashed var(--accent);pointer-events:none}

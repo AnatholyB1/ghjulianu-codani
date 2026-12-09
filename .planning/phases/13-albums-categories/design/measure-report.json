@@ -139,7 +139,7 @@
   "page": "albums-effect.html",
   "vp": "mobile",
   "overflowX": 0,
-  "docH": 3376,
+  "docH": 4818,
   "smallText": [],
   "smallTap": [],
   "lowContrast": [],
@@ -147,8 +147,8 @@
    "h": 64,
    "overflow": 0,
    "overlap": false,
-   "rightEdge": 488,
-   "vw": 504
+   "rightEdge": 374,
+   "vw": 390
   }
  },
  {
@@ -322,8 +322,8 @@
  {
   "page": "albums-effect.html",
   "vp": "desktop",
-  "overflowX": 152,
-  "docH": 1482,
+  "overflowX": 0,
+  "docH": 1987,
   "smallText": [],
   "smallTap": [],
   "lowContrast": [],

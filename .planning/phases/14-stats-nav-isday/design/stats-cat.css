@@ -1,0 +1,26 @@
+/* Phase 14 "Par catégorie" panel (STAT-01, D-04). Extends phase 10 stats.css (same tokens, same dataviz palette). */
+.cat-grid{display:grid;gap:var(--s4);margin-top:var(--s5)}
+@media(min-width:900px){.cat-grid{grid-template-columns:2fr 1fr}}
+.cat-grid>*{min-width:0}
+.catlist{list-style:none;padding:0;display:flex;flex-direction:column}
+.catrow{display:grid;grid-template-columns:1fr;gap:var(--s2);padding:var(--s3) 0;border-top:1px solid var(--border)}
+.catrow:first-child{border-top:0}
+@media(min-width:700px){.catrow{grid-template-columns:200px 1fr;align-items:center;gap:var(--s5)}}
+.catname{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px var(--s2);min-width:0}
+.catname b{font:italic 400 1.25rem/1.2 var(--font-display);letter-spacing:.03em;text-transform:uppercase;overflow-wrap:anywhere}
+.catname .share{color:var(--muted);font-variant-numeric:tabular-nums}
+.catname.is-none b,.catname.is-gone b{font-style:normal;font-family:var(--font-sans);font-size:var(--fs-body);text-transform:none;letter-spacing:0;font-weight:500;color:var(--text)}
+.catname .badge{margin-left:0}
+.bars{display:grid;gap:6px}
+.bar-line{display:grid;grid-template-columns:1fr 72px;align-items:center;gap:var(--s3)}
+.bar-track{height:14px;background:rgba(255,255,255,.05);border-radius:0 4px 4px 0;position:relative}
+.bar-track i{display:block;height:100%;min-width:2px;border-radius:0 4px 4px 0}
+.bar-line .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.bar-line .v small{display:none}
+.bar-line.is-zero .bar-track i{display:none}
+.bar-line.is-zero .v{color:var(--muted);font-weight:400}
+.legend.tight{margin-bottom:var(--s3)}
+.empty-note{display:flex;flex-direction:column;gap:var(--s3);padding:var(--s5) 0}
+.empty-note p{max-width:60ch}
+.legend-note{color:var(--muted);margin-top:var(--s3)}
+@media(forced-colors:active){.bar-track i{border:1px solid CanvasText}}

@@ -1,0 +1,7 @@
+/* demo page body for the nav prototypes only (not part of the contract) */
+.hero{position:relative;height:100vh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:brightness(.8)}
+.hero-in{position:relative;padding:var(--s7) var(--s5)}
+.hero-k{font-size:.875rem;letter-spacing:.2em;color:var(--text)}
+.hero h1{font:italic 300 clamp(2.5rem,8vw,5rem)/1.05 var(--font-display)}
+.below{padding:var(--s6) var(--s5);color:var(--muted-aa)}

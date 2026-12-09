@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
 const DIR = process.argv[2], RE = new RegExp(process.argv[3] || '.*'), NAME = process.argv[4] || 'measure-report.json';
 const pages = readdirSync(DIR).filter((f) => f.endsWith('.html') && RE.test(f) && f !== 'gallery.html');
 const shots = join(DIR, 'shots'); mkdirSync(shots, { recursive: true });
-const VPS = [['mobile', { width: 390, height: 844 }, 2], ['desktop', { width: 1440, height: 900 }, 1], ...(process.env.EXTRA ? [['w1024', { width: 1024, height: 768 }, 1], ['w1101', { width: 1101, height: 800 }, 1], ['w1280', { width: 1280, height: 800 }, 1], ['w360', { width: 360, height: 740 }, 1], ['w320', { width: 320, height: 640 }, 1]] : [])];
+const VPS = [['mobile', { width: 390, height: 844 }, 2], ['desktop', { width: 1440, height: 900 }, 1], ...(process.env.EXTRA ? [['w1024', { width: 1024, height: 768 }, 1], ['w1180', { width: 1180, height: 800 }, 1], ['w1181', { width: 1181, height: 800 }, 1], ['w1280', { width: 1280, height: 800 }, 1], ['w360', { width: 360, height: 740 }, 1], ['w320', { width: 320, height: 640 }, 1]] : [])];
 const SHOOT = new Set(['mobile', 'desktop']);
 const browser = await chromium.launch({ channel: 'chrome' });
 const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };

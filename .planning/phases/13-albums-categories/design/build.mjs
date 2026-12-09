@@ -25,7 +25,7 @@ function wheel({ id, name, n, offset = 0, p = -1, v = 0, x = 0, active = false, 
 <div class="wheel-head"><h2 id="${id}">${name}</h2><p class="count">${t.count(n)}</p></div>
 <div class="viewport" role="region" aria-label="${t.region(name)}" aria-describedby="${id}-h"><span id="${id}-h" class="sr-only">${t.help}</span>
 <ul class="track" style="--x:${x}px">${cards}</ul></div>
-<div class="foot" aria-hidden="true"><i></i></div></section>`;
+${n > 3 ? '<div class="foot" aria-hidden="true"><i></i></div>' : '<div class="foot"></div>'}</section>`;
 }
 const sample = (lang) => `<p class="sample"><strong>${T[lang].sample}</strong>${T[lang].sampleTxt}</p>`;
 const albumsPage = ({ title, lang = 'fr', wheels, nav = {}, extra = '' }) => page({
@@ -56,24 +56,26 @@ w('albums-empty-en.html', empty('en'));
 
 // ---- effect strip: 3 frames, before (v1.1, from code) and after (v1.2)
 const frame = (src, i, kind, t) => {
-  const slide = [0, -60, -120][i];
-  const img = (s, k) => k === 'before'
+  const slide = 0;
+  const img = (s, k) => k === 'optB' ? `transform:translateX(${((1 - 2 * t) * 25).toFixed(1)}%) scale(1.5)` : k === 'before'
     ? `transform:translateX(${(t * -25).toFixed(1)}%)`
     : `transform:translateX(${((1 - 2 * t) * 15).toFixed(1)}%) scale(${(1.3 + (i === 1 ? 0.08 : 0)).toFixed(2)})`;
   const cards = [0, 1, 2].map((c) => `<div class="c"><img src="${PH[(c + 1) % PH.length]}" alt="" style="${img(0, kind)}"></div>`).join('');
   const lbl = ['Début de piste (0 %)', 'Milieu (50 %)', 'Fin de piste (100 %)'][i];
-  const cap = kind === 'before' ? [`image décalée de 0 %`, `décalée de ${(t * 25).toFixed(1)} % vers la gauche, sans zoom`, `décalée de 25 %, bande vide visible à droite`][i]
+  const cap = kind === 'optB' ? ['zoom 1,50, décalée de +25 %', 'zoom 1,50, centrée', 'zoom 1,50, décalée de −25 %'][i] : kind === 'before' ? [`image décalée de 0 %`, `décalée de ${(t * 25).toFixed(1)} % vers la gauche, sans zoom`, `décalée de 25 %, bande vide visible à droite`][i]
     : [`zoom 1,30, image décalée de +15 % (bord gauche)`, `zoom 1,38 en mouvement, centrée`, `zoom 1,30, décalée de −15 % (bord droit)`][i];
   return `<figure class="frame"><div class="vp" style="padding-left:${12 + slide}px">${cards}</div><figcaption><b>${lbl}</b>${cap}</figcaption></figure>`;
 };
 const row = (kind) => `<div class="frames">${[0, 0.5, 1].map((t, i) => frame(PH[1], i, kind, t)).join('')}</div>`;
 w('albums-effect.html', page({ title: 'Effet de défilement, avant / après', css: ['albums.css'], body: `${siteNav({ active: '/albums' })}
 <main class="doc" style="padding-top:calc(var(--navbar-h) + var(--s5))"><p class="eyebrow">ALB-03 · décision D-05</p><h1>Effet de défilement : avant et après</h1>
-<p>Trois instants du même glisser (début, milieu, fin de piste), même photo dans les trois cartes. Seul le comportement de l’image dans sa carte change ; la carte, elle, glisse à l’identique.</p>
+<p>Trois instants du même glisser (début, milieu, fin de piste), même photo dans les trois cartes. Seul le comportement de l’image dans sa carte change ; les cartes sont volontairement immobiles pour isoler le mouvement de l’image ; le trait pointillé est un repère fixe.</p>
 <h2>Avant (v1.1, reconstruit depuis <code>AlbumsDragTrack.tsx:100-131</code>, non capturé)</h2>
 <div class="tagrow"><span class="tag bad">pas de zoom</span><span class="tag bad">image translatée de 0 à −25 % de sa propre largeur</span><span class="tag bad">laisse une bande vide en bord de carte</span></div>${row('before')}
-<h2>Après (v1.2, D-05)</h2>
+<h2>Après (v1.2, D-05 : zoom 1,30, ±15 %)</h2>
 <div class="tagrow"><span class="tag good">zoom de base 1,30</span><span class="tag good">parallaxe ±15 % (marge exacte du zoom : jamais de bande vide)</span><span class="tag good">+0,08 de zoom en mouvement</span><span class="tag good">inertie 0,88</span></div>${row('after')}
+<h2>Option B (zoom 1,50, ±25 %) : à trancher, voir la question 1 de la critique</h2>
+<div class="tagrow"><span class="tag">recadrage plus serré</span><span class="tag">déplacement de 50 % de la largeur de carte (≈ 80 px)</span></div>${row('optB')}
 <p style="margin-top:var(--s5)"><b>Lecture.</b> Le déplacement de l’image dans la carte passe de 0 px au repos à une amplitude totale de 30 % de la largeur de carte (≈ 48 px sur une carte de 160 px) entre le début et la fin de la piste, avec un cadrage déjà resserré par le zoom. Reduced motion : zoom fixe 1,30, parallaxe et zoom animé coupés.</p>
 <p>Décision ouverte : une amplitude plus forte demande un zoom de base plus grand (zoom 1,5 donne ±25 %). Voir NN-DESIGN-CRITIQUE.</p></main>` }));
 

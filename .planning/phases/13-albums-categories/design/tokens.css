@@ -9,7 +9,7 @@
   --navbar-scrolled-bg:rgba(8,8,8,0.92);
   --navbar-h:64px;                       /* mobile, unchanged */
   /* NEW */
-  --navbar-h-desktop:88px;               /* phase 14 D-08: --navbar-h at >= 1101px (see 14 contract 5.1) */
+  --navbar-h-desktop:88px;               /* phase 14 D-08: --navbar-h at >= 1180px (see 14 contract 5.1) */
   --muted-aa:#9b9b94;                    /* --muted (#7a7a74) is ~4.2:1 on --bg: use this for text < 18px */
   --border-strong:rgba(255,255,255,0.18);
   --on-accent:#080808;
@@ -23,7 +23,7 @@
   --dur-1:150ms; --dur-2:250ms; --dur-hover:400ms;
   --tap:44px;
 }
-@media (min-width:1101px){:root{--navbar-h:var(--navbar-h-desktop)}}
+@media (min-width:1180px){:root{--navbar-h:var(--navbar-h-desktop)}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
 body{background:var(--bg);color:var(--text);font:400 16px/1.5 var(--font-ui);-webkit-font-smoothing:antialiased;overflow-x:hidden}
