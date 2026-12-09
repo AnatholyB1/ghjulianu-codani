@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// OBSOLETE since v1.2 phase 14: this v1.1-era script reads/writes is_day (dropped by 20261207000004). It only
+// validates the v1.1 SQL baseline (migrations 20261107*). For v1.2 use .planning/phases/14-stats-nav-isday/verify/.
 /**
  * Phase 10 e2e: view tracking (KPI-03), purge route (KPI-07), dashboard states (KPI-01..06).
  *

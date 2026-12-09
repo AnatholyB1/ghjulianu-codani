@@ -1,3 +1,7 @@
+-- NOTE v1.2: this file is the v1.1 BASELINE. It still declares is_day (and events_daily with is_day):
+-- migrations 20261207000003/000004 expect it and 000004 drops it. Do not 'fix' it by hand; it is the
+-- starting point of verify/test-migrations.sh. Known pre-existing typo: photos.created_at 'DEFAULT NOW'
+-- (no parentheses, ~line 36) is patched in a temp copy by that test, untouched here.
 -- ============================================================
 -- Ghjulianu Codani — Schéma Supabase
 -- À exécuter dans l'éditeur SQL de ton projet Supabase
