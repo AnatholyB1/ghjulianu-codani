@@ -3,14 +3,16 @@ import { createClient }             from '@/utils/supabase/server';
 import { createCategory, updateCategory, deleteCategory } from '../actions';
 import type { Category }            from '@/lib/db.types';
 import ConfirmButton                from '../_components/ConfirmButton';
+import Link                         from 'next/link';
+import { sortCategories }           from '@/lib/categories';
 
 export default async function CategoriesPage() {
   await requireAdminPage('/admin/categories');
   const supabase = await createClient();
   const { data: categories } = await supabase
     .from('categories')
-    .select('*')
-    .order('name');
+    .select('*');
+  const sorted = sortCategories((categories ?? []) as Category[]);
 
   return (
     <>
@@ -19,6 +21,7 @@ export default async function CategoriesPage() {
           <p style={subLabel}>CATÉGORIES</p>
           <h1 style={pageTitle}>Gérer les catégories</h1>
         </div>
+        <Link href="/admin/portfolio" style={{ fontSize: '0.7rem', letterSpacing: '0.1em', color: '#c8a97e' }}>PORTFOLIO PAR CATÉGORIE →</Link>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', alignItems: 'start' }}>
@@ -36,12 +39,12 @@ export default async function CategoriesPage() {
 
         {/* List */}
         <div style={card}>
-          <p style={cardTitle}>LISTE ({categories?.length ?? 0})</p>
+          <p style={cardTitle}>LISTE ({sorted.length})</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1px' }}>
-            {categories?.map((cat: Category) => (
+            {sorted.map((cat: Category) => (
               <CategoryRow key={cat.id} cat={cat} />
             ))}
-            {(!categories || categories.length === 0) && (
+            {sorted.length === 0 && (
               <p style={{ fontSize: '0.75rem', color: '#7a7a74', padding: '1rem 0' }}>Aucune catégorie.</p>
             )}
           </div>
@@ -62,13 +65,17 @@ function CategoryRow({ cat }: { cat: Category }) {
         <button type="submit" style={{ ...btnSmall, borderColor: 'rgba(200,169,126,0.4)', color: '#c8a97e' }}>OK</button>
       </form>
       <span style={{ fontSize: '0.6rem', color: '#7a7a74', fontFamily: 'monospace' }}>{cat.slug}</span>
-      <ConfirmButton
-        formAction={del}
-        message="Supprimer cette catégorie ?"
-        style={{ ...btnSmall, borderColor: 'rgba(200,80,80,0.3)', color: '#e07070' }}
-      >
-        ✕
-      </ConfirmButton>
+      {cat.is_default ? (
+        <span title="Catégorie par défaut, protégée" style={{ fontSize: '0.6rem', color: '#c8a97e' }}>PAR DÉFAUT</span>
+      ) : (
+        <ConfirmButton
+          formAction={del}
+          message="Supprimer cette catégorie ? Ses albums passent dans EVENTS et ses photos sont détachées."
+          style={{ ...btnSmall, borderColor: 'rgba(200,80,80,0.3)', color: '#e07070' }}
+        >
+          ✕
+        </ConfirmButton>
+      )}
     </div>
   );
 }
