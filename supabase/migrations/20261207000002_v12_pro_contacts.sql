@@ -1,6 +1,7 @@
 -- Phase 15 (v1.2): permanent pro contacts (private-album download requests).
 -- NOT applied automatically: human action (see .planning/DEPLOY-CHECKLIST-v1.2.md).
 -- Rollback (manual):
+--   DROP FUNCTION IF EXISTS public.count_pro_contact_emails();
 --   DROP FUNCTION IF EXISTS public.upsert_pro_contact(text, uuid, text, text);
 --   DROP TABLE IF EXISTS public.pro_contacts;
 
@@ -44,8 +45,21 @@ $$;
 REVOKE ALL ON FUNCTION public.upsert_pro_contact(text, uuid, text, text) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.upsert_pro_contact(text, uuid, text, text) TO service_role;
 
+-- Distinct addresses, counted in the database (admin KPI).
+CREATE OR REPLACE FUNCTION public.count_pro_contact_emails()
+RETURNS bigint
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $$ SELECT count(DISTINCT email) FROM public.pro_contacts; $$;
+REVOKE ALL ON FUNCTION public.count_pro_contact_emails() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.count_pro_contact_emails() TO service_role;
+
 -- One-time idempotent backfill from the download_requests still present (private albums only,
 -- resolved through the photos since download_requests.album_id is NULL for mixed requests).
+-- Corrupt data must not abort the migration: photos that is not a JSON array is ignored, and a
+-- photo_id that is not a well-formed UUID never reaches the ::uuid cast (CASE guarantees the order).
 INSERT INTO public.pro_contacts (email, album_id, album_title, lang, first_request_at, last_request_at, request_count)
 SELECT lower(dr.email), a.id, a.title,
        (array_agg(dr.lang ORDER BY dr.created_at DESC))[1],
@@ -53,8 +67,10 @@ SELECT lower(dr.email), a.id, a.title,
   FROM public.download_requests dr
   CROSS JOIN LATERAL (
     SELECT DISTINCT ap.album_id
-      FROM jsonb_array_elements(dr.photos) p
-      JOIN public.album_photos ap ON ap.id = (p->>'photo_id')::uuid
+      FROM jsonb_array_elements(CASE WHEN jsonb_typeof(dr.photos) = 'array' THEN dr.photos ELSE '[]'::jsonb END) p
+      JOIN public.album_photos ap ON ap.id = CASE
+             WHEN p->>'photo_id' ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+             THEN (p->>'photo_id')::uuid END
      WHERE p->>'source' = 'album_photos'
   ) x
   JOIN public.albums a ON a.id = x.album_id AND a.is_public = false
