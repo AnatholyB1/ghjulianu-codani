@@ -189,7 +189,6 @@ const translations = {
       emptySub:   'De nouveaux albums arrivent bientôt. En attendant, le portfolio rassemble une sélection récente.',
       emptyCta:   'Voir le portfolio',
       private:    'Album privé',
-      dateLocale: 'fr-FR',
     },
     // ── Client page ────────────────────────────────────────────
     client: {
@@ -433,7 +432,6 @@ const translations = {
       emptySub:   'New albums are on their way. In the meantime, the portfolio holds a recent selection.',
       emptyCta:   'View portfolio',
       private:    'Private album',
-      dateLocale: 'en-GB',
     },
 
     // ── Client page ──────────────────────────────────────────────────────────────────────────────────────

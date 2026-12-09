@@ -34,6 +34,7 @@ function build(name) {
 let scenario = 'two';
 let db = build(scenario);
 let failAlbums = false;
+let failWrites = false;
 const writes = [];
 
 function embed(row) {
@@ -45,6 +46,8 @@ function applyFilters(rows, q) {
     if (['select', 'order', 'limit', 'offset'].includes(k)) continue;
     const m = /^eq\.(.*)$/.exec(v);
     if (m) out = out.filter((r) => String(r[k]) === m[1]);
+    const inm = /^in\.\((.*)\)$/.exec(v);
+    if (inm) { const set = new Set(inm[1].split(',').map((x) => x.replace(/^"|"$/g, ''))); out = out.filter((r) => set.has(String(r[k]))); }
   }
   const order = q.get('order');
   if (order) {
@@ -60,7 +63,7 @@ const json = (res, code, body, h = {}) => { res.writeHead(code, { 'content-type'
 http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://127.0.0.1:${PORT}`);
   const p = url.pathname;
-  if (p === '/__scenario') { const b = await readBody(req); scenario = b.name; failAlbums = !!b.failAlbums; db = build(scenario); writes.length = 0; return json(res, 200, { scenario, failAlbums }); }
+  if (p === '/__scenario') { const b = await readBody(req); scenario = b.name; failAlbums = !!b.failAlbums; failWrites = !!b.failWrites; db = build(scenario); writes.length = 0; return json(res, 200, { scenario, failAlbums }); }
   if (p === '/__state') return json(res, 200, { scenario, albums: db.albums, writes });
   if (p === '/auth/v1/user') return json(res, 200, { id: 'u1', aud: 'authenticated', role: 'authenticated', email: 'admin@test.local', app_metadata: {}, user_metadata: {}, created_at: '2026-01-01T00:00:00Z' });
   const m = /^\/rest\/v1\/(\w+)$/.exec(p);
@@ -86,6 +89,7 @@ http.createServer(async (req, res) => {
     return reply([row]);
   }
   if (req.method === 'PATCH') {
+    if (table === 'albums' && failWrites) return json(res, 500, { code: 'XX000', message: 'mock: simulated write failure', details: null, hint: null });
     const body = await readBody(req);
     const hit = applyFilters(rows, url.searchParams);
     for (const r of hit) Object.assign(r, body);

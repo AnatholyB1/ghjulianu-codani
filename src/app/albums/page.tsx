@@ -1,20 +1,27 @@
 import { createClient } from '@/utils/supabase/server';
+import { isAdminUser } from '@/lib/server/requireAdmin';
 import { listCategories } from '@/lib/categories';
 import type { Album } from '@/lib/db.types';
 import AlbumsWheels, { type WheelGroup } from './AlbumsWheels';
 
-// Albums + categories are read per request (admin sees private albums too: RLS decides).
+// Albums + categories are read per request (admin sees private albums too).
 export const dynamic = 'force-dynamic';
 
 type Row = Pick<Album, 'id' | 'title' | 'slug' | 'cover_url' | 'is_public' | 'category_id'>;
 
 export default async function AlbumsPage() {
   const supabase = await createClient();
-  const { data, error } = await supabase
+  // Defence in depth: visitors only get public albums here even if RLS were looser than expected;
+  // the admin keeps seeing private albums (lock badge) as before.
+  const { data: { user } } = await supabase.auth.getUser();
+  let query = supabase
     .from('albums')
     .select('id, title, slug, cover_url, is_public, category_id')
     .order('sort_order', { ascending: false })       // D-04: admin order, newest first
-    .order('created_at', { ascending: false });
+    .order('created_at', { ascending: false })
+    .order('id', { ascending: true });                // deterministic tiebreak
+  if (!isAdminUser(user)) query = query.eq('is_public', true);
+  const { data, error } = await query;
   if (error) throw new Error(`albums: ${error.message}`);   // Next error boundary: never a silent empty page
 
   const albums = (data ?? []) as Row[];

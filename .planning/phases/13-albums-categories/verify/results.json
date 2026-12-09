@@ -102,7 +102,7 @@
   {
     "id": "[desktop] D-06 arrow keys move the wheel",
     "ok": true,
-    "detail": "-1131.3199999999997 -> -1.8484099441181674"
+    "detail": "-1131.3199999999997 -> -2.6038299359378136"
   },
   {
     "id": "[desktop] D-07 focus-within enlarges",
@@ -210,7 +210,12 @@
     "detail": "EVENTS,PORTRAITS / 2 albums,1 album"
   },
   {
-    "id": "D-12 private album shows lock with accessible name",
+    "id": "D-12 anon: private album filtered out in code (is_public=true), no lock",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "D-12 admin: private album still shown with lock + accessible name",
     "ok": true,
     "detail": ""
   },
@@ -262,7 +267,7 @@
   {
     "id": "D-05 inertia continues after release",
     "ok": true,
-    "detail": "-300 -> -595.167552 -> -923.6477771184358"
+    "detail": "-300 -> -634.74744576 -> -923.0157322948496"
   },
   {
     "id": "[admin desktop] page loads (admin session)",
@@ -320,14 +325,19 @@
     "detail": "Album PORTRAITS 7"
   },
   {
-    "id": "[admin desktop] keyboard handle moves the row up and persists",
+    "id": "[admin desktop] no keyboard handle button (deferred), decorative grip only",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[admin desktop] mouse DnD moves the row up and persists",
     "ok": true,
     "detail": "writes=19"
   },
   {
-    "id": "[admin desktop] focus stays on the moved handle + live announcement",
+    "id": "[admin desktop] failed DnD save restores the previous order + error status",
     "ok": true,
-    "detail": ""
+    "detail": "L’ordre n’a pas été enregistré ; l’ancien ordre est rétabli."
   },
   {
     "id": "[admin mobile] page loads (admin session)",
