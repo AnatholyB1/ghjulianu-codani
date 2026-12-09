@@ -73,7 +73,7 @@ export default function IntroAnimation({ onDone, srcs = DEFAULT_SRCS }: { onDone
   const showing  = phase === 'showing' || exiting;
 
   /* ── Strip helper ──────────────────────────────────────── */
-  function StripInner({ src }: { src: string }) {
+  function stripInner({ src }: { src: string }) {
     return (
       <Image
         src={src} alt="" fill unoptimized priority
@@ -125,7 +125,7 @@ export default function IntroAnimation({ onDone, srcs = DEFAULT_SRCS }: { onDone
               : 'none',
         }}
       >
-        <StripInner src={srcs.left} />
+        {stripInner({ src: srcs.left })}
       </div>
 
       {/* CENTER — enters from bottom, exits upward (reveals hero) */}
@@ -149,7 +149,7 @@ export default function IntroAnimation({ onDone, srcs = DEFAULT_SRCS }: { onDone
               : 'none',
         }}
       >
-        <StripInner src={srcs.center} />
+        {stripInner({ src: srcs.center })}
       </div>
 
       {/* RIGHT — enters from right, exits right */}
@@ -173,7 +173,7 @@ export default function IntroAnimation({ onDone, srcs = DEFAULT_SRCS }: { onDone
               : 'none',
         }}
       >
-        <StripInner src={srcs.right} />
+        {stripInner({ src: srcs.right })}
       </div>
 
       {/* ════════════ SEPARATOR LINES ════════════ */}
