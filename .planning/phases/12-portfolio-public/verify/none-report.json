@@ -1,0 +1,54 @@
+{
+ "results": [
+  {
+   "id": "S7 status fr-m",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "id": "measure s7-portfolio-empty-fr-m",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "S7 status fr-d",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "id": "measure s7-portfolio-empty-fr-d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "S7 status en-m",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "id": "measure s7-portfolio-empty-en-m",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "S7 status en-d",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "id": "measure s7-portfolio-empty-en-d",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "errors": [
+  "fr-m console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "fr-m console: Refused to execute script from 'http://localhost:3105/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+  "fr-d console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "fr-d console: Refused to execute script from 'http://localhost:3105/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+  "en-m console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "en-m console: Refused to execute script from 'http://localhost:3105/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+  "en-d console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "en-d console: Refused to execute script from 'http://localhost:3105/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled."
+ ]
+}

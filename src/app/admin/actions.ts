@@ -107,11 +107,18 @@ export async function deleteCategoryChecked(id: string): Promise<ActionResult<{ 
   const { data: def } = await supabase.from('categories').select('id').eq('is_default', true).maybeSingle();
   if (!def) return { ok: false, error: 'La catégorie par défaut EVENTS est introuvable.' };
   const impact = await getCategoryDeleteImpact(id);
-  const { error: moveErr } = await supabase.from('albums').update({ category_id: def.id }).eq('category_id', id);
-  if (moveErr) return { ok: false, error: 'Les albums n’ont pas pu être déplacés vers EVENTS. Rien n’a été supprimé.' };
-  const { error } = await supabase.from('categories').delete().eq('id', id);
-  if (error) {
-    return { ok: false, error: error.code === '23001' || /par défaut/.test(error.message) ? DEFAULT_PROTECTED_MSG : 'La suppression a échoué. Réessayez.' };
+  // Atomic path: RPC delete_category_checked (migration 20261207000001) moves the albums
+  // and deletes in one transaction. PGRST202 = function not deployed yet -> legacy two-step path.
+  const { error: rpcErr } = await supabase.rpc('delete_category_checked', { p_id: id });
+  if (rpcErr && rpcErr.code === 'PGRST202') {
+    const { error: moveErr } = await supabase.from('albums').update({ category_id: def.id }).eq('category_id', id);
+    if (moveErr) return { ok: false, error: 'Les albums n’ont pas pu être déplacés vers EVENTS. Rien n’a été supprimé.' };
+    const { error } = await supabase.from('categories').delete().eq('id', id);
+    if (error) {
+      return { ok: false, error: error.code === '23001' || /par défaut/.test(error.message) ? DEFAULT_PROTECTED_MSG : 'La suppression a échoué. Réessayez.' };
+    }
+  } else if (rpcErr) {
+    return { ok: false, error: rpcErr.code === '23001' || /par défaut/.test(rpcErr.message) ? DEFAULT_PROTECTED_MSG : 'La suppression a échoué. Réessayez.' };
   }
   revalidateCategories();
   return { ok: true, photos: impact.ok ? impact.photos : 0, albums: impact.ok ? impact.albums : 0 };
@@ -496,9 +503,13 @@ export async function reorderCategoryPhotos(categoryId: string, orderedPhotoIds:
   const ids = validIds(orderedPhotoIds);
   if (!isUuid(categoryId) || ids.length === 0) return { ok: false, error: 'Ordre invalide.' };
   const supabase = await createClient();
-  const rows = ids.map((photo_id, i) => ({ photo_id, category_id: categoryId, sort_order: i }));
-  const { error } = await supabase.from('portfolio_photo_categories').upsert(rows, { onConflict: 'photo_id,category_id' });
-  if (error) return { ok: false, error: 'L’ordre n’a pas été enregistré. Les photos sont revenues à leur place.' };
+  // Only update existing links: a stale list must never re-link a photo removed meanwhile.
+  const results = await Promise.all(
+    ids.map((photo_id, i) =>
+      supabase.from('portfolio_photo_categories').update({ sort_order: i }).eq('category_id', categoryId).eq('photo_id', photo_id),
+    ),
+  );
+  if (results.some((r) => r.error)) return { ok: false, error: 'L’ordre n’a pas été enregistré. Les photos sont revenues à leur place.' };
   revalidatePortfolio();
   return { ok: true };
 }

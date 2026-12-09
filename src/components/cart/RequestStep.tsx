@@ -57,7 +57,9 @@ export default function RequestStep({
       .catch(() => { if (alive) setPrivacy({ key: albumPhotoKey, anyPrivate: null }); });
     return () => { alive = false; };
   }, [albumPhotoKey]);
-  // null = unknown (lookup pending or failed): neutral wording that is true either way
+  // pending = lookup not resolved yet for this cart: the notice stays invisible (no wording flash)
+  const privacyPending = !!albumPhotoKey && !(privacy && privacy.key === albumPhotoKey);
+  // null = lookup failed: neutral wording that is true either way
   const anyPrivate: boolean | null = !albumPhotoKey ? false : privacy && privacy.key === albumPhotoKey ? privacy.anyPrivate : null;
 
   const loading = phase.p === 'loading';
@@ -242,7 +244,7 @@ export default function RequestStep({
           </span>
         </label>
 
-        <p className="rq-hint">
+        <p className="rq-hint" style={privacyPending ? { visibility: 'hidden' } : undefined} aria-hidden={privacyPending || undefined}>
           {anyPrivate === false ? c.privacyBefore : anyPrivate === true ? c.privacyBeforePrivate : c.privacyBeforeAlbum}
           <Link href="/politique-de-confidentialite" onClick={onClose}>{c.privacyLink}</Link>
           {c.privacyAfter}

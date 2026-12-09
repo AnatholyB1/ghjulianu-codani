@@ -1,7 +1,12 @@
 import type { MetadataRoute } from 'next';
+import { createClient } from '@supabase/supabase-js';
 import { albums } from '@/data/albums';
+import { fetchPortfolioIndex } from '@/lib/portfolioIndex';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Categories come from the database: never prerendered at build time (it would freeze the list).
+export const dynamic = 'force-dynamic';
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ghjulianucodani.com';
   const now  = new Date();
 
@@ -22,5 +27,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority:        0.8,
   }));
 
-  return [...staticRoutes, ...albumRoutes];
+  return [...staticRoutes, ...(await categoryRoutes(base, now)), ...albumRoutes];
+}
+
+/**
+ * One entry per non-default category that has at least one photo (D-10; the default one is /portfolio itself).
+ * Anonymous read, no cookies. On any read error the sitemap simply stays the static one: it must never throw.
+ */
+async function categoryRoutes(base: string, now: Date): Promise<MetadataRoute.Sitemap> {
+  try {
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    if (!url || !key) return [];
+    const index = await fetchPortfolioIndex(createClient(url, key, { auth: { persistSession: false } }));
+    return index.categories
+      .filter((c) => !c.is_default && c.photoCount > 0)
+      .map((c) => ({
+        url:             `${base}/portfolio/${encodeURIComponent(c.slug)}`,
+        lastModified:    now,
+        changeFrequency: 'weekly' as const,
+        priority:        0.8,
+      }));
+  } catch {
+    return [];
+  }
 }

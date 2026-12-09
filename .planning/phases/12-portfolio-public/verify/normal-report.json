@@ -1,0 +1,328 @@
+{
+ "results": [
+  {
+   "id": "measure s1-selector-closed-fr-m",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "A17 columns fr-m",
+   "ok": true,
+   "detail": "columnCount=2"
+  },
+  {
+   "id": "measure s2-open-fr-m",
+   "ok": true,
+   "detail": "{\"s\":[],\"t\":[],\"c\":[]}"
+  },
+  {
+   "id": "measure s3-category-grid-fr-m",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "measure s4-category-empty-fr-m",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "A06 404 status fr-m",
+   "ok": true,
+   "detail": "status 404"
+  },
+  {
+   "id": "measure s5-not-found-fr-m",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "measure s1-selector-closed-fr-d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "A17 columns fr-d",
+   "ok": true,
+   "detail": "columnCount=4"
+  },
+  {
+   "id": "measure s2-open-fr-d",
+   "ok": true,
+   "detail": "{\"s\":[],\"t\":[],\"c\":[]}"
+  },
+  {
+   "id": "measure s3-category-grid-fr-d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "measure s4-category-empty-fr-d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "A06 404 status fr-d",
+   "ok": true,
+   "detail": "status 404"
+  },
+  {
+   "id": "measure s5-not-found-fr-d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "measure s1-selector-closed-en-m",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "A17 columns en-m",
+   "ok": true,
+   "detail": "columnCount=2"
+  },
+  {
+   "id": "measure s2-open-en-m",
+   "ok": true,
+   "detail": "{\"s\":[],\"t\":[],\"c\":[]}"
+  },
+  {
+   "id": "measure s3-category-grid-en-m",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "measure s4-category-empty-en-m",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "A06 404 status en-m",
+   "ok": true,
+   "detail": "status 404"
+  },
+  {
+   "id": "measure s5-not-found-en-m",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "measure s1-selector-closed-en-d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "A17 columns en-d",
+   "ok": true,
+   "detail": "columnCount=4"
+  },
+  {
+   "id": "measure s2-open-en-d",
+   "ok": true,
+   "detail": "{\"s\":[],\"t\":[],\"c\":[]}"
+  },
+  {
+   "id": "measure s3-category-grid-en-d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "measure s4-category-empty-en-d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "A06 404 status en-d",
+   "ok": true,
+   "detail": "status 404"
+  },
+  {
+   "id": "measure s5-not-found-en-d",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "A09 Enter opens + focus on current link",
+   "ok": true,
+   "detail": "{\"tag\":\"A\",\"href\":\"/portfolio\",\"id\":\"\"}"
+  },
+  {
+   "id": "A09 ArrowDown moves to next link",
+   "ok": true,
+   "detail": "{\"tag\":\"A\",\"href\":\"/portfolio/djs\",\"id\":\"\"}"
+  },
+  {
+   "id": "A09 ArrowUp wraps to last link",
+   "ok": true,
+   "detail": "{\"tag\":\"A\",\"href\":\"/portfolio/portraits\",\"id\":\"\"}"
+  },
+  {
+   "id": "A09 Escape closes and returns focus to button",
+   "ok": true,
+   "detail": "{\"tag\":\"BUTTON\",\"href\":null,\"id\":\"cs-btn\"}"
+  },
+  {
+   "id": "A09 Space opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "A09 Tab out closes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "A09 outside click closes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "A10 focus on H1 after navigation",
+   "ok": true,
+   "detail": "{\"tag\":\"H1\",\"href\":null,\"id\":\"portfolio-title\"}"
+  },
+  {
+   "id": "A11 live region announces",
+   "ok": true,
+   "detail": "\"DJS : 7 photos\""
+  },
+  {
+   "id": "C3 layout persists (same <h1> node across navigation)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "A16 data-track-category",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "aria-current follows the route",
+   "ok": true,
+   "detail": "/portfolio/djs"
+  },
+  {
+   "id": "default category link goes to /portfolio",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "lightbox opens (no-scroll) and closes with Escape",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "random mode reshuffles per request (EVENTS)",
+   "ok": true,
+   "detail": "4 distinct first photos in 6 loads"
+  },
+  {
+   "id": "manual mode is stable (DJs)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "alt fallback \"<CATEGORY>, photo i\"",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "A07 width 360 /portfolio",
+   "ok": true,
+   "detail": "{\"overflow\":false,\"overlap\":false}"
+  },
+  {
+   "id": "A07 width 360 /portfolio/djs",
+   "ok": true,
+   "detail": "{\"overflow\":false,\"overlap\":false}"
+  },
+  {
+   "id": "A07 width 560 /portfolio",
+   "ok": true,
+   "detail": "{\"overflow\":false,\"overlap\":false}"
+  },
+  {
+   "id": "A07 width 560 /portfolio/djs",
+   "ok": true,
+   "detail": "{\"overflow\":false,\"overlap\":false}"
+  },
+  {
+   "id": "A07 width 561 /portfolio",
+   "ok": true,
+   "detail": "{\"overflow\":false,\"overlap\":false}"
+  },
+  {
+   "id": "A07 width 561 /portfolio/djs",
+   "ok": true,
+   "detail": "{\"overflow\":false,\"overlap\":false}"
+  },
+  {
+   "id": "A07 width 768 /portfolio",
+   "ok": true,
+   "detail": "{\"overflow\":false,\"overlap\":false}"
+  },
+  {
+   "id": "A07 width 768 /portfolio/djs",
+   "ok": true,
+   "detail": "{\"overflow\":false,\"overlap\":false}"
+  },
+  {
+   "id": "A07 width 1099 /portfolio",
+   "ok": true,
+   "detail": "{\"overflow\":false,\"overlap\":false}"
+  },
+  {
+   "id": "A07 width 1099 /portfolio/djs",
+   "ok": true,
+   "detail": "{\"overflow\":false,\"overlap\":false}"
+  },
+  {
+   "id": "A07 width 1100 /portfolio",
+   "ok": true,
+   "detail": "{\"overflow\":false,\"overlap\":false}"
+  },
+  {
+   "id": "A07 width 1100 /portfolio/djs",
+   "ok": true,
+   "detail": "{\"overflow\":false,\"overlap\":false}"
+  },
+  {
+   "id": "A07 width 1920 /portfolio",
+   "ok": true,
+   "detail": "{\"overflow\":false,\"overlap\":false}"
+  },
+  {
+   "id": "A07 width 1920 /portfolio/djs",
+   "ok": true,
+   "detail": "{\"overflow\":false,\"overlap\":false}"
+  },
+  {
+   "id": "A12 reduced motion: 0 running animations, no hidden tile",
+   "ok": true,
+   "detail": "animations=0 hiddenTiles=0"
+  },
+  {
+   "id": "scroll reveal armed for off-screen tiles (motion allowed, >= 1100px)",
+   "ok": true,
+   "detail": "8 waiting tiles before scroll"
+  },
+  {
+   "id": "mobile: no reveal hiding (all tiles opaque)",
+   "ok": true,
+   "detail": "waiting attr on 10"
+  }
+ ],
+ "errors": [
+  "fr-m console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "fr-m console: Refused to execute script from 'http://localhost:3105/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+  "fr-m console: Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "fr-d console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "fr-d console: Refused to execute script from 'http://localhost:3105/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+  "fr-d console: Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "en-m console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "en-m console: Refused to execute script from 'http://localhost:3105/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+  "en-m console: Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "en-d console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "en-d console: Refused to execute script from 'http://localhost:3105/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.",
+  "en-d console: Failed to load resource: the server responded with a status of 400 (Bad Request)"
+ ]
+}
