@@ -11,3 +11,12 @@ Human actions deferred to go-live. Each item: what, who, status.
 
 - Ordre de déploiement : appliquer les migrations (dont 20261207000002 qui contient la fonction RPC `count_pro_contacts_emails`/`count_pro_contact_emails`) AVANT le code de la phase 15. Le test RLS anon/authenticated sur la base réelle reste à faire après application.
 - RGPD (à valider par l'utilisateur) : un email saisi par un tiers dans le formulaire d'album privé est conservé 3 ans ; relecture juridique de la politique (Q1) à faire.
+
+- Phase 14 (stats par catégorie + retrait `is_day`), ORDRE DE DÉPLOIEMENT des migrations (aucune n'est appliquée automatiquement) :
+  1. `20261207000001` (11) puis `20261207000002` (15) AVANT le code v1.2.
+  2. Déployer l'app v1.2 : elle tolère la base AVANT `…000003` (insert d'événement retenté sans `category_id`, panneau « Par catégorie » qui dit que la mise à jour est en attente) et APRÈS (lecture de `categories`). Elle ne lit ni n'écrit plus `is_day`, donc elle tolère aussi la colonne présente OU absente.
+  3. Appliquer `20261207000003_v12_events_category.sql` (ajoute `category_id`, backfill unique D-03, remplace `purge_old_events` et `kpi_dashboard` : `categories` remplace `day_night`). Attention : la page stats de l'ancienne app v1.1 casse avec ce `kpi_dashboard` (plus de `day_night`) : ne pas l'appliquer avant le déploiement v1.2.
+  4. CONTRÔLE : ouvrir `/admin/stats` (panneau « Par catégorie » rempli, somme des vues par catégorie = vues totales), vérifier qu'une vue de portfolio récente porte une `category_id` (`select category_id, count(*) from events where created_at > now() - interval '1 day' group by 1`), lancer `select purge_old_events(13)` sur une copie si possible.
+  5. Seulement ensuite : `20261207000004_v12_drop_is_day.sql` (IRRÉVERSIBLE : archive `_archive_is_day_v11`, fusion des rollups, DROP de toutes les colonnes `is_day`). Sauvegarde de la base d'abord. Rollback commenté dans le fichier (valeurs archivées restaurables, répartition jour/nuit des événements perdue).
+  6. `20261207000005` (16) est indépendante de cet ordre.
+  Test des deux migrations sur Postgres jetable : `bash .planning/phases/14-stats-nav-isday/verify/test-migrations.sh` (nécessite initdb/psql, port 3109).
