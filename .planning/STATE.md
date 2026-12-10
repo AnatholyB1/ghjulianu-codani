@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.2
 milestone_name: Portfolio par catégories & contacts pros
-status: planning
-last_updated: "2026-12-07T15:00:00.000Z"
-last_activity: 2026-12-07
+status: milestone_complete
+last_updated: "2026-12-10T18:00:00.000Z"
+last_activity: 2026-12-10
 progress:
   total_phases: 6
-  completed_phases: 0
+  completed_phases: 6
   total_plans: 0
   completed_plans: 0
-  percent: 0
+  percent: 100
 ---
 
 ## Project Reference
@@ -23,11 +23,11 @@ See: .planning/PROJECT.md (updated 2026-12-07)
 ## Current Position
 
 Phase: 11 of 16 (Catégories de portfolio & retrait du jour/nuit) — v1.2 phases 11-16
-Plan: — (not planned yet)
-Status: Ready to plan
+Plan: —
+Status: v1.2 livré et archivé
 Last activity: 2026-12-07 — Roadmap v1.2 created (6 phases, 30/30 requirements mapped)
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [██████████] 100%
 
 ### Quick Tasks Completed
 
