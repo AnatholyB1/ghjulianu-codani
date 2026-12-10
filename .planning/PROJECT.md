@@ -1,6 +1,17 @@
 # Photo Portfolio Application
 
-## Current Milestone: v1.2 Portfolio par catégories & contacts pros
+## Current State
+
+v1.2 « Portfolio par catégories & contacts pros » est livré en production (2026-12-10). Catégories libres partagées portfolio/albums/stats, jour/nuit et `is_day` supprimés, contacts pros en admin, accueil et transition éditables. Archive : `.planning/milestones/v1.2-ROADMAP.md`, `.planning/milestones/v1.2-REQUIREMENTS.md`.
+
+## Next Milestone Goals
+
+À définir avec `/gsd:new-milestone`. Candidats : confirmer avec le client la transition active par défaut, relecture juridique RGPD, unifier `is_portfolio_admin()` et `ADMIN_EMAILS`, poignée clavier de réordonnancement des albums, optimiser `/api/track` (~7-9 allers-retours base par vue).
+
+<details>
+<summary>v1.2 (cadrage initial)</summary>
+
+### v1.2 Portfolio par catégories & contacts pros
 
 **Goal:** Remplacer le mode jour/nuit par des catégories libres (portfolio, albums, stats), appliquer les retouches demandées par le client (mail « MODIF SITE » du 17/11/2026) et lister en admin les contacts pros qui téléchargent leur prestation.
 
@@ -20,6 +31,8 @@
 - Contacts pros stockés dans une table permanente, hors purge 90 j de download_requests ⇒ mise à jour obligatoire de la politique de confidentialité (base légale, durée de conservation, droit de suppression)
 - Réutiliser la table `categories` existante (albums ont déjà `category_id`) ; les photos de portfolio doivent être rattachées à une catégorie
 - Pas de recherche pour ce milestone ; numérotation des phases continue (v1.1 = phases 5-10 ⇒ v1.2 démarre à 11)
+
+</details>
 
 ## Previous Milestone: v1.1 Téléchargement par email, newsletter & KPIs admin (shipped, merged 2026-11)
 
